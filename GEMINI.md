@@ -38,3 +38,9 @@
 2. **Real-Time Memory Logging**: Whenever an architectural decision, data source selection, prompt design, or research choice is made, append it directly to the Decision Log table in `projects/<project_slug>/AGENTS.md`.
 3. **Preserve Documentation Integrity**: Never wipe out existing decision history; always append and maintain chronological continuity.
 4. **GUIDE-LLM AI Transparency Protocol**: For every research project, empirical audit, simulation, or dataset HTML page created or uploaded to GitHub, consult `.agents/skills/guide-llm-transparency/SKILL.md` and include a standardized **GUIDE-LLM AI Transparency Checklist** (Feuerriegel et al., 2026, *Nature Human Behaviour*, `10.1038/s41562-026-02492-7`) at the end of the project's HTML page, separating agentic code assistance from empirical LLM generation/evaluation and citing only verified parameters from repository scripts.
+5. **Mandatory Methodological Consultation Protocol**: On every research task, empirical study, data collection/sampling effort, coding scheme development, algorithmic analysis, or theoretical evaluation requested by the user, the agent **MUST explicitly consult the user and obtain their confirmation before making or implementing any methodological decision**. The agent must never make unilateral assumptions regarding:
+   - Data collection methods, sampling criteria, sample size, or timeframes
+   - Variable operationalization, coding frameworks, classification taxonomies, or construct validity
+   - Qualitative/quantitative analytical methods, statistical models, or algorithmic scoring rubrics
+   - LLM prompting architectures, system instructions, evaluation criteria, or benchmark selections
+   Whenever a methodological choice arises, the agent must present the available options, outline their methodological tradeoffs and theoretical implications, state its recommendation, and pause for the user's explicit approval or guidance before proceeding with execution.
