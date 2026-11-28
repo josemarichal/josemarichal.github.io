@@ -30,6 +30,7 @@
 | **Civic AI** | [`projects/civic_ai/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/civic_ai/AGENTS.md) | `civic_digital_twinning_dashboard.html` | Active |
 | **Performative Authenticity on Social Media** | [`projects/ca_2026_tiktok_authenticity/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/ca_2026_tiktok_authenticity/AGENTS.md) | `state_leg_tiktok_2026.html` | Active |
 | **Narrative Presentation of AI in Congressional Hearings** | [`projects/congressional_ai_rhetoric/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/congressional_ai_rhetoric/AGENTS.md) | `congressional_ai_rhetoric.html` | Active |
+| **AI Agents as Personal Lobbyists & "Constituent Slop"** | [`projects/ai_agents_personal_lobbyists/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/ai_agents_personal_lobbyists/AGENTS.md) | `ai_agents_personal_lobbyists.html` | Active |
 
 ---
 

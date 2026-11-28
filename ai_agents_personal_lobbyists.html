@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents as Personal Lobbyists &amp; "Constituent Slop" | Tech &amp; Society Working Group</title>
+    <meta name="description" content="A theoretical and empirical research ecosystem examining AI agents as personal lobbyists, the breakdown of the autographic proxy, and Principal-Agent dynamics in democratic governance.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .ecosystem-hero {
+            background: #0a0a0a;
+            color: #ffffff;
+            border-bottom: 4px solid var(--accent-lime, #bdf000);
+            padding: 3.5rem 0 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .eyebrow-pill {
+            display: inline-block;
+            font-family: var(--font-mono, monospace);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: var(--accent-lime, #bdf000);
+            color: #0a0a0a;
+            padding: 0.25rem 0.65rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .ecosystem-title {
+            font-family: var(--font-display, 'Archivo', sans-serif);
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .ecosystem-subtitle {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            max-width: 860px;
+            font-weight: 400;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+            font-family: var(--font-mono, monospace);
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .meta-strip strong {
+            color: #ffffff;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 2px solid var(--border-color, #0a0a0a);
+            box-shadow: 4px 4px 0px var(--border-color, #0a0a0a);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .content-card h2 {
+            font-family: var(--font-display, 'Archivo', sans-serif);
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-heading, #0a0a0a);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-lime, #bdf000);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .theory-box {
+            background: #fafaf9;
+            border: 1px solid #e7e5e4;
+            padding: 1.5rem;
+            border-left: 4px solid #0a0a0a;
+        }
+
+        .theory-box.highlight {
+            border-left-color: var(--accent-lime, #bdf000);
+            background: #fcfdf8;
+        }
+
+        .theory-box h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0a0a0a;
+            margin-bottom: 0.5rem;
+        }
+
+        .theory-box p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        /* Flow Diagram */
+        .agent-flow-container {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2rem;
+            border: 2px solid #000;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .flow-stages {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-stage {
+            flex: 1;
+            min-width: 200px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 1.25rem;
+            position: relative;
+        }
+
+        .flow-stage.accent-lime {
+            border-top: 4px solid var(--accent-lime, #bdf000);
+        }
+
+        .flow-stage.accent-cyan {
+            border-top: 4px solid #38bdf8;
+        }
+
+        .flow-stage.accent-red {
+            border-top: 4px solid #ef4444;
+        }
+
+        .flow-stage.accent-amber {
+            border-top: 4px solid #f59e0b;
+        }
+
+        .flow-stage .stage-label {
+            font-family: var(--font-mono, monospace);
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .flow-stage h4 {
+            font-size: 1rem;
+            margin: 0.35rem 0 0.5rem;
+            color: #ffffff;
+        }
+
+        .flow-stage p {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* Literature Table */
+        .lit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin: 1.25rem 0;
+        }
+
+        .lit-table th {
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: var(--font-mono, monospace);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+
+        .lit-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            color: #334155;
+        }
+
+        .lit-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .consultation-banner {
+            background: #fefce8;
+            border: 2px solid #ca8a04;
+            padding: 1.5rem 1.75rem;
+            margin: 2rem 0;
+            box-shadow: 4px 4px 0px #ca8a04;
+        }
+
+        .consultation-banner h3 {
+            font-family: var(--font-heading, sans-serif);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #854d0e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .consultation-banner p {
+            color: #713f12;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* GUIDE-LLM Table Styles */
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+
+        .guide-table th,
+        .guide-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 0.85rem;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: #f1f5f9;
+            font-family: var(--font-mono, monospace);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Site Navigation -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Project Ecosystem Hero Banner -->
+    <section class="ecosystem-hero">
+        <div class="container">
+            <span class="eyebrow-pill">Research Ecosystem &bull; Democratic Theory</span>
+            <h1 class="ecosystem-title">AI Agents as Personal Lobbyists &amp; the &ldquo;Constituent Slop&rdquo; Dilemma</h1>
+            <p class="ecosystem-subtitle">
+                Theorizing the transformation of democratic representation, administrative capacity, and bureaucratic access when marginal lobbying and casework costs approach zero. Applying Principal-Agent Theory to the collapse of the autographic proxy and the rise of synthetic civic correspondence.
+            </p>
+            <div class="meta-strip">
+                <span>Principal Investigator: <strong>Dr. Jose Marichal</strong></span>
+                <span>Institution: <strong>California Lutheran University</strong></span>
+                <span>Working Group: <strong><a href="projects.html" style="color: var(--accent-lime); text-decoration: underline;">Technology &amp; Society Working Group</a></strong></span>
+                <span>Status: <strong>Theoretical Inception &amp; Empirical Scoping</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main>
+        <div class="container">
+
+            <!-- SECTION 1: THE CORE THEORETICAL PROBLEM -->
+            <section class="content-card">
+                <h2>
+                    <span>1. Theoretical Framework: The Multi-Tiered Principal-Agent Dilemma</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: #64748b; font-weight: 400;">Foundational Theory</span>
+                </h2>
+                <p>
+                    Classical political science conceptualizes democratic representation as a <strong>Principal-Agent relationship</strong>: sovereign citizens (principals) delegate legislative and governing authority to elected representatives (agents), who in turn delegate statutory execution to administrative agencies (sub-agents). Historically, this relationship was mediated by severe epistemic frictions: drafting administrative appeals, scheduling congressional visits, deciphering complex municipal zoning codes, and filing FOIA requests required immense human capital, specialized legal teams, or expensive commercial lobbying firms.
+                </p>
+                <p style="margin-top: 1rem;">
+                    When autonomous AI agents become personalized advocates for individual citizens, the entire architectural friction of civic lobbying collapses. We examine four interconnected theoretical consequences of this transition:
+                </p>
+
+                <!-- Interactive Principal-Agent Pipeline Diagram -->
+                <div class="agent-flow-container">
+                    <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-lime); margin-bottom: 1rem; font-weight: 700;">
+                        // THE RESTRUCTURED CIVIC PIPELINE UNDER AGENTIC LOBBYING
+                    </div>
+                    <div class="flow-stages">
+                        <div class="flow-stage accent-lime">
+                            <span class="stage-label">Step 01: Citizen (Principal)</span>
+                            <h4>Grievance / Objective</h4>
+                            <p>Individual identifies a regulatory burden, neighborhood zoning dispute, or casework issue and tasks an agent.</p>
+                        </div>
+                        <div class="flow-stage accent-cyan">
+                            <span class="stage-label">Step 02: AI Proxy (Agent 1)</span>
+                            <h4>Autonomous Lobbyist</h4>
+                            <p>Agent navigates city codes, drafts dense petitions, cites precedents, and inundates legislative inboxes at near-zero marginal cost.</p>
+                        </div>
+                        <div class="flow-stage accent-red">
+                            <span class="stage-label">Step 03: Administrative Buffer</span>
+                            <h4>Civic "DDoS" &amp; Triage</h4>
+                            <p>Caseworkers are overwhelmed by synthetic "constituent slop," hallucinated legal statutes, and volume bottlenecks.</p>
+                        </div>
+                        <div class="flow-stage accent-amber">
+                            <span class="stage-label">Step 04: Institutional Response</span>
+                            <h4>Synthetic Closed Loop</h4>
+                            <p>Staff deploy defensive enterprise LLMs (Quorum, Hamlet) to auto-summarize and draft formulaic replies, closing the human loop.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-grid">
+                    <div class="theory-box highlight">
+                        <h3>A. Breakdown of the "Autographic Proxy"</h3>
+                        <p>
+                            Historically, constituent correspondence served as an <em>autographic signal</em>—an authentic, effortful indication that a living constituent cared enough about an issue to write, call, or attend. Generative AI decouples message volume and eloquence from human commitment. Because synthetic letters mirror genuine human passion (Kreps &amp; Kriner), public officials can no longer rely on volume as a democratic signal, triggering an epistemic crisis in frontline governance.
+                        </p>
+                    </div>
+
+                    <div class="theory-box">
+                        <h3>B. Civic Distributed Denial-of-Service (DDoS)</h3>
+                        <p>
+                            When millions of personal agents can simultaneously bombard a city council or congressional office with hyper-polished, legalistic appeals, public administration is vulnerable to an unintentional civic DDoS attack. Frontline staff time is consumed not in addressing genuine community harms, but in verifying residency, fact-checking hallucinated case law, and managing synthetic backlogs.
+                        </p>
+                    </div>
+
+                    <div class="theory-box">
+                        <h3>C. The Two-Way Synthetic Closed Loop</h3>
+                        <p>
+                            When government caseworkers find themselves drowning in AI-generated inquiries, they inevitably adopt LLM tools (e.g., ChatGPT municipal workflows, Quorum automated legislative assistants) to synthesize and draft replies. The result is a surreal, ungrounded circuit: citizen AI agents arguing with bureaucratic AI agents, while human democratic deliberation is hollowed out.
+                        </p>
+                    </div>
+
+                    <div class="theory-box highlight">
+                        <h3>D. The High-Touch Counter-Reformation</h3>
+                        <p>
+                            As digital correspondence is cheapened into noise ("slop"), democratic representation may paradoxically undergo a <em>high-touch retreat</em>. To prove genuine constituent standing and intent, representatives and campaigns may abandon mass email and online petitions entirely, retreating to verified physical town halls, in-person casework, or cryptographic "proof-of-humanhood" verification protocols.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PARTICIPATION INEQUITY VS. DEMOCRATIC LEVELING -->
+            <section class="content-card">
+                <h2>
+                    <span>2. Democratic Leveling or Compounded Inequality?</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: #64748b; font-weight: 400;">The Equity Dilemma</span>
+                </h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="background: #f0fdf4; border: 1.5px solid #86efac; padding: 1.5rem; border-radius: 4px;">
+                        <h3 style="color: #166534; font-size: 1.15rem; margin-bottom: 0.75rem;">The Leveling Thesis (Optimistic Horizon)</h3>
+                        <p style="font-size: 0.92rem; color: #14532d; line-height: 1.6;">
+                            In theory, agentic AI equalizes administrative power. Currently, wealthy corporations maintain armies of K-Street lobbyists, regulatory lawyers, and legislative affairs teams to exploit administrative loopholes and bend statutory rulemaking. Giving every tenant, commuter, and blue-collar citizen a personalized, hyper-competent AI lobbyist allows ordinary people to pierce complex bureaucracies, secure entitlements, and advocate with corporate-grade sophistication.
+                        </p>
+                    </div>
+                    <div style="background: #fef2f2; border: 1.5px solid #fca5a5; padding: 1.5rem; border-radius: 4px;">
+                        <h3 style="color: #991b1b; font-size: 1.15rem; margin-bottom: 0.75rem;">The Matthew Effect (Realistic Trap)</h3>
+                        <p style="font-size: 0.92rem; color: #7f1d1d; line-height: 1.6;">
+                            Technology rarely democratizes evenly. Personal agentic tools will overwhelmingly be configured, customized, and deployed by those already possessing high civic literacy, disposable time, and financial capital. Furthermore, enterprise lobbying firms will deploy industrial-scale agentic swarms far outstripping consumer agents. Meanwhile, vulnerable constituents without digital agents will see their casework entirely ignored as staff drown in automated appeals.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: EMPIRICAL EVIDENCE & COMMERCIAL ECOSYSTEM -->
+            <section class="content-card">
+                <h2>
+                    <span>3. Literature, Empirical Studies &amp; Market Tooling</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: #64748b; font-weight: 400;">State of the Field</span>
+                </h2>
+                <p>
+                    The transition toward agentic civic interaction is already manifesting across parliamentary offices, state legislatures, and municipal agencies:
+                </p>
+
+                <table class="lit-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Domain / Source</th>
+                            <th style="width: 35%;">Key Finding / Platform Focus</th>
+                            <th style="width: 40%;">Significance for the Working Group</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tech Policy Press (2024/2025)</strong><br><small style="color: #64748b;"><em>New Perspectives on AI Agentiality and Democracy</em></small></td>
+                            <td>Critically evaluates who benefits when autonomous agents act on behalf of individuals versus institutional concentrations of power.</td>
+                            <td>Provides our baseline theoretical vocabulary regarding autonomous agentiality and democratic accountability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cornell University Study</strong><br><small style="color: #64748b;">Sarah Kreps &amp; Douglas Kriner</small></td>
+                            <td>Large-scale field experiments on US state lawmakers proving staff cannot distinguish AI-drafted constituent appeals from human-authored text.</td>
+                            <td>Demonstrates the empirical reality of the autographic breakdown: eloquence can no longer serve as a proxy for grassroots intent.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK House of Commons Audits</strong><br><small style="color: #64748b;">Parliamentary Caseworker Reports</small></td>
+                            <td>Roughly 50% of incoming casework correspondence is now AI-generated; widespread presence of hallucinated statutes and non-existent case law.</td>
+                            <td>Documents the operational crisis in public administration: caseworkers spend scarce hours debunking AI-generated claims.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quorum</strong><br><small style="color: #64748b;">Commercial Enterprise Tech</small></td>
+                            <td>AI solutions for corporate "legislative affairs teams"—tracking legislation, drafting amendments, and targeting lawmakers with micro-targeted messaging.</td>
+                            <td>Represents the high-end asymmetry: institutional actors armed with industrial AI, against which personal agents must compete.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>POPVOX Foundation</strong><br><small style="color: #64748b;">Civic Non-Profit &amp; Governance</small></td>
+                            <td>Guides and resources on AI for legislative staff, detailing ethical use cases, constituent triage strategies, and casework modernization.</td>
+                            <td>Exemplifies the reformist institutional impulse to build guardrails and triage mechanisms for legislative bodies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hamlet</strong><br><small style="color: #64748b;">Municipal Civic Tech</small></td>
+                            <td>Platform utilizing LLMs to synthesize, cluster, and make local municipal meetings, ordinances, and public information accessible to citizens.</td>
+                            <td>Illustrates the municipal AI opportunity: clustering citizen preferences and simplifying public engagement.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- SECTION 4: MANDATORY METHODOLOGICAL CONSULTATION PROTOCOL BANNER -->
+            <section class="consultation-banner">
+                <h3>⚖ Methodological Consultation Protocol (Rule 5 Trigger)</h3>
+                <p>
+                    In accordance with the <strong>Technology and Society Working Group Research Protocols</strong>, the agent does not unilaterally execute empirical sampling, variable operationalization, or algorithmic simulation designs. Before initiating empirical data collection or building formal modeling pipelines, we present the following methodological options for Dr. Marichal's direction:
+                </p>
+                <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                    <div style="background: #ffffff; padding: 1rem; border: 1px solid #eab308; border-radius: 4px;">
+                        <strong style="color: #854d0e;">Option A: Pure Conceptual / Theoretical Treatise</strong>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.25rem;">
+                            Develop an axiomatic political philosophy / public administration paper modeling Principal-Agent slippage, autographic degradation, and the political economy of agentic lobbying.
+                        </p>
+                    </div>
+                    <div style="background: #ffffff; padding: 1rem; border: 1px solid #eab308; border-radius: 4px;">
+                        <strong style="color: #854d0e;">Option B: Caseworker Survey / Semi-Structured Audit</strong>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.25rem;">
+                            Design an empirical survey or qualitative interview protocol assessing how municipal clerks, state legislative directors, and congressional caseworkers are currently triaging AI-generated emails.
+                        </p>
+                    </div>
+                    <div style="background: #ffffff; padding: 1rem; border: 1px solid #eab308; border-radius: 4px;">
+                        <strong style="color: #854d0e;">Option C: Agentic Monte Carlo Simulation</strong>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.25rem;">
+                            Build an agent-based computational simulation (e.g., N=1,000 synthetic constituents vs. N=10 casework queues) modeling queue exhaustion, equity skew, and bureaucratic responsiveness under variable agent penetration rates.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: GUIDE-LLM AI TRANSPARENCY CHECKLIST -->
+            <section class="content-card">
+                <h2>
+                    <span>4. GUIDE-LLM AI Transparency Checklist</span>
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: #64748b; font-weight: 400;">Nature Human Behaviour Protocol</span>
+                </h2>
+                <p style="font-size: 0.88rem; color: #475569;">
+                    Compliant with the standardized GUIDE-LLM reporting checklist (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: <a href="https://doi.org/10.1038/s41562-026-02492-7" target="_blank">10.1038/s41562-026-02492-7</a>). This table transparently delineates agentic code/scaffold synthesis from theoretical and empirical research components.
+                </p>
+
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Dimension</th>
+                            <th style="width: 35%;">Specification / Operational Parameter</th>
+                            <th style="width: 40%;">Methodological Audit &amp; Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Domain &amp; Study Role</strong></td>
+                            <td>Democratic Theory, Public Administration &amp; Agentic AI</td>
+                            <td>Theorizes shifts in Principal-Agent dynamics and constituent casework capacity when marginal lobbying costs approach zero.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Model Architecture (Portal Synthesis)</strong></td>
+                            <td>Antigravity (Gemini 2.5 Pro Engine)</td>
+                            <td>Used strictly for code orchestration, web ecosystem compilation, and theoretical visualization scaffolding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Empirical Experimentation Status</strong></td>
+                            <td>Paused pending Principal Investigator Methodological Guidance</td>
+                            <td>No autonomous data harvesting, human-subject scraping, or synthetic message generation executed without explicit protocol alignment.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Literature Baseline</strong></td>
+                            <td>Kreps &amp; Kriner (Cornell), Tech Policy Press, UK Parliamentary Records</td>
+                            <td>Peer-reviewed field experiments and verified parliamentary testimony establishing the reality of the autographic proxy breakdown.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Epistemic Verification &amp; Bias Audit</strong></td>
+                            <td>Multi-perspective balance (Leveling vs. Matthew Effect)</td>
+                            <td>Contrasts techno-optimist administrative accessibility claims directly against empirical participation gap expansions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
