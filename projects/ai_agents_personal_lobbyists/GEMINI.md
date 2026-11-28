@@ -37,4 +37,4 @@
 | :--- | :--- | :--- | :--- |
 | **2026-11-28** | Project Inception & Ecosystem Architecture | Defined core conceptual framework around Principal-Agent theory, "Constituent Slop", and autographic breakdown. | Approved |
 | **2026-11-28** | Portal & Working Group Card Deployment | Created dedicated interactive research ecosystem portal and showcase card in `projects.html`. | Deployed |
-| **2026-11-28** | Methodological Consultation Protocol Trigger | Pausing before empirical data collection or simulation design to consult Dr. Marichal on research methodology choices. | In Progress |
+| **2026-11-28** | Methodological Consultation Scoping | Confirmed focus strictly on resource ecosystem, literature curation, and theoretical architecture; empirical/simulation methodology deferred for future consultation. | Logged & Active |
