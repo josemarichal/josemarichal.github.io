@@ -25,3 +25,4 @@ Beyond overt hate-speech and toxicity benchmarks, how do open-weight and frontie
 | Date | Decision / Milestone | Rationale / Notes | Status |
 | :--- | :--- | :--- | :--- |
 | 2026-11-29 | Created **Systemic Bias in LLMs** ecosystem (`ecosystem_systemic_bias_llms.html`), retitled `invisible_knapsack_llm.html` to **"Unpacking the Generative Knapsack"**, and registered the ecosystem in `projects.html`, `AGENTS.md`, and `GEMINI.md`. | Organized the McIntosh matched-guise audit, open code/datasets, and qualitative forensics into a broader research ecosystem on systemic bias in LLMs. | Active |
+| 2026-11-29 | Added interactive tab & proposed inquiry card: **Are LLMs "Brute-Forced" to Discourage Unionization?** | Reserved conceptual slot inside `ecosystem_systemic_bias_llms.html` with interactive tab filtering. Per PI instruction, no project work or empirical runs started pending methodological consultation. | Proposed (On Hold) |
