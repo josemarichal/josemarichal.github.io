@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: Campus AI Regimes &amp; Frame Evolution | Technology &amp; Society Working Group</title>
+    <meta name="description" content="Extending Marichal's 2009 diversity regimes framework to examine how colleges, universities, and municipalities form—or fail to form—durable governing regimes around AI adoption.">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .status-banner {
+            background: #fffbeb;
+            border: 1.5px solid #d97706;
+            padding: 0.85rem 1.25rem;
+            margin-top: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #78350f;
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.45rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            margin: 0.75rem 0 1.5rem;
+            overflow-x: auto;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.55rem 0.65rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+        .theme-pill {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.15rem 0.45rem;
+            border: 1px solid var(--border-color);
+        }
+        .theme-maint { background: #e2e8f0; color: #0f172a; }
+        .theme-trans { background: #fef3c7; color: #78350f; }
+        .theme-excel { background: var(--accent-lime); color: #0a0a0a; }
+        .notes-list {
+            margin: 0.5rem 0 0;
+            padding-left: 1.25rem;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .notes-list li {
+            margin-bottom: 0.55rem;
+        }
+        .artifact-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .artifact-meta-list li {
+            padding: 0.45rem 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .artifact-meta-list li span.meta-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+        }
+        .artifact-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.15rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .btn-brutalist-outline:hover {
+            background: var(--surface-subtle);
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr;
+                <a href="projects.html">T&amp;S Working Group</a> &rarr;
+                <span>Research Ecosystem: Campus AI Governing Regimes</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span>
+                    <span class="track-tag track-tag-lime">4 Artifacts</span>
+                    <span class="track-tag">Higher Education Governance</span>
+                    <span class="track-tag">Regime Theory &amp; Framing</span>
+                </div>
+                <h1>Campus AI Governing Regimes &amp; Frame Evolution</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Extending Dr. Jose Marichal&rsquo;s 2009 <em>Journal of Higher Education Policy and Management</em> framework (&ldquo;Diverse Views on Diversity&rdquo;), this ecosystem examines how colleges and universities manage AI adoption across fragmented institutional silos. Just as no single campus hierarchy could unilaterally mandate diversity policy, provosts, faculty, IT security, student affairs, and regents hold asymmetric incentives around generative AI. This project tracks how competing issue frames&mdash;<strong>Maintenance</strong>, <strong>Transformational</strong>, and <strong>Excellence</strong>&mdash;enable or block durable governing regimes, and links campus AI governance to municipal battles over data centers and surveillance cameras.
+                </div>
+                <div class="status-banner">
+                    <strong>PROJECT STATUS // SCOPING &amp; THEORETICAL ARCHITECTURE:</strong> Theoretical typology and comparative links are established from Marichal (2009). Empirical sampling, interview protocols, and automated 6-frame classification await PI methodological consultation.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Tracks Extending Marichal (2009)
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    <div class="flow-node track-a">
+                        <div class="flow-node-num">TRACK A // 2009 LINEAGE</div>
+                        <h4>Diversity Regimes &amp; Fragmented Silos</h4>
+                        <p>Anchors the project in Marichal&rsquo;s 2009 study of 41 interviews across 4 public R1 universities, Clarence Stone&rsquo;s regime theory, and Kooiman&rsquo;s governance model.</p>
+                        <span class="flow-arrow-text">Theoretical Engine</span>
+                    </div>
+                    <div class="flow-node track-b">
+                        <div class="flow-node-num">TRACK B // 2026 TYPOLOGY</div>
+                        <h4>6-Frame Campus AI Codebook</h4>
+                        <p>Translates Maintenance, Transformational, and Excellence frames into 2026 university AI politics to test coalition durability vs. critical trade-offs.</p>
+                        <span class="flow-arrow-text">Core Analytical Matrix</span>
+                    </div>
+                    <div class="flow-node track-creative">
+                        <div class="flow-node-num">TRACK C // MUNICIPAL BRIDGE</div>
+                        <h4>Local AI Infrastructure Regimes</h4>
+                        <p>Applies the same regime-formation engine to city battles over hyperscale data centers and Flock ALPR surveillance networks.</p>
+                        <span class="flow-arrow-text">Cross-Institutional Bridge</span>
+                    </div>
+                    <div class="flow-node track-civic">
+                        <div class="flow-node-num">TRACK D // EMPIRICAL ROADMAP</div>
+                        <h4>Comparative Design &amp; Classifier</h4>
+                        <p>Maps candidate next steps: a 4&ndash;6 university comparative study (policy memos, senate minutes, interviews) and a 6-frame text classifier.</p>
+                        <span class="flow-arrow-text">Pending PI Consultation</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Theoretical Framework</span>
+                    <span class="sub">Extending Diversity Regimes (2009) to AI Governance (2026)</span>
+                </div>
+
+                <div class="artifacts-container">
+                    <!-- Artifact 1: The 2009 Theoretical Engine -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track A &bull; Foundational Lineage</span>
+                                <h3>From &ldquo;Diverse Views on Diversity&rdquo; (2009) to Campus AI Regimes</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Why top-down mandates fail in semi-autonomous public universities&mdash;and why issue framing is the mechanism that builds civic capacity across silos.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Anchor Study</span><span>Marichal (2009), JHEPM (41 interviews, 4 Public R1s)</span></li>
+                                <li><span class="meta-label">Theoretical Pillars</span><span>C. Stone (Regimes), Kooiman (Governance), Goffman (Frames), D. Stone (Causal Stories)</span></li>
+                                <li><span class="meta-label">Core Puzzle</span><span>How do fragmented silos sustain a governing coalition?</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Public universities are &ldquo;complex architectures&rdquo; of semi-autonomous silos&mdash;faculty senates, academic affairs, IT security, legal counsel, student life, and regents&mdash;where no single actor possesses enough unilateral authority to impose policy from above (Kooiman, 1993). Drawing on Clarence Stone&rsquo;s urban regime theory (1988, 1998), Marichal&rsquo;s 2009 study showed that reforms only endure when leaders construct a shared issue frame that overcomes asymmetric incentives, sustains participation amid competing demands, and aligns diverse stakeholders around collective performance goals.
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <p style="margin: 0; font-size: 0.88rem; line-height: 1.6;">
+                                        <strong>Central 2009 Hypothesis Extended to 2026 AI:</strong> Framings anchored in institutional <em>Excellence</em> (financial competitiveness and core academic mission) build the broadest, most durable governing regimes across university silos&mdash;yet they carry a structural risk: <strong>they may &ldquo;stick&rdquo; at the expense of Transformational social-justice, labor, and democratic accountability concerns.</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://www.sciencedirect.com/science/article/abs/pii/S0362331908001316" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">View 2009 Reference Article &nearr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 2: The 3-Theme / 6-Frame Campus AI Typology -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track B &bull; 6-Frame Typology</span>
+                                <h3>&ldquo;Diverse Views on AI&rdquo;: The 2026 Campus AI Governing Matrix</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Direct translation of the 2008/2009 3-theme, 6-frame higher education typology into contemporary university AI adoption politics.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Themes (3)</span><span>Maintenance &bull; Transformational &bull; Excellence</span></li>
+                                <li><span class="meta-label">Frames (6)</span><span>Compliance, Pressure Valve, Remedy, Mirror, Marketing, Pedagogical</span></li>
+                                <li><span class="meta-label">Status</span><span>Draft Codebook Ready for Consultation</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    University stakeholders contest the meaning of AI adoption in ways that directly parallel historical struggles over campus diversity. Because abstract commitments to &ldquo;responsible AI&rdquo; mask deep conflicts over budgets, labor, and academic authority, each frame empowers different campus advocates and produces distinct levels of coalition durability:
+                                </p>
+                                <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Theme</th>
+                                                <th>Frame</th>
+                                                <th>2026 Campus AI Equivalent</th>
+                                                <th>Typical Advocates</th>
+                                                <th>Coalition Durability</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><span class="theme-pill theme-maint">Maintenance</span></td>
+                                                <td><strong>Compliance Tool</strong></td>
+                                                <td>Academic integrity policing, FERPA/IP risk, state procurement rules</td>
+                                                <td>Legal, IT Security, Registrars</td>
+                                                <td><strong>Low</strong> &mdash; breeds shadow AI &amp; faculty resistance</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="theme-pill theme-maint">Maintenance</span></td>
+                                                <td><strong>Pressure Valve</strong></td>
+                                                <td>Ad-hoc AI task forces formed after cheating scandals or vendor pitches</td>
+                                                <td>Provosts, Deans</td>
+                                                <td><strong>Low</strong> &mdash; fragmented, reactive, no shared accountability</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="theme-pill theme-trans">Transformational</span></td>
+                                                <td><strong>Social Remedy</strong></td>
+                                                <td>Algorithmic justice, labor/adjunct protection, anti-extraction &amp; climate costs</td>
+                                                <td>Faculty activists, Humanities, Grad unions</td>
+                                                <td><strong>Medium</strong> &mdash; morally coherent, struggles for budget leverage</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="theme-pill theme-trans">Transformational</span></td>
+                                                <td><strong>Social Mirror</strong></td>
+                                                <td>Participatory AI governance reflecting first-gen &amp; marginalized student needs</td>
+                                                <td>Student Affairs, Ethnic Studies, Community Partners</td>
+                                                <td><strong>Medium</strong> &mdash; strong legitimacy, vulnerable to resource scarcity</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="theme-pill theme-excel">Excellence</span></td>
+                                                <td><strong>Marketing Tool</strong></td>
+                                                <td>&ldquo;AI-First Campus&rdquo; branding for enrollment, donors, &amp; industry grants</td>
+                                                <td>CFOs, Advancement, Tech Deans</td>
+                                                <td><strong>High</strong> &mdash; risk: sticks at the expense of critical/justice concerns</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="theme-pill theme-excel">Excellence</span></td>
+                                                <td><strong>Pedagogical Tool</strong></td>
+                                                <td>AI literacy as core critical thinking, civic infrastructure, &amp; inquiry</td>
+                                                <td>Teaching Centers, Engaged Faculty</td>
+                                                <td><strong>High</strong> &mdash; aligns with core academic mission</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 3: Municipal AI Regimes Bridge -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track C &bull; Comparative Bridge</span>
+                                <h3>Municipal AI Regimes: Data Centers &amp; Flock ALPR Surveillance</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Connecting Campus AI Regimes directly to the Working Group&rsquo;s empirical municipal studies of data center resistance and Flock cameras.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Linked Ecosystems</span><span>Data Center Resistance &bull; Flock Cameras</span></li>
+                                <li><span class="meta-label">Core Dynamic</span><span>Pro-Infrastructure Regimes vs. Counter-Regime Capacity</span></li>
+                                <li><span class="meta-label">Theoretical Payoff</span><span>Unified governance theory across campuses &amp; cities</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    The exact same regime-formation engine explains why some cities adopt surveillance cameras and hyperscale data centers effortlessly while others sustain effective opposition:
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <ul class="notes-list" style="margin-top: 0;">
+                                        <li><strong>The Pro-Infrastructure Regime (Excellence/Marketing + Maintenance/Compliance):</strong> Tech vendors, police chiefs, chambers of commerce, and economic development offices frame Flock ALPR cameras as public-safety efficiency and data centers as tax-base growth&mdash;classic <em>Excellence/Marketing</em> frames that align institutional budgets.</li>
+                                        <li><strong>The Resistance Dilemma (Pressure Valve vs. Durable Civic Capacity):</strong> Community opposition often gets trapped in a <em>Pressure Valve</em> dynamic (reactive outrage at a single council meeting) or fragmented <em>Social Remedy</em> claims (civil liberties vs. water/energy vs. property values) that fail to bridge municipal silos.</li>
+                                        <li><strong>When Resistance &ldquo;Sticks&rdquo;:</strong> The 2009 regime insight predicts that opposition endures when residents construct a counter-regime linking justice and surveillance critiques (<em>Transformational</em>) to core municipal performance goals (<em>Excellence/Fiscal</em>&mdash;grid and water solvency, vendor lock-in costs, constitutional liability, and democratic transparency).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="ecosystem_data_center_resistance.html" class="btn-brutalist btn-brutalist-lime">Data Center Resistance Ecosystem &rarr;</a>
+                                <a href="ecosystem_flock_cameras.html" class="btn-brutalist btn-brutalist-outline">Flock Cameras Ecosystem &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 4: Proposed Empirical Roadmap -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track D &bull; Empirical Roadmap</span>
+                                <h3>Proposed Comparative Study &amp; 6-Frame Classification Pipeline</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Two modular empirical pathways mirroring the 2009 public-university design and extending the lab&rsquo;s existing text-classification infrastructure.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Proposed Sample</span><span>4&ndash;6 Public Universities (contrasting state contexts)</span></li>
+                                <li><span class="meta-label">Candidate Corpora</span><span>AI Policy Memos, Senate Minutes, 30&ndash;40 Interviews</span></li>
+                                <li><span class="meta-label">Status</span><span>On Hold &bull; Pending PI Methodological Consultation</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Mirroring the purposive comparative design of the 2009 study, future empirical work can proceed along two complementary tracks once sampling criteria and coding rubrics are approved:
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <ul class="notes-list" style="margin-top: 0;">
+                                        <li><strong>Option 1 &mdash; Comparative Paper / Grant Concept Note:</strong> Sample 4&ndash;6 public universities across contrasting state contexts (e.g., state-mandated &ldquo;AI-forward&rdquo; systems vs. faculty-unionized systems), pairing university AI policy documents and senate minutes with 30&ndash;40 stakeholder interviews to test whether Excellence frames crowd out Transformational critique.</li>
+                                        <li><strong>Option 2 &mdash; 6-Frame Automated Classifier:</strong> Extend the Working Group&rsquo;s existing Deborah Stone classification pipelines to score university AI policy memos, city council transcripts, and data-center resistance texts across Maintenance, Transformational, and Excellence frames.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="projects.html" class="btn-brutalist btn-brutalist-outline">&larr; Back to T&amp;S Working Group</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), this checklist explicitly separates agentic HTML scaffolding from empirical social science inquiry.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">GUIDE-LLM Item</th>
+                            <th style="width: 37%;">Project Specification</th>
+                            <th style="width: 37%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A.1 Scope of LLM Use</strong></td>
+                            <td>Website &amp; Ecosystem Scaffolding Only</td>
+                            <td>No empirical data collection, interview coding, or automated classification has been executed at this scoping stage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A.2 Degree of Automation</strong></td>
+                            <td>Human-in-the-loop (PI-directed)</td>
+                            <td>Theoretical framework derives directly from Dr. Jose Marichal&rsquo;s 2009 <em>JHEPM</em> article and PI scoping notes; all future methodological choices require explicit PI approval.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B.1&ndash;B.5 Model Details &amp; Config</strong></td>
+                            <td>Role 1 (Code/HTML Authoring): Google Antigravity IDE Agent. Role 2/3 (Empirical Object / Evaluator): N/A.</td>
+                            <td>No empirical inference parameters, prompts, or batch API calls applicable during scoping.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C.1&ndash;D.1 Prompts &amp; Privacy</strong></td>
+                            <td>Workspace Rule 5 (Mandatory Methodological Consultation) enforced; no new human-subjects PII collected.</td>
+                            <td>Future stakeholder interviews and institutional document corpora will follow IRB and PI-approved protocols.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>E.1&ndash;G.1 Validation &amp; Interests</strong></td>
+                            <td>Decision log maintained in <code>projects/campus_ai_regimes/AGENTS.md</code>.</td>
+                            <td>No competing financial relationships with LLM or higher-education technology vendors.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

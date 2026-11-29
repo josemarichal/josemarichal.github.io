@@ -32,6 +32,7 @@
 | **Narrative Presentation of AI in Congressional Hearings** | [`projects/congressional_ai_rhetoric/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/congressional_ai_rhetoric/AGENTS.md) | `congressional_ai_rhetoric.html` | Active |
 | **AI Agents as Personal Lobbyists & "Constituent Slop"** | [`projects/ai_agents_personal_lobbyists/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/ai_agents_personal_lobbyists/AGENTS.md) | `ai_agents_personal_lobbyists.html` | Active |
 | **TikTok, Instagram & Anti-Immigration Sentiment** | [`projects/tiktok_instagram_anti_immigration/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/tiktok_instagram_anti_immigration/AGENTS.md) | `ecosystem_tiktok_instagram_anti_immigration.html` | Scoping |
+| **Campus AI Governing Regimes & Frame Evolution** | [`projects/campus_ai_regimes/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/campus_ai_regimes/AGENTS.md) | `ecosystem_campus_ai_regimes.html` | Scoping |
 
 ---
 
