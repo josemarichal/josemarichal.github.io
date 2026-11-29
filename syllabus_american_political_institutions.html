@@ -308,6 +308,90 @@
             font-size: 0.92rem;
         }
 
+        .weekly-question-box {
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 0.95rem 1.25rem;
+            margin-bottom: 1.1rem;
+            border-left: 6px solid var(--accent-lime, #bdf000);
+        }
+
+        .weekly-question-label {
+            font-family: var(--font-mono, monospace);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-lime, #bdf000);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .weekly-question-text {
+            font-family: var(--font-display, 'Inter Tight', sans-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .deliverable-strip {
+            background: #f6f6f4;
+            border: 1.5px solid #0a0a0a;
+            border-left: 5px solid #137333;
+            padding: 0.75rem 1rem;
+            margin-top: 0.85rem;
+            font-size: 0.9rem;
+        }
+
+        .deliverable-strip strong {
+            font-family: var(--font-mono, monospace);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: #137333;
+            margin-right: 0.35rem;
+        }
+
+        .loop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .loop-step {
+            background: #ffffff;
+            border: 1.5px solid #0a0a0a;
+            border-top: 4px solid #0a0a0a;
+            padding: 1rem 1.15rem;
+            box-shadow: 3px 3px 0px #0a0a0a;
+        }
+
+        .loop-step.lime-top {
+            border-top-color: var(--accent-lime, #bdf000);
+        }
+
+        .loop-step .step-num {
+            font-family: var(--font-mono, monospace);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted, #6e6e6e);
+            margin-bottom: 0.35rem;
+        }
+
+        .loop-step h4 {
+            margin: 0 0 0.4rem;
+            font-size: 1rem;
+        }
+
+        .loop-step p {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
         .policy-card {
             background: #ffffff;
             border: 1.5px solid var(--border-color, #0a0a0a);
@@ -391,7 +475,7 @@
                     <img alt="José Marichal" src="images/profile_sharpened.png"
                         style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--primary-color, #0a0a0a);" />
                     <h1>POLS 427: American Political Institutions</h1>
-                    <div class="course-subtitle">An American Political Development (APD) Perspective</div>
+                    <div class="course-subtitle">Purpose-Based Reading &amp; Weekly Empirical Research Studio (An APD Perspective)</div>
 
                     <div class="syllabus-meta-grid">
                         <div class="meta-item">
@@ -427,17 +511,39 @@
     </blockquote>
 </section>
 <section class="syllabus-unit">
-                    <h2>Course Goals &amp; Overview</h2>
+                    <h2>Course Goals &amp; The &ldquo;Purpose-Based Reading&rdquo; Model</h2>
                     <p>
-                        The study of American political institutions provides important context for understanding contemporary debates over critical policy issues. This class takes an <strong>American Political Development (APD)</strong> perspective to structure a semester-long exploration into why our political institutions behave the way they do. The course is organized in three distinct phases:
+                        Most political science courses treat reading as passive absorption—asking you to read 60 pages of theory and recite it back on a midterm. This 400-level studio flips that script. Built around <strong>Purpose-Based Reading</strong> and an <strong>American Political Development (APD)</strong> perspective, every week of this seminar begins with a single, concrete empirical question about how American political institutions actually work (or fail).
                     </p>
-                    <ol style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
-                        <li><strong>Current Critiques of American Institutions:</strong> An examination of modern dysfunctions, with particular focus on gridlock, partisan sorting, democratic backsliding, and legislative inaction.</li>
-                        <li><strong>The Historical Evolution of the American State:</strong> Tracing key developmental ideas and inflection points over time, including the primacy of industry, American exceptionalism, race, and civil rights, with intensive emphasis on constitutional design and federalism.</li>
-                        <li><strong>Theories of Institutional Function &amp; Interaction:</strong> Explaining how core American institutions operate—including the legislative branch (House and Senate), executive and bureaucracy, judiciaries, political parties, and interest groups—with special attention paid to inter-branch relationships and coalitions.</li>
-                    </ol>
                     <p>
-                        <em>Prerequisite Note:</em> Because this is a 400-level Political Science course, a foundational understanding of American government (akin to what one receives in an introductory American government or AP Government course) is assumed.
+                        We read classic and contemporary scholarship <em>for a reason</em>: to sharpen the week&rsquo;s question, identify competing institutional hypotheses, and figure out what real-world evidence would test them. Each week culminates in an <strong>original research blog post</strong> powered by public datasets that you locate, interrogate, and analyze with the assistance of <strong>Neon</strong> and other Large Language Models (LLMs).
+                    </p>
+
+                    <div class="loop-grid">
+                        <div class="loop-step lime-top">
+                            <div class="step-num">Step 01 &bull; Monday</div>
+                            <h4>Start With a Question</h4>
+                            <p>Each week opens with one sharp empirical puzzle about Congress, the Presidency, Courts, Parties, or Democratic Norms.</p>
+                        </div>
+                        <div class="loop-step">
+                            <div class="step-num">Step 02 &bull; Tuesday</div>
+                            <h4>Purpose-Based Reading</h4>
+                            <p>Interrogate assigned APD &amp; institutional texts specifically to extract testable mechanisms, rival hypotheses, and key variables.</p>
+                        </div>
+                        <div class="loop-step">
+                            <div class="step-num">Step 03 &bull; Thursday Lab</div>
+                            <h4>Data &amp; LLM Analysis</h4>
+                            <p>Partner with Neon and other LLMs to identify public datasets (Voteview, Congress.gov, SCDB, FEC, V-Dem), write transparent scripts, and run empirical checks.</p>
+                        </div>
+                        <div class="loop-step lime-top">
+                            <div class="step-num">Step 04 &bull; End of Week</div>
+                            <h4>Publish Research Blog</h4>
+                            <p>Synthesize theory + verified data into a 750&ndash;1,000 word public-facing blog post featuring at least one original chart or table.</p>
+                        </div>
+                    </div>
+
+                    <p>
+                        Across 14 research weeks, our questions progress through three phases: <strong>(1) Democratic Norms &amp; Institutional Decay</strong>, <strong>(2) Historical State Building, Racial Orders &amp; Exceptionalism</strong>, and <strong>(3) Core Branches, Parties &amp; Money in Politics</strong>. <em>Prerequisite Note:</em> Foundational familiarity with American government (equivalent to Intro American Government or AP Gov) is assumed.
                     </p>
 
                     <!-- Learning Goals Grid -->
@@ -477,41 +583,38 @@
                 <!-- Course Assignments & Assessment -->
                 <section class="syllabus-unit">
                     <h2>Course Assignments &amp; Grading</h2>
-                    <p>Your semester grade will be determined by performance across four core assignments totaling 100 points:</p>
+                    <p>Rather than traditional midterm and final exams, your grade reflects sustained weekly empirical research, collaborative data lab craft, and public scholarship totaling 100 points:</p>
 
                     <div class="policy-card">
-                        <h4>1. Discussion Leadership &bull; 10 Points</h4>
+                        <h4>1. Weekly Original Research Blog Posts &bull; 60 Points (12 &times; 5 pts; lowest 1 of 13 dropped)</h4>
                         <p>
-                            One Friday during the semester, you will be responsible for leading class discussion on the readings assigned for that day. You will lead a discussion that draws out the central theoretical arguments and empirical claims from the readings. To guide your peers, you will prepare a set of thought-provoking questions for group discussion. In addition, you will write and submit a 
-                            <a href="http://www2.southeastern.edu/Academics/Faculty/elejeune/critique.htm" target="_blank">5&ndash;7 page critical analysis paper based on the readings</a>. Questions and responses will be evaluated on intellectual thoughtfulness, rigor, and clarity.
-                        </p>
-                    </div>
-
-                    <div class="policy-card">
-                        <h4>2. Class &amp; Discussion Participation &bull; 10 Points</h4>
-                        <p>
-                            Prior to class periods, you will post your reflections on the assigned readings as a comment on the class discussion forum. You will be expected to arrive in class prepared to actively discuss your reflections with peers, serving as the springboard for deeper inquiry into the topic. Evaluation focuses on consistent engagement, evidence of completed readings, and critical reflection.
-                        </p>
-                    </div>
-
-                    <div class="policy-card">
-                        <h4>3. Mid-Term &amp; Final Essay Exams &bull; 50 Points (2 &times; 25 pts)</h4>
-                        <p>
-                            We will evaluate our study of American political institutions through two comprehensive essay exams requiring you to apply foundational theories and APD concepts to current institutional dilemmas:
+                            At the end of every research week (due Fridays by 11:59 PM), you will publish a <strong>750&ndash;1,000 word original research blog post</strong> answering that week&rsquo;s institutional question. Every post must include:
                         </p>
                         <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
-                            <li><strong><a href="https://docs.google.com/document/d/1PnzC_50xC4d8DQFKlfynixPhm4mx5mvQ6ZJ2DG_Ytsc/pub" target="_blank">Exam #1 (Take-Home Essay)</a> &bull; 25 Points:</strong> Handed out on March 6; due March 13. Covers foundational definitions of democracy, democratic backsliding, critiques of the state, exceptionalism, and legislative gridlock.</li>
-                            <li><strong><a href="https://docs.google.com/document/d/1ubS6NoYHXO_TbZP9ACWOB3TP7fqtYU3WQZojkllTlzY/pub" target="_blank">Exam #2 (Take-Home Essay)</a> &bull; 25 Points:</strong> Handed out on April 26; due May 5. Covers the presidency, bureaucracy, judicial politics, political parties, and interest-group mobilization.</li>
+                            <li><strong>Purpose-Based Framing:</strong> Explicitly connect the week&rsquo;s assigned readings to a clear, testable hypothesis.</li>
+                            <li><strong>Original Empirical Evidence:</strong> Identify a real public dataset (with the help of Neon and other LLMs) and include at least <strong>one original chart, table, or quantitative/archival finding</strong> you produced and verified yourself.</li>
+                            <li><strong>AI &amp; Methods Transparency Note:</strong> A brief 3&ndash;4 sentence footnote stating which dataset you used, which LLM (e.g., Neon, Gemini, Claude) assisted with data discovery or code, and how you independently verified every statistic.</li>
                         </ul>
                     </div>
 
                     <div class="policy-card">
-                        <h4>4. Institutions Advocacy Project &amp; Presentation &bull; 30 Points</h4>
+                        <h4>2. Purpose-Based Seminar Prep, Data Studio &amp; Peer Review &bull; 15 Points</h4>
                         <p>
-                            At the close of the semester, you will author a research-based policy brief addressed to an advocacy organization on a policy issue of your choosing detailing the institutional challenges and opportunities for achieving policy goals at the national level (<a href="https://docs.google.com/document/d/1vZbWsnqyvl1qnn31h7JHVB_2SM-R_4QpVArHBCR_iO0/pub" target="_blank">View Project Guidelines</a>).
+                            On Tuesdays, you arrive ready to interrogate the readings for testable mechanisms and variables. On Thursdays, you actively participate in our live Data &amp; LLM Research Studio. Each week, you also post constructive empirical feedback on <strong>two classmates&rsquo; blog posts</strong> (checking data claims, suggesting rival explanations, or strengthening visualizations).
                         </p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h4>3. Capstone Research Portfolio &amp; Public Showcase &bull; 25 Points</h4>
                         <p>
-                            Acting as an institutional consultant, you will analyze why past efforts may have stalled (e.g., explaining why gun violence prevention legislation faces persistent congressional gridlock) and provide an actionable roadmap rooted in institutional design, history, and rules. The final paper is 10&ndash;15 pages in length, accompanied by a 5&ndash;10 minute conference-style presentation.
+                            At the close of the semester, you will curate your <strong>three strongest weekly blog posts</strong> into a cohesive digital portfolio and expand one of them into a <strong>flagship 2,000&ndash;2,500 word public-facing institutional research essay</strong> with deeper historical/empirical analysis, robustness checks, and publication-ready graphics. You will present your flagship findings in a 7&ndash;10 minute conference-style showcase during Finals Week.
+                        </p>
+                    </div>
+
+                    <div class="policy-card" style="background: #f8fafc; border-left: 5px solid #0a0a0a;">
+                        <h4>AI Co-Pilot &amp; Empirical Verification Policy (Using Neon &amp; Other LLMs)</h4>
+                        <p>
+                            In this seminar, <strong>Neon and other LLMs are core research instruments, not ghostwriters</strong>. You are encouraged to use LLMs to brainstorm operational definitions, locate public government datasets, write Python/R/spreadsheet analysis code, and debug charts. However, <strong>you are 100% epistemically accountable for every claim, citation, and number you publish</strong>. Submitting hallucinated citations, unverified LLM-generated statistics, or AI-written prose without human analysis violates Academic Honesty and receives an automatic zero for that week&rsquo;s post.
                         </p>
                     </div>
 
@@ -527,29 +630,19 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Discussion Leadership &amp; Critical Essay</td>
-                                <td>10 points</td>
-                                <td>10%</td>
+                                <td>Weekly Original Research Blog Posts (12 of 13 weeks &times; 5 pts)</td>
+                                <td>60 points</td>
+                                <td>60%</td>
                             </tr>
                             <tr>
-                                <td>Class Discussion &amp; Forum Participation</td>
-                                <td>10 points</td>
-                                <td>10%</td>
+                                <td>Purpose-Based Seminar Prep, Data Studio &amp; Peer Critique</td>
+                                <td>15 points</td>
+                                <td>15%</td>
                             </tr>
                             <tr>
-                                <td>Exam #1 (Foundations &amp; Congress)</td>
+                                <td>Capstone Research Portfolio, Flagship Essay &amp; Showcase</td>
                                 <td>25 points</td>
                                 <td>25%</td>
-                            </tr>
-                            <tr>
-                                <td>Exam #2 (Presidency, Courts &amp; Parties)</td>
-                                <td>25 points</td>
-                                <td>25%</td>
-                            </tr>
-                            <tr>
-                                <td>Institutions Advocacy Project &amp; Presentation</td>
-                                <td>30 points</td>
-                                <td>30%</td>
                             </tr>
                             <tr style="font-weight: 700; background-color: #f6f6f4;">
                                 <td>Total Accumulated Points</td>
@@ -658,611 +751,525 @@
                     </div>
                 </section>
 
-                <!-- Detailed Schedule of Readings -->
+                <!-- Detailed Schedule of Weekly Research Modules -->
                 <section class="syllabus-unit">
-                    <h2>Schedule of Readings &amp; Seminar Modules</h2>
+                    <h2>Weekly Purpose-Based Research Schedule</h2>
+                    <p style="margin-bottom: 1.5rem;">
+                        Every week follows the same research cadence: <strong>Tuesday</strong> interrogates the readings to sharpen the week&rsquo;s question and derive testable hypotheses; <strong>Thursday</strong> is a hands-on Data &amp; LLM Lab using <strong>Neon</strong> and other LLMs to find public datasets and run analysis; <strong>Friday (11:59 PM)</strong> you publish your original research blog post.
+                    </p>
 
-                    <!-- Module 1: Intro -->
+                    <!-- Week 1: Intro & Practice Sprint -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Phase I &bull; Module 1: Course Orientation &amp; The Fragility of Democratic Norms</h3>
-                            <span class="week-dates">Jan 18 &ndash; Jan 20</span>
+                            <h3 class="week-title">Phase I &bull; Week 1: Orientation &amp; The Fragility of Democratic Norms</h3>
+                            <span class="week-dates">Week 1 &bull; Practice Sprint</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Why do unwritten democratic norms erode even when formal constitutional rules remain intact?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Jan 18</span>
-                                <span class="topic">Course Introduction &amp; Syllabus Review</span>
-                            </div>
-                            <p>Overview of course themes, American Political Development (APD), seminar expectations, and assignments.</p>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Jan 20</span>
-                                <span class="topic">Introduction to American Institutional Dynamics</span>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Norms, Cynicism &amp; Institutional Decay</span>
                                 <a class="slide-link" href="https://docs.google.com/presentation/d/101F1OJadEiXBph2HaMv5LI4OZchdgPK92rVMwhoy8-0/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
                             </div>
                             <ul class="readings-list">
-                                <li>Lawless and Fox (2015). <a href="https://www.washingtonpost.com/news/book-party/wp/2015/05/20/why-we-may-never-have-a-millennial-president/?utm_term=.2b0adb3b9863" target="_blank">Why We May Never Have a Millennial President</a> &amp; <a href="https://www.brookings.edu/blog/fixgov/2015/07/07/just-say-run-how-to-overcome-cynicism-and-inspire-young-people-to-run-for-office/" target="_blank">Just Say Run: How to Overcome Cynicism and Inspire Young People to Run for Office</a>. <em>Brookings</em>.</li>
+                                <li>Lawless and Fox (2015). <a href="https://www.washingtonpost.com/news/book-party/wp/2015/05/20/why-we-may-never-have-a-millennial-president/?utm_term=.2b0adb3b9863" target="_blank">Why We May Never Have a Millennial President</a> &amp; <a href="https://www.brookings.edu/blog/fixgov/2015/07/07/just-say-run-how-to-overcome-cynicism-and-inspire-young-people-to-run-for-office/" target="_blank">Just Say Run</a>. <em>Brookings</em>.</li>
                                 <li>Masket (2016). <a href="https://psmag.com/the-toughest-death-of-2016-the-democratic-norms-that-used-to-guide-our-political-system-cc7f6b4361fa#.3vkdp3u9g" target="_blank">The Toughest Death of 2016: The Democratic Norms That Used to Guide Our Political System</a>. <em>Pacific Standard</em>.</li>
                                 <li>Noel (2012). <a href="http://faculty.georgetown.edu/hcn4/Downloads/Noel_Forum.PDF" target="_blank">10 Things Political Scientists Know that You Don't</a>. <em>The Forum</em>.</li>
                                 <li>Dart-Throwing Chimp (2011). <a href="https://dartthrowingchimp.wordpress.com/2011/11/30/daniel-ortega-shows-us-how-to-dismantle-a-democracy-21st-century-style/" target="_blank">Dismantling a Democracy in the 21st Century</a>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Onboarding to Neon &amp; LLM-Assisted Data Discovery</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Hands-on setup: prompting Neon and LLMs to operationalize &ldquo;democratic norms,&rdquo; locate public data (Pew Research Trust in Government series, Bright Line Watch expert surveys), and audit an AI-generated chart for errors.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #0 (Ungraded Practice):</strong> Publish a 400-word pilot post pairing one trend line from Pew&rsquo;s Trust in Government dataset with Masket&rsquo;s argument on norm erosion.
+                        </div>
                     </div>
 
-                    <!-- Module 2: Definitions of Democracy -->
+                    <!-- Week 2: Definitions of Democracy -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 2: Theoretical Definitions of Democracy</h3>
-                            <span class="week-dates">Jan 23 &ndash; Jan 27</span>
+                            <h3 class="week-title">Week 2: Measuring Democracy &mdash; Polyarchy vs. Minimalism</h3>
+                            <span class="week-dates">Week 2 &bull; Blog Post #1</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Does the United States score differently as a democracy depending on whether we measure it through Dahl&rsquo;s polyarchy, Schmitter &amp; Karl&rsquo;s substantive criteria, or Przeworski&rsquo;s minimalist turnover?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Jan 23</span>
-                                <span class="topic">Polyarchy and Participation</span>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Conceptualizing What We Measure</span>
                             </div>
                             <ul class="readings-list">
                                 <li>Dahl (1972). <a href="http://dispes.units.it/sites/dispes.units.it/files/all_pers/Dahl%20Poliarchy001.pdf" target="_blank">Polyarchy: Participation and Opposition</a>.</li>
-                                <li><em>Optional:</em> <a href="http://iipdigital.usembassy.gov/media/pdf/books/governed.pdf" target="_blank">How the US is Governed</a>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Jan 25</span>
-                                <span class="topic">Substantive and Procedural Democracy</span>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Schmitter and Lynn Karl (1995). <a href="http://www.ned.org/docs/Philippe-C-Schmitter-and-Terry-Lynn-Karl-What-Democracy-is-and-Is-Not.pdf" target="_blank">What Democracy Is... and What It Is Not</a>. <em>Journal of Democracy</em>.</li>
-                                <li><em>Optional:</em> <a href="https://usa.usembassy.de/etexts/gov/constitution.pdf" target="_blank">The U.S. Constitution Explained</a> &amp; <a href="http://billmoyers.com/story/federalism-explained/" target="_blank">Federalism Explained (Bill Moyers)</a>.</li>
+                                <li>Przeworski (1999). <a href="http://www.u.arizona.edu/~zshipley/pol437/docs/Przeworski.pdf" target="_blank">Minimalist Conception of Democracy: A Defense</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Jan 27</span>
-                                <span class="topic">Minimalist Conceptions of Democracy</span>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Varieties of Democracy (V-Dem) &amp; Freedom House</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Przeworski (1999). <a href="http://www.u.arizona.edu/~zshipley/pol437/docs/Przeworski.pdf" target="_blank">Minimalist Conception of Democracy: A Defense</a>.</li>
-                                <li><em>Optional:</em> <a href="https://usa.usembassy.de/etexts/gov/peoplerights.pdf" target="_blank">Rights of the People</a> &bull; PBS Frontline: <em>Divided States</em>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to pull U.S. time-series indicators from <strong>V-Dem</strong> (Electoral vs. Liberal vs. Participatory Democracy indices) and <strong>Freedom House</strong>, contrasting how different theoretical definitions yield divergent trajectories since 1970.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #1 (5 pts):</strong> Compare at least two U.S. democracy indices over time and argue which theoretical definition (Dahl, Schmitter &amp; Karl, or Przeworski) best captures current institutional performance.
                         </div>
                     </div>
 
-                    <!-- Module 3: Threats to Democracy -->
+                    <!-- Week 3: Democratic Backsliding -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 3: Threats to Democracy &amp; Democratic Backsliding</h3>
-                            <span class="week-dates">Jan 30 &ndash; Feb 3</span>
+                            <h3 class="week-title">Week 3: Democratic Backsliding &amp; Institutional Resilience</h3>
+                            <span class="week-dates">Week 3 &bull; Blog Post #2</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Which specific institutional guardrails fail first during episodes of democratic backsliding&mdash;and where do U.S. indicators currently sit?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Jan 30</span>
-                                <span class="topic">Evaluating Democratic Backsliding</span>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Survival, Breakdown &amp; Early Warning Signs</span>
                             </div>
                             <ul class="readings-list">
-                                <li>Lust and Waldner (2015). <a href="http://pdf.usaid.gov/pdf_docs/PBAAD635.pdf" target="_blank">Unwelcome Change: Evaluating Democratic Backsliding</a> (pages 1&ndash;15 and 44&ndash;48). USAID.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 1</span>
-                                <span class="topic">Democratic Durability &amp; Resilience</span>
-                            </div>
-                            <ul class="readings-list">
+                                <li>Lust and Waldner (2015). <a href="http://pdf.usaid.gov/pdf_docs/PBAAD635.pdf" target="_blank">Unwelcome Change: Evaluating Democratic Backsliding</a> (pp. 1&ndash;15, 44&ndash;48). USAID.</li>
                                 <li>Mainwaring and P&eacute;rez-Li&ntilde;&aacute;n (2013). <a href="http://d-scholarship.pitt.edu/23142/1/24.2.mainwaring.pdf" target="_blank">Why Democracies Survive</a>. <em>Journal of Democracy</em>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 3</span>
-                                <span class="topic">Institutional Breakdown and Failure</span>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Kapstein and Converse (2008). <a href="http://cddrl.fsi.stanford.edu/sites/default/files/19.4.kapstein.pdf" target="_blank">Why Democracies Fail</a>. <em>Journal of Democracy</em>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Bright Line Watch &amp; Comparative Backsliding Cases</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to query <strong>Bright Line Watch</strong> expert vs. public surveys (or V-Dem horizontal accountability scores) comparing executive constraints, judicial independence, and electoral administration across the U.S. and peer democracies.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #2 (5 pts):</strong> Identify the highest-risk and most resilient U.S. institutional guardrails using empirical survey/index data, evaluating whether Lust &amp; Waldner&rsquo;s backsliding criteria are met.
+                        </div>
                     </div>
 
-                    <!-- Module 4: Critiques of the American State -->
+                    <!-- Week 4: Institutional Decay & Polarization -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 4: Critiques of the American State &amp; Institutional Decay</h3>
-                            <span class="week-dates">Feb 6 &ndash; Feb 10</span>
+                            <h3 class="week-title">Week 4: Vetocracy, Institutional Decay &amp; Polarization vs. Sorting</h3>
+                            <span class="week-dates">Week 4 &bull; Blog Post #3</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Are American voters genuinely ideologically polarized, or has institutional dysfunction been driven primarily by partisan sorting and elite vetocracy?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 6</span>
-                                <span class="topic">Institutional Decay and Vetocracy</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1aC0oAjPbSYPRoGQAYtJnIt7SRK4pSwdK9QI0Ot42oAA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Vetocracy, Chaos &amp; The Fiorina&ndash;Abramowitz Debate</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1aC0oAjPbSYPRoGQAYtJnIt7SRK4pSwdK9QI0Ot42oAA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1sL9SKDrGCaxd6q2Grx_IX5DGVZydTMjfRkaDSCPQke8/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
-                                <li>Fukuyama (2013). <a href="http://www.the-american-interest.com/articles/2013/12/08/the-decay-of-american-political-institutions/" target="_blank">The Decay of American Political Institutions</a>. <em>The American Interest</em>, with response by Kevin Drum (<a href="http://www.motherjones.com/kevin-drum/2013/12/conservative-diagnoses-decay-american-political-institutions" target="_blank">Mother Jones</a>).</li>
-                                <li>Brands (2014). <a href="http://www.strategicstudiesinstitute.army.mil/pubs/parameters/issues/Winter_2015-16/4_Brands.pdf" target="_blank">Rethinking America's Grand Strategy</a>. <em>Parameters</em>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 8</span>
-                                <span class="topic">Dysfunctional Intermediaries &amp; Chaos</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1dTKSJluMSnmU4NVtN2UOaj0JJRDBuHZXyNBOWjm2DSE/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
+                                <li>Fukuyama (2013). <a href="http://www.the-american-interest.com/articles/2013/12/08/the-decay-of-american-political-institutions/" target="_blank">The Decay of American Political Institutions</a>. <em>The American Interest</em> (with Kevin Drum response).</li>
                                 <li>Rauch (2016). <a href="http://www.theatlantic.com/magazine/archive/2016/07/how-american-politics-went-insane/485570/" target="_blank">How American Politics Went Insane</a>. <em>The Atlantic</em>.</li>
+                                <li>Fiorina (2013). <a href="http://www.twc.edu/sites/default/files/assets/America%E2%80%99s_Missing_Moderates_%20Hiding_in_Plain_Sight_The_American_Interest.pdf" target="_blank">America's Missing Moderates</a> &amp; Abramowitz and Fiorina (2013). <a href="http://www.twc.edu/sites/default/files/assets/Polarized_or_Sorted_%20Just_Whats_Wrong_With_Our_Politics_Anyway_The_American_Interest.pdf" target="_blank">Polarized or Sorted?</a></li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 10</span>
-                                <span class="topic">Polarization vs. Sorting</span>
-                                <span class="speaker-tag">Discussion Leader: Morgan</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1sL9SKDrGCaxd6q2Grx_IX5DGVZydTMjfRkaDSCPQke8/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: ANES Ideological Distributions vs. Voteview DW-NOMINATE</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Fiorina (2013). <a href="http://www.twc.edu/sites/default/files/assets/America%E2%80%99s_Missing_Moderates_%20Hiding_in_Plain_Sight_The_American_Interest.pdf" target="_blank">America's Missing Moderates: Hiding in Plain Sight</a>. <em>The American Interest</em>.</li>
-                                <li>Abramowitz and Fiorina (2013). <a href="http://www.twc.edu/sites/default/files/assets/Polarized_or_Sorted_%20Just_Whats_Wrong_With_Our_Politics_Anyway_The_American_Interest.pdf" target="_blank">Polarized or Sorted? Just What's Wrong With Our Politics Anyway?</a> <em>The American Interest</em>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to contrast mass public ideology distributions in the <strong>ANES Time Series</strong> against elite congressional roll-call ideal points from <strong>Voteview (DW-NOMINATE)</strong> to adjudicate Fiorina vs. Abramowitz directly.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #3 (5 pts):</strong> Test Fiorina&rsquo;s sorting thesis against Abramowitz&rsquo;s polarization thesis using ANES and/or Voteview data, presenting one visual comparison of mass vs. elite divergence.
                         </div>
                     </div>
 
-                    <!-- Module 5: American Exceptionalism -->
+                    <!-- Week 5: American Exceptionalism -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Phase II &bull; Module 5: Features of the American State &mdash; Exceptionalism</h3>
-                            <span class="week-dates">Feb 13 &ndash; Feb 17</span>
+                            <h3 class="week-title">Phase II &bull; Week 5: American Exceptionalism &amp; The Welfare State</h3>
+                            <span class="week-dates">Week 5 &bull; Blog Post #4</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">How &ldquo;exceptional&rdquo; is the American political economy today when we measure social spending, labor union density, and inequality against peer OECD democracies?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 13</span>
-                                <span class="topic">Debating the Exceptional Nation</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/17sJMI8btbki7nkzA70XIZKY0o63LKmOcWuUxpY7UTe4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Two Foundings &amp; Why No Socialism?</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/17sJMI8btbki7nkzA70XIZKY0o63LKmOcWuUxpY7UTe4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1B5Xv5-7_sqojppsyLdYS6HlGnDnJPphD3iXrJLjXHaA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
                                 <li>Karabel and Laurelson (2012). <a href="http://webcache.googleusercontent.com/search?q=cache:b-X6C2foqWQJ:irle.berkeley.edu/files/2012/Prices-Matter.pdf+&amp;cd=1&amp;hl=en&amp;ct=clnk&amp;gl=us" target="_blank">An Exceptional Nation?</a> UC Berkeley IRLE.</li>
+                                <li>Lowi (1985). <a href="https://ezproxy.callutheran.edu/login?url=http://search.ebscohost.com/login.aspx?direct=true&amp;db=s3h&amp;AN=10867912&amp;site=ehost-live&amp;scope=site" target="_blank">Why Is There No Socialism in the United States?</a> &amp; Lipset (2000). <a href="http://www.ropercenter.uconn.edu/public-perspective/ppscan/112/112031.pdf" target="_blank">Socialism: Not in the United States</a>.</li>
+                                <li>Lim (2014). <a href="http://elvinlim.com/APT.pdf" target="_blank">America's Two Foundings</a> &amp; Wertheim (2017). <a href="http://www.columbia.edu/~saw2156/TrumpVExceptionalism.pdf" target="_blank">Trump and American Exceptionalism</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 15</span>
-                                <span class="topic">Why No Socialism in America? &amp; The Two Foundings</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1B5Xv5-7_sqojppsyLdYS6HlGnDnJPphD3iXrJLjXHaA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1IAobF1MGXQny0RU7FMqbKIPwGt31y7br45XIpB4zTNI/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: OECD Social Expenditure (SOCX), BLS Union Density &amp; World Inequality Database</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Lowi (1985). <a href="https://ezproxy.callutheran.edu/login?url=http://search.ebscohost.com/login.aspx?direct=true&amp;db=s3h&amp;AN=10867912&amp;site=ehost-live&amp;scope=site" target="_blank">Why Is There No Socialism in the United States?</a> (CLU Proxy Login Required).</li>
-                                <li>Lipset (2000). <a href="http://www.ropercenter.uconn.edu/public-perspective/ppscan/112/112031.pdf" target="_blank">Socialism: Not in the United States</a>. <em>Public Perspective</em>.</li>
-                                <li>Lim (2014). <a href="http://elvinlim.com/APT.pdf" target="_blank">America's Two Foundings</a>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to compare U.S. public vs. net (tax-subsidized private) social spending in <strong>OECD SOCX</strong> alongside <strong>BLS/OECD</strong> union density and Gini coefficients—testing whether the U.S. has a &ldquo;weak&rdquo; state or a &ldquo;submerged&rdquo; state.</p>
                         </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 17</span>
-                                <span class="topic">Exceptionalism in the Trump Era</span>
-                                <span class="speaker-tag">Discussion Leader: Olivia</span>
-                            </div>
-                            <ul class="readings-list">
-                                <li>Wertheim (2017). <a href="http://www.columbia.edu/~saw2156/TrumpVExceptionalism.pdf" target="_blank">Trump and American Exceptionalism</a>. Columbia University.</li>
-                                <li>Publius Decius Mus (2017). <a href="http://www.claremont.org/crb/basicpage/the-flight-93-election/" target="_blank">The Flight 93 Election</a>. <em>Claremont Review of Books</em>.</li>
-                            </ul>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #4 (5 pts):</strong> Publish a cross-national empirical check of American exceptionalism using OECD/WID data, distinguishing ideological myths from measurable institutional differences.
                         </div>
                     </div>
 
-                    <!-- Module 6: Development of the American State -->
+                    <!-- Week 6: Development of the American State & Paranoid Style -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 6: The Development of the American State</h3>
-                            <span class="week-dates">Feb 20 &ndash; Feb 24</span>
+                            <h3 class="week-title">Week 6: State Building, Foreign Policy &amp; The Paranoid Style</h3>
+                            <span class="week-dates">Week 6 &bull; Blog Post #5</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Does Hofstadter&rsquo;s &ldquo;paranoid style&rdquo; spike cyclically during moments of institutional upheaval, or has conspiratorial rhetoric permanently shifted inside official political discourse?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 20</span>
-                                <span class="topic">Presidents' Day &mdash; No Class</span>
-                            </div>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 22</span>
-                                <span class="topic">Foreign Policy Traditions &amp; State Building</span>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: State Capacity, Foreign Traditions &amp; Conspiracy</span>
                                 <a class="slide-link" href="https://docs.google.com/presentation/d/1f53s8E7Yd-SYlEFf-64Z5Zr9jV5btlpKUsW430IyGJo/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <div class="assignment-callout">
-                                <strong>Milestone:</strong> Start formulating your Advocacy Project proposal. Topic selection due next week.
                             </div>
                             <ul class="readings-list">
                                 <li>O'Connor (2009). <a href="http://ussc.edu.au/ussc/assets/media/docs/publications/0910_oconnor_usforeignpolicy.pdf" target="_blank">American Foreign Policy Traditions</a>. USSC.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Feb 24</span>
-                                <span class="topic">The Paranoid Style and Conspiracy in American Politics</span>
-                                <span class="speaker-tag">Discussion Leader: Anson</span>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Hofstadter (1964). <a href="https://blog.lix.cc/wp-content/uploads/2011/05/Hofstadter-Paranoid-Style-American-Politics.pdf" target="_blank">The Paranoid Style in American Politics</a>. <em>Harper's Magazine</em>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Congressional Record / American Presidency Project Text Mining</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to design a transparent keyword or rhetorical-frame audit across the <strong>Congressional Record</strong>, <strong>American Presidency Project</strong> speeches, or <strong>ANES</strong> institutional trust / conspiracy items.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #5 (5 pts):</strong> Operationalize one measurable indicator of Hofstadter&rsquo;s &ldquo;paranoid style&rdquo; (or foreign-policy state building) in text or survey data and chart its shift over time.
+                        </div>
                     </div>
 
-                    <!-- Module 7: Change in the American State -->
+                    <!-- Week 7: Racial Orders & Realignment -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 7: Change, Racial Orders &amp; Realignment</h3>
-                            <span class="week-dates">Feb 27 &ndash; Mar 3</span>
+                            <h3 class="week-title">Week 7: Racial Orders, Ideals vs. Institutions &amp; Realignment</h3>
+                            <span class="week-dates">Week 7 &bull; Blog Post #6</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">How do competing &ldquo;racial orders&rdquo; reshape electoral coalitions and institutional outcomes across critical elections—and does Mayhew&rsquo;s critique overturn realignment theory?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Feb 27</span>
-                                <span class="topic">Racial Orders in American Political Development</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1x-GKEMKqndftobuhfjo2s29OFnYNHQvr181FOJZbLVA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Institutional Change &amp; Competing Orders</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1x-GKEMKqndftobuhfjo2s29OFnYNHQvr181FOJZbLVA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1YJS-UttXPwhelZfylrvawMeWvJRA_smVg7kaADqRHUE/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
-                                <li>King and Smith (2005). <a href="http://web1.millercenter.org/apd/colloquia/pdf/col_2004_0408_smith.pdf" target="_blank">Racial Orders in American Political Development</a>. Miller Center / <em>APSR</em>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 1</span>
-                                <span class="topic">American Ideals vs. American Institutions</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1WaOdBcmpmJXqRD8CXs8z4WMGKjIC5FCIkJrFNOOhsUs/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
+                                <li>King and Smith (2005). <a href="http://web1.millercenter.org/apd/colloquia/pdf/col_2004_0408_smith.pdf" target="_blank">Racial Orders in American Political Development</a>. <em>APSR</em>.</li>
                                 <li>Huntington (1982). <a href="http://spot.colorado.edu/~mcguire/IVI.htm" target="_blank">American Ideals vs. American Institutions</a>. <em>Political Science Quarterly</em>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 3</span>
-                                <span class="topic">Electoral Realignments and Critical Elections</span>
-                                <span class="speaker-tag">Discussion Leader: Peter</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1YJS-UttXPwhelZfylrvawMeWvJRA_smVg7kaADqRHUE/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Mayhew (2007). <a href="http://www.uvm.edu/~dguber/POLS125/articles/mayhew.pdf" target="_blank">Electoral Realignments</a>. <em>Annual Review of Political Science</em>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: MIT Election Data + Science Lab &amp; U.S. Census Demographic Shifts</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to analyze county- or state-level partisan vote swings from <strong>MIT Election Lab</strong> alongside <strong>ANES</strong> racial-attitude or demographic turnout trends to test gradual secular realignment vs. sudden critical-election breaks.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #6 (5 pts):</strong> Pick one putative &ldquo;realigning&rdquo; shift (historical or contemporary), test it with election/survey data, and evaluate whether King &amp; Smith or Mayhew explains the evidence better.
+                        </div>
                     </div>
 
-                    <!-- Module 8: Congress - The House -->
+                    <!-- Week 8: Congress - The House -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Phase III &bull; Module 8: Congress &mdash; The House of Representatives</h3>
-                            <span class="week-dates">Mar 6 &ndash; Mar 10</span>
+                            <h3 class="week-title">Phase III &bull; Week 8: Congress &mdash; The House, Incentives &amp; Earmarks</h3>
+                            <span class="week-dates">Week 8 &bull; Blog Post #7</span>
                         </div>
-                        <div class="assignment-callout">
-                            <strong>Exam Handout:</strong> <a href="https://docs.google.com/document/d/1PnzC_50xC4d8DQFKlfynixPhm4mx5mvQ6ZJ2DG_Ytsc/pub" target="_blank">Exam #1 Distributed Monday, March 6</a> (Due March 13).
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Does the return of congressional earmarks (&ldquo;Community Project Funding&rdquo;) actually grease the wheels of bipartisan legislative coalitions, or does it mostly reward safe partisans?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Mar 6</span>
-                                <span class="topic">Reforming and Fixing the House</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/107MBSBbO9IBi_dDjxNlNu_BCtMo-l-Jl0NLgkxYhU04/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Reelection Incentives &amp; Distributive Politics</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/107MBSBbO9IBi_dDjxNlNu_BCtMo-l-Jl0NLgkxYhU04/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1lwvNQ7RmADFJCKtqrfxJHqsRgji1m-Faf8iFAuEvT6Y/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
                                 <li>Cooper (2014). <a href="http://bostonreview.net/cooper-fixing-congress" target="_blank">Fixing Congress</a>. <em>Boston Review</em>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 8</span>
-                                <span class="topic">Theorizing About Congressional Behavior</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1U4tZluPv7ZonMiNL4dlKlfaG3PtoLAzl5oBu1Qf0NfY/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Mayhew. <a href="http://campuspress.yale.edu/davidmayhew/files/2013/04/mayhew_theorizingaboutcongress.pdf" target="_blank">Theorizing About Congress</a>. Yale University.</li>
+                                <li>Sciara (2012). <a href="http://www.uctc.net/access/41/access-41-pork.pdf" target="_blank">Peering Inside the Pork Barrel</a> &amp; Evans (2004). <a href="http://catdir.loc.gov/catdir/samples/cam041/2003069688.pdf" target="_blank">Greasing the Wheels: Using Earmarks to Build Legislative Coalitions</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Mar 10</span>
-                                <span class="topic">Pork Barrel Politics &amp; Distributive Coalitions</span>
-                                <span class="speaker-tag">Discussion Leader: Joel</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1lwvNQ7RmADFJCKtqrfxJHqsRgji1m-Faf8iFAuEvT6Y/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: House Appropriations Earmark Disclosures &amp; Center for Effective Lawmaking</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Sciara (2012). <a href="http://www.uctc.net/access/41/access-41-pork.pdf" target="_blank">Peering Inside the Pork Barrel</a>. <em>ACCESS Magazine</em>.</li>
-                                <li>Evans (2004). <a href="http://catdir.loc.gov/catdir/samples/cam041/2003069688.pdf" target="_blank">Greasing the Wheels: Using Earmarks to Build Legislative Coalitions</a>. Cambridge University Press.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to merge <strong>House Community Project Funding</strong> earmark tables (or <strong>Center for Effective Lawmaking</strong> LES scores) with district partisanship and seniority to test Evans&rsquo;s coalition-building theory.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #7 (5 pts):</strong> Analyze who wins earmarks or high Legislative Effectiveness Scores in the U.S. House and evaluate whether distributive politics still builds bipartisan coalitions.
                         </div>
                     </div>
 
-                    <!-- Module 9: Congress - Senate and Gridlock -->
+                    <!-- Week 9: Congress - Senate & Gridlock -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 9: Congress &mdash; The Senate &amp; Legislative Gridlock</h3>
-                            <span class="week-dates">Mar 13 &ndash; Mar 17</span>
+                            <h3 class="week-title">Week 9: Congress &mdash; The Senate, Filibusters &amp; Gridlock</h3>
+                            <span class="week-dates">Week 9 &bull; Blog Post #8</span>
                         </div>
-                        <div class="assignment-callout">
-                            <strong>Deadline:</strong> Exam #1 Due Monday, March 13.
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 13</span>
-                                <span class="topic">The Senate's Slide into Paralysis</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1GeeO47iWzTx0Oabr3459FdtiAEOUgZsnC-eC5D5POv4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
-                                <li>New York Times (2012). <a href="http://www.nytimes.com/2012/11/25/us/politics/new-senates-first-task-will-likely-be-trying-to-fix-itself.html?pagewanted=all&amp;_r=0" target="_blank">The Senate's Long Slide to Gridlock</a>.</li>
-                                <li>Packer (2010). <a href="http://www.newyorker.com/magazine/2010/08/09/the-empty-chamber" target="_blank">The Empty Chamber</a>. <em>The New Yorker</em>.</li>
-                            </ul>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Is the modern 60-vote Senate filibuster actually responsible for declining landmark legislation, or is legislative stalemate driven primarily by divided government and partisan distance?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Mar 15</span>
-                                <span class="topic">Filibuster Evolution and Supermajority Rules</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1KofLc8fH0Pm_OjYLLCm6CQ_gR8kfXHnVBgXqtGLRQf8/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Supermajority Rules &amp; Stalemate</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1GeeO47iWzTx0Oabr3459FdtiAEOUgZsnC-eC5D5POv4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1KofLc8fH0Pm_OjYLLCm6CQ_gR8kfXHnVBgXqtGLRQf8/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
+                                <li>New York Times (2012). <a href="http://www.nytimes.com/2012/11/25/us/politics/new-senates-first-task-will-likely-be-trying-to-fix-itself.html?pagewanted=all&amp;_r=0" target="_blank">The Senate's Long Slide to Gridlock</a> &amp; Packer (2010). <a href="http://www.newyorker.com/magazine/2010/08/09/the-empty-chamber" target="_blank">The Empty Chamber</a>.</li>
                                 <li>Koger. <a href="http://works.bepress.com/cgi/viewcontent.cgi?article=1026&amp;context=gregorykoger" target="_blank">The Rise of the 60 Vote Senate</a>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 17</span>
-                                <span class="topic">The Dysfunctional Congress</span>
-                                <span class="speaker-tag">Discussion Leader: Matthew</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/107MBSBbO9IBi_dDjxNlNu_BCtMo-l-Jl0NLgkxYhU04/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
                                 <li>Binder. <a href="http://sarahbinder.weebly.com/uploads/3/1/8/8/31889891/binder_page_proof_arps_dysfunctional_congress.pdf" target="_blank">The Dysfunctional Congress</a>. <em>Annual Review of Political Science</em>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Senate Cloture Motions, Congress.gov Enactments &amp; Binder Stalemate Data</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to pull official <strong>Senate.gov Cloture Motion Counts</strong> alongside <strong>Congress.gov</strong> public laws enacted (or Sarah Binder&rsquo;s stalemate index) across unified vs. divided Congresses since 1970.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #8 (5 pts):</strong> Chart cloture filings against legislative output and test whether Koger&rsquo;s filibuster expansion or Binder&rsquo;s partisan stalemate better explains modern Senate gridlock.
+                        </div>
                     </div>
 
-                    <!-- Module 10: Spring Break -->
+                    <!-- Week 10: Spring Break -->
                     <div class="week-block" style="background: #fafaf8;">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Spring Recess</h3>
-                            <span class="week-dates">Mar 20 &ndash; Mar 24</span>
+                            <h3 class="week-title">Week 10: Spring Recess</h3>
+                            <span class="week-dates">No Classes</span>
                         </div>
-                        <p style="margin: 0; color: #555555; font-style: italic;">No Classes &bull; Spring Break</p>
+                        <p style="margin: 0; color: #555555; font-style: italic;">No Classes &bull; Spring Break (No Blog Post Due)</p>
                     </div>
 
-                    <!-- Module 11: The Presidency and Bureaucracy -->
+                    <!-- Week 11: The Presidency and Bureaucracy -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 11: The Presidency &amp; The Administrative State</h3>
-                            <span class="week-dates">Mar 27 &ndash; Mar 31</span>
+                            <h3 class="week-title">Week 11: The Presidency, Unilateral Action &amp; Going Public</h3>
+                            <span class="week-dates">Week 11 &bull; Blog Post #9</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Do presidents actually issue more executive orders and unilateral directives when facing a hostile Congress&mdash;and does &ldquo;going public&rdquo; move approval ratings?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Mar 27</span>
-                                <span class="topic">Taxonomy of Executive Power</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/11RcviOoPH_oz1nMPJpedRwFxuadr1pdr8xyg7YnAyZo/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Rhetorical Presidency &amp; Unilateral Power</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/11RcviOoPH_oz1nMPJpedRwFxuadr1pdr8xyg7YnAyZo/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1Wa5aYMe02FATDPZOBYRC8dS23BRQYc9-D8G-ukpcZtg/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
-                                <li>Fallows (2012). <a href="http://www.theatlantic.com/magazine/archive/2012/03/obama-explained/308874/" target="_blank">Obama, Explained</a>. <em>The Atlantic</em>.</li>
-                                <li>Prakash (2008). <a href="https://www.bu.edu/law/central/jd/organizations/journals/bulr/documents/PRAKASH.pdf" target="_blank">A Taxonomy of Presidential Powers</a>. <em>Boston University Law Review</em>.</li>
+                                <li>Prakash (2008). <a href="https://www.bu.edu/law/central/jd/organizations/journals/bulr/documents/PRAKASH.pdf" target="_blank">A Taxonomy of Presidential Powers</a> &amp; Fallows (2012). <a href="http://www.theatlantic.com/magazine/archive/2012/03/obama-explained/308874/" target="_blank">Obama, Explained</a>.</li>
+                                <li>Tulis. <a href="https://politicalscience.nd.edu/assets/59090/plausible_futures_publ.pdf" target="_blank">Plausible Futures of the Rhetorical Presidency</a> &amp; Kernell. <a href="http://www.uvm.edu/~dguber/POLS293/articles/kernell.pdf" target="_blank">Going Public</a>.</li>
+                                <li>Reeves and Rogowski (2016). <a href="http://spia.uga.edu/faculty_pages/mlynch/Rogowski.pdf" target="_blank">Public Responsiveness Towards Presidential Policy Making</a> &amp; Davis (2014). <a href="http://www.nytimes.com/2014/08/19/us/politics/behind-closed-doors-obama-crafts-executive-actions.html?_r=0" target="_blank">Behind Closed Doors</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Mar 29</span>
-                                <span class="topic">Going Public, Rhetorical Presidency &amp; Unilateral Action</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1Wa5aYMe02FATDPZOBYRC8dS23BRQYc9-D8G-ukpcZtg/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Federal Register API &amp; American Presidency Project Executive Orders</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Tulis. <a href="https://politicalscience.nd.edu/assets/59090/plausible_futures_publ.pdf" target="_blank">Plausible Futures of the Rhetorical Presidency</a>.</li>
-                                <li>Kernell. <a href="http://www.uvm.edu/~dguber/POLS293/articles/kernell.pdf" target="_blank">Going Public: New Strategies of Presidential Leadership</a>.</li>
-                                <li>Druckman and Jacobs (2008). <a href="http://faculty.wcas.northwestern.edu/~jnd260/pub/Druckman%20Jacobs%20in%20Edwards%20Howell%202009.pdf" target="_blank">Presidential Responses to Public Opinion</a>.</li>
-                                <li><em>In-Class Screening:</em> Frontline: <em>Obama's Deal</em> (<a class="slide-link" href="https://docs.google.com/presentation/d/1atydDAAuwQaqNL8d2poQfYoLE1JSpU6-fU7AabdvEas/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>).</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to query the <strong>Federal Register API</strong> or <strong>American Presidency Project</strong> executive order dataset, testing whether unilateral action surges during divided government, lame-duck windows, or low approval periods.</p>
                         </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Mar 31</span>
-                                <span class="topic">Executive Orders and Unilateral Power</span>
-                                <span class="speaker-tag">Discussion Leader: Ryan</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1Wa5aYMe02FATDPZOBYRC8dS23BRQYc9-D8G-ukpcZtg/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
-                                <li>Reeves and Rogowski (2016). <a href="http://spia.uga.edu/faculty_pages/mlynch/Rogowski.pdf" target="_blank">Public Responsiveness Towards Presidential Policy Making</a>.</li>
-                                <li>Davis (2014). <a href="http://www.nytimes.com/2014/08/19/us/politics/behind-closed-doors-obama-crafts-executive-actions.html?_r=0" target="_blank">Behind Closed Doors, Obama Crafts Executive Action</a>. <em>The New York Times</em>.</li>
-                            </ul>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #9 (5 pts):</strong> Test a specific unilateral-action or &ldquo;going public&rdquo; hypothesis using Federal Register / Presidency Project data and explain what it reveals about modern executive constraints.
                         </div>
                     </div>
 
-                    <!-- Module 12: Judicial Process -->
+                    <!-- Week 12: Judicial Process -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 12: The Judicial Process &amp; Strategic Decision-Making</h3>
-                            <span class="week-dates">Apr 3 &ndash; Apr 7</span>
+                            <h3 class="week-title">Week 12: The Supreme Court, Strategic Judging &amp; Amicus Lobbying</h3>
+                            <span class="week-dates">Week 12 &bull; Blog Post #10</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Does organized amicus curiae lobbying measurably shape Supreme Court outcomes, or do justices vote strictly along ideological lines regardless of external pressure?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 3</span>
-                                <span class="topic">Judicial Independence in Polarized Times</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1M6OFXqTfeI2C85XenRddFm6dR3QEGPXscn0FcsAWFKc/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Judicial Independence &amp; Strategic Courts</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1M6OFXqTfeI2C85XenRddFm6dR3QEGPXscn0FcsAWFKc/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1-g8W3mzGg8BrpaVL2KbJsDWlhOm2c-D9grQwQXJ8lMU/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
-                                <li>New York Times (2010). <a href="http://www.nytimes.com/2010/01/29/us/politics/29scotus.html?_r=0" target="_blank">Supreme Court Gets a Rare Rebuke</a>.</li>
-                                <li>Howard and Carey (2004). <a href="http://search.proquest.com.ezproxy.callutheran.edu/docview/274662553/fulltext?accountid=9839" target="_blank">Is an Independent Judiciary Necessary for Democracy?</a> (CLU Proxy Required).</li>
-                                <li>Keck (2015). <a href="http://www.academia.edu/9429949/Judicial_Politics_in_Polarized_Times" target="_blank">Judicial Politics in Polarized Times</a>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Apr 5</span>
-                                <span class="topic">Strategic Policymaking &amp; Supreme Court Lobbying</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1-g8W3mzGg8BrpaVL2KbJsDWlhOm2c-D9grQwQXJ8lMU/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
+                                <li>Keck (2015). <a href="http://www.academia.edu/9429949/Judicial_Politics_in_Polarized_Times" target="_blank">Judicial Politics in Polarized Times</a> &amp; Howard and Carey (2004). <a href="http://search.proquest.com.ezproxy.callutheran.edu/docview/274662553/fulltext?accountid=9839" target="_blank">Is an Independent Judiciary Necessary for Democracy?</a></li>
                                 <li>Epstein, Knight, and Martin (2001). <a href="http://epstein.wustl.edu/research/strategic.pdf" target="_blank">The Supreme Court as a Strategic Policymaker</a>.</li>
-                                <li>Collins (2007). <a href="http://www.psci.unt.edu/~pmcollins/PRQ2007.pdf" target="_blank">Lobbyists Before the U.S. Supreme Court: An Investigation of Amicus Curiae Briefs</a>. <em>PRQ</em>.</li>
+                                <li>Collins (2007). <a href="http://www.psci.unt.edu/~pmcollins/PRQ2007.pdf" target="_blank">Lobbyists Before the U.S. Supreme Court: Amicus Curiae Briefs</a> &amp; Hall. <a href="http://www.thedivineconspiracy.org/Z5272N.pdf" target="_blank">The Nature of Supreme Court Power</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 7</span>
-                                <span class="topic">The Limits and Nature of Judicial Power</span>
-                                <span class="speaker-tag">Discussion Leader: America</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1Zwcq6im8zvTr4fmZgxAgimgRrzMDGeTFTCvO4UBXfBA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Spaeth Supreme Court Database (SCDB) &amp; Martin-Quinn Scores</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Hall. <a href="http://www.thedivineconspiracy.org/Z5272N.pdf" target="_blank">The Nature of Supreme Court Power</a>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to explore the <strong>Washington University Supreme Court Database (SCDB)</strong> and <strong>Martin-Quinn</strong> justice ideal points—testing 5&ndash;4 vs. unanimous decision rates, ideological drift, or issue-area patterns.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #10 (5 pts):</strong> Analyze a slice of the Supreme Court Database (e.g., administrative law, civil rights, or partisan splits) and evaluate whether the Court behaves more like a strategic policymaker or an attitudinal body.
                         </div>
                     </div>
 
-                    <!-- Module 13: Political Parties -->
+                    <!-- Week 13: Political Parties & Asymmetric Coalitions -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 13: Political Parties &amp; Coalitional Dynamics</h3>
-                            <span class="week-dates">Apr 10 &ndash; Apr 14</span>
+                            <h3 class="week-title">Week 13: Political Parties &amp; Asymmetric Coalitions</h3>
+                            <span class="week-dates">Week 13 &bull; Blog Post #11</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Do Democrats and Republicans still operate as fundamentally asymmetric parties&mdash;ideological Republicans vs. group-interest Democrats&mdash;in their platforms and donor coalitions?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 10</span>
-                                <span class="topic">Parties in American Political Development</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1PPavMYt-egImtqQ0MGOY5jpFDiqpaekQ5DLwyXiQOXY/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Coalition Merchants &amp; Party Brands</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1PPavMYt-egImtqQ0MGOY5jpFDiqpaekQ5DLwyXiQOXY/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1QepMhY19RCVibM6eMuhGttmHDinwAIomj0uiaGtAM4g/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
                                 <li>Karol (2014). <a href="http://www.gvpt.umd.edu/sites/gvpt.umd.edu/files/pubs/Political_Parties_in_American_Political_Development.pdf" target="_blank">Political Parties in American Political Development</a>.</li>
+                                <li>Noel (2011). <a href="http://faculty.georgetown.edu/hcn4/Downloads/Noel_CM09.pdf" target="_blank">The Coalition Merchants</a> &amp; Grossmann and Hopkins (2015). <a href="http://www.matthewg.org/ideologicalrepublicans.pdf" target="_blank">Asymmetrical Politics</a>.</li>
+                                <li>Butler and Neff Powell (2010). <a href="http://www.eleanorneffpowell.com/uploads/8/3/9/3/8393347/butler_and_powell_-_party_labels_-_june_2012.pdf" target="_blank">Understanding the Party Brand</a> &amp; Muirhead (2015). <a href="https://www.washingtonpost.com/opinions/russell-muirhead-obama-needs-to-be-the-partisan-in-chief/2014/11/27/796bd692-74c0-11e4-9d9b-86d397daad27_story.html?utm_term=.2e38d504479b" target="_blank">Partisan in Chief</a>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 12</span>
-                                <span class="topic">Asymmetrical Parties, Brand Strategy &amp; Polarization</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1QepMhY19RCVibM6eMuhGttmHDinwAIomj0uiaGtAM4g/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: Manifesto Project / Party Platform Text Comparison</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Noel (2011). <a href="http://faculty.georgetown.edu/hcn4/Downloads/Noel_CM09.pdf" target="_blank">The Coalition Merchants: The Ideological Origins of Modern American Parties</a> (skip mathematical derivations).</li>
-                                <li>Grossmann and Hopkins (2015). <a href="http://www.matthewg.org/ideologicalrepublicans.pdf" target="_blank">Asymmetrical Politics: Ideological Republicans and Group Interest Democrats</a>.</li>
-                                <li>Butler and Neff Powell (2010). <a href="http://www.eleanorneffpowell.com/uploads/8/3/9/3/8393347/butler_and_powell_-_party_labels_-_june_2012.pdf" target="_blank">Understanding the Party Brand</a>.</li>
-                                <li>Brady and McCubbins (2010). <a href="https://webcache.googleusercontent.com/search?q=cache:GSSIdoqi2e8J:www.researchgate.net/profile/Mathew_Mccubbins2/publication/37702518_Party_Process_and_Political_Change_in_Congress_Volume_2_Further_New_Perspectives_on_the_History_of_Congress/links/02e7e523245c79b673000000.pdf+&amp;cd=18&amp;hl=en&amp;ct=clnk&amp;gl=us" target="_blank">Party, Process and Political Change</a>.</li>
-                                <li>Muirhead (2015). <a href="https://www.washingtonpost.com/opinions/russell-muirhead-obama-needs-to-be-the-partisan-in-chief/2014/11/27/796bd692-74c0-11e4-9d9b-86d397daad27_story.html?utm_term=.2e38d504479b" target="_blank">Obama Needs to Be the Partisan in Chief</a>. <em>The Washington Post</em> &amp; <a href="http://tpr.org/post/source-advocating-more-better-partisanship-congress-first-day#stream/0" target="_blank">Texas Public Radio Interview</a>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to compare recent <strong>Democratic and Republican National Party Platforms</strong> (or Manifesto Project codings) by counting ideological-principle language vs. targeted group-policy promises to test Grossmann &amp; Hopkins empirically.</p>
                         </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Apr 14</span>
-                                <span class="topic">Good Friday &mdash; Easter Holiday (No Class)</span>
-                            </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #11 (5 pts):</strong> Test Grossmann &amp; Hopkins&rsquo;s asymmetry thesis on modern party platforms, congressional caucuses, or voter coalitions and report whether the asymmetry still holds.
                         </div>
                     </div>
 
-                    <!-- Module 14: Parties and Elections -->
+                    <!-- Week 14: Regional Realignment & Elections -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 14: Political Parties, Regional Realignment &amp; Elections</h3>
-                            <span class="week-dates">Apr 17 &ndash; Apr 21</span>
+                            <h3 class="week-title">Week 14: Regional Realignment, Geography &amp; Party Transformation</h3>
+                            <span class="week-dates">Week 14 &bull; Blog Post #12</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">How completely has the urban&ndash;rural and educational divide replaced the historic North&ndash;South divide in American party coalitions?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 17</span>
-                                <span class="topic">Easter Monday &mdash; No Class</span>
-                            </div>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Apr 19</span>
-                                <span class="topic">The Demise of Southern Democrats &amp; Rise of the Tea Party</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1aJ1x67MGVW_rs4hFCGdiJPpwW6XhAF3ienQ6s65A3t4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <ul class="readings-list">
-                                <li>Democracy Journal (2014). <a href="http://www.democracyjournal.org/31/is-the-party-over.php" target="_blank">Symposium on the Tea Party: Is the Party Over?</a></li>
-                                <li>Chait (2014). <a href="http://nymag.com/daily/intelligencer/2014/12/overdue-death-of-the-southern-democrats.html" target="_blank">The Long Overdue Death of Southern Democrats</a>. <em>New York Magazine</em>.</li>
-                                <li>Schaller (2006). <a href="http://www.nytimes.com/2006/10/01/books/chapters/1001-1st-scha.html" target="_blank">Whistling Past Dixie: How Democrats Can Win Without the South</a> (Excerpt). <em>NYT</em>.</li>
-                                <li><em>Optional:</em> Mayhew. <a href="http://davidmayhew.commons.yale.edu/files/uploads/mayhew_patternsinamericanelections.pdf" target="_blank">Patterns in American Elections</a>.</li>
-                            </ul>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Apr 21</span>
-                                <span class="topic">Party Transformation in Contemporary Politics</span>
-                                <span class="speaker-tag">Discussion Leader: Mabel</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1FSq1jrGkXvfP5UhM82A31veOaSbr-jvIAOkEFaaPt_g/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Southern Realignment &amp; Party Transformation</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1aJ1x67MGVW_rs4hFCGdiJPpwW6XhAF3ienQ6s65A3t4/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1FSq1jrGkXvfP5UhM82A31veOaSbr-jvIAOkEFaaPt_g/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
+                                <li>Chait (2014). <a href="http://nymag.com/daily/intelligencer/2014/12/overdue-death-of-the-southern-democrats.html" target="_blank">The Long Overdue Death of Southern Democrats</a> &amp; Schaller (2006). <a href="http://www.nytimes.com/2006/10/01/books/chapters/1001-1st-scha.html" target="_blank">Whistling Past Dixie</a>.</li>
                                 <li>Miller and Schofield (2008). <a href="http://polisci.wustl.edu/files/polisci/imce/z.1152008.2.pop_.published.pdf" target="_blank">The Transformation of the Democratic and Republican Parties</a>. <em>Perspectives on Politics</em>.</li>
                             </ul>
                         </div>
+                        <div class="day-entry">
+                            <div class="day-header">
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: County-Level Presidential Results &amp; Census ACS Education/Density</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to join <strong>MIT Election Lab</strong> county returns (2000&ndash;2024) with <strong>U.S. Census ACS</strong> population density and college-attainment rates to map how geographic sorting reshaped both parties.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #12 (5 pts):</strong> Visualize county-level partisan shifts by region, density, or education and connect your findings to Miller &amp; Schofield&rsquo;s model of party transformation.
+                        </div>
                     </div>
 
-                    <!-- Module 15: Mobilization and Interest Groups -->
+                    <!-- Week 15: Money, Lobbying & Oligarchy -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 15: Mobilization, Campaign Finance &amp; Interest Groups</h3>
-                            <span class="week-dates">Apr 24 &ndash; Apr 28</span>
+                            <h3 class="week-title">Week 15: Money in Politics, Interest Groups &amp; Economic Elites</h3>
+                            <span class="week-dates">Week 15 &bull; Blog Post #13</span>
+                        </div>
+                        <div class="weekly-question-box">
+                            <span class="weekly-question-label">// Weekly Research Question</span>
+                            <p class="weekly-question-text">Where does money actually matter in Congress&mdash;buying floor votes, shaping committee agendas, or determining who can afford to run&mdash;and how does FEC data test Gilens &amp; Page?</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 24</span>
-                                <span class="topic">Festival of Scholars (Nygreen 2) &mdash; Undergraduate Research</span>
-                            </div>
-                            <p>Students attend and engage with University-wide scholarly presentations.</p>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">Apr 26</span>
-                                <span class="topic">Where Money Matters &amp; Testing Theories of Oligarchy</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1SS8Y_caRZ1QPWAG3CG9bKfRdm78ZaCjrK-xdlL1ugsw/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
-                            </div>
-                            <div class="assignment-callout">
-                                <strong>Exam Handout:</strong> <a href="https://docs.google.com/document/d/1ubS6NoYHXO_TbZP9ACWOB3TP7fqtYU3WQZojkllTlzY/pub" target="_blank">Exam #2 Distributed Wednesday, April 26</a> (Due May 5).
+                                <span class="date">Tuesday</span>
+                                <span class="topic">Purpose-Based Reading: Campaign Finance, Oligarchy &amp; Mobilization</span>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1SS8Y_caRZ1QPWAG3CG9bKfRdm78ZaCjrK-xdlL1ugsw/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 1 &nearr;</a>
+                                <a class="slide-link" href="https://docs.google.com/presentation/d/1V2DIcZhwy0a3XHVP1hlBtYhe5gaZsM0dhK39BZnxnUo/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides 2 &nearr;</a>
                             </div>
                             <ul class="readings-list">
                                 <li>Neff Powell (2010). <a href="http://www.researchgate.net/profile/Eleanor_Powell/publication/229029908_Where_Money_Matters_in_Congress/links/53cef5f80cf25dc05cfad7b1.pdf" target="_blank">Where Money Matters in Congress</a>.</li>
                                 <li>Gilens and Page (2014). <a href="http://scholar.princeton.edu/sites/default/files/mgilens/files/gilens_and_page_2014_-testing_theories_of_american_politics.doc.pdf" target="_blank">Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens</a>. <em>Perspectives on Politics</em>.</li>
+                                <li>Williamson, Skocpol, and Coggin (2011). <a href="http://scholar.harvard.edu/files/williamson/files/tea_party_pop.pdf" target="_blank">The Tea Party and the Remaking of Republican Conservatism</a>. <em>Perspectives on Politics</em>.</li>
                             </ul>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">Apr 28</span>
-                                <span class="topic">Grassroots Mobilization &amp; Conservative Resurgence</span>
-                                <span class="speaker-tag">Discussion Leader: Jake</span>
-                                <a class="slide-link" href="https://docs.google.com/presentation/d/1V2DIcZhwy0a3XHVP1hlBtYhe5gaZsM0dhK39BZnxnUo/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank">Slides &nearr;</a>
+                                <span class="date">Thursday Lab</span>
+                                <span class="topic">Data &amp; Analysis: FEC Bulk Contribution Files, OpenSecrets &amp; Lobbying Disclosure Act (LDA)</span>
                             </div>
-                            <ul class="readings-list">
-                                <li>Williamson, Skocpol, and Coggin (2011). <a href="http://scholar.harvard.edu/files/williamson/files/tea_party_pop.pdf" target="_blank">The Tea Party and the Remaking of Republican Conservatism</a>. <em>Perspectives on Politics</em>.</li>
-                                <li><em>Course Feedback:</em> Please complete <a href="http://courseval.callutheran.edu" target="_blank">Online Course Evaluations</a>.</li>
-                            </ul>
+                            <p style="margin: 0; font-size: 0.92rem;">Use Neon/LLMs to inspect <strong>FEC</strong> committee fundraising or <strong>Senate LDA lobbying filings</strong> for one policy domain (e.g., AI/Big Tech, energy, healthcare) and compare industry spending against committee membership or bill outcomes.</p>
+                        </div>
+                        <div class="deliverable-strip">
+                            <strong>Blog Post #13 (5 pts):</strong> Audit real FEC or Lobbying Disclosure data in one policy sector and evaluate whether Neff Powell&rsquo;s agenda-setting mechanism or Gilens &amp; Page&rsquo;s economic-elite thesis best fits your evidence.
                         </div>
                     </div>
 
-                    <!-- Module 16: Workshops, Presentations, and Final Briefs -->
+                    <!-- Week 16: Capstone Portfolio Workshop & Showcase -->
                     <div class="week-block">
                         <div class="week-header-bar">
-                            <h3 class="week-title">Module 16: Research Workshops, Presentations &amp; Policy Briefs</h3>
-                            <span class="week-dates">May 1 &ndash; May 12</span>
+                            <h3 class="week-title">Week 16: Capstone Portfolio Studio &amp; Public Research Showcase</h3>
+                            <span class="week-dates">Finals &amp; Portfolio</span>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">May 1</span>
-                                <span class="topic">Workshop on Final Policy Brief (Peer Review &amp; Strategy)</span>
+                                <span class="date">Tuesday Lab</span>
+                                <span class="topic">Reproducibility Audit &amp; Flagship Essay Workshop</span>
                             </div>
-                            <p>Bring working drafts of institutional advocacy policy briefs for in-class peer critique and strategy alignment.</p>
+                            <p>Peer-verify datasets, charts, and AI transparency notes for your expanded flagship institutional research essay (2,000&ndash;2,500 words).</p>
                         </div>
                         <div class="day-entry">
                             <div class="day-header">
-                                <span class="date">May 3</span>
-                                <span class="topic">Workshop on Final Policy Brief (Evidence &amp; Rebuttal)</span>
-                            </div>
-                            <p>Refining institutional diagnostic roadmaps and tailoring recommendations to real-world advocacy constraints.</p>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">May 5</span>
-                                <span class="topic">Exam #2 Due &amp; Student Presentations (Part I)</span>
+                                <span class="date">Thursday / Finals</span>
+                                <span class="topic">Public Research Showcase &amp; Final Portfolio Submission</span>
                             </div>
                             <div class="assignment-callout">
-                                <strong>Exam Due:</strong> Exam #2 submitted at the beginning of class. Student policy briefs presentations begin.
-                            </div>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">May 8</span>
-                                <span class="topic">Final Student Presentations (10:30 AM Session)</span>
-                            </div>
-                            <p>Culminating 5&ndash;10 minute presentations of institutional advocacy findings and recommendations.</p>
-                        </div>
-                        <div class="day-entry">
-                            <div class="day-header">
-                                <span class="date">May 12</span>
-                                <span class="topic">Final Advocacy Policy Brief Papers Due</span>
-                            </div>
-                            <div class="assignment-callout">
-                                <strong>Final Submission:</strong> 10&ndash;15 page research policy briefs submitted electronically.
+                                <strong>Capstone Submission (25 pts):</strong> Curated 3-post portfolio + expanded flagship empirical essay + 7&ndash;10 minute conference-style presentation. Please also complete <a href="http://courseval.callutheran.edu" target="_blank">Online Course Evaluations</a>.
                             </div>
                         </div>
                     </div>
