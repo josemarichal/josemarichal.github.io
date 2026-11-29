@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: TikTok, Instagram &amp; Anti-Immigration Sentiment | Technology &amp; Society Working Group</title>
+    <meta name="description" content="Investigating whether TikTok and Instagram's clustered-public algorithms contribute to anti-immigration and ethno-nationalist sentiment through ANES causal identification and proposed sockpuppet audits.">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .status-banner {
+            background: #fffbeb;
+            border: 1.5px solid #d97706;
+            padding: 0.85rem 1.25rem;
+            margin-top: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #78350f;
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            position: relative;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+            position: relative;
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            transition: transform var(--transition-fast);
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.45rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.4rem;
+            margin: 0.75rem 0 1.5rem;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.55rem 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+        .notes-list {
+            margin: 0.5rem 0 0;
+            padding-left: 1.25rem;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .notes-list li {
+            margin-bottom: 0.55rem;
+        }
+        .artifact-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .artifact-meta-list li {
+            padding: 0.45rem 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .artifact-meta-list li span.meta-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+        }
+        .artifact-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.15rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .btn-brutalist-outline:hover {
+            background: var(--surface-subtle);
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr;
+                <a href="projects.html">T&amp;S Working Group</a> &rarr;
+                <span>Research Ecosystem: TikTok, Instagram &amp; Anti-Immigration Sentiment</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span>
+                    <span class="track-tag track-tag-lime">4 Artifacts</span>
+                    <span class="track-tag">Clustered Publics</span>
+                    <span class="track-tag">Algorithmic Audits</span>
+                    <span class="track-tag">Scoping Phase</span>
+                </div>
+                <h1>TikTok, Instagram &amp; Anti-Immigration / Ethno-Nationalist Sentiment</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Do second-generation, algorithmically sorted short-form video platforms (TikTok and Instagram) contribute to anti-immigration and ethno-nationalist sentiment? Moving from first-generation <em>networked publics</em> (built on opt-in social graphs and known human ties) to second-generation <em>clustered publics</em> (driven by micro-behavior metadata like scrolling speed, rewatches, and comment opens), this ecosystem bridges theoretical critique with rigorous survey-inference cautions and a proposed algorithmic "sockpuppet" audit measuring how quickly new accounts encounter anti-immigrant content.
+                </div>
+                <div class="status-banner">
+                    <strong>PROJECT STATUS // PRE-ANALYSIS SCOPING:</strong> This ecosystem organizes initial theoretical notes, causal identification cautions, and proposed audit concepts. No empirical analysis or data collection has been executed; methodological design awaits PI consultation.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Methodological Tracks
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    <div class="flow-node track-a">
+                        <div class="flow-node-num">TRACK A // THEORY</div>
+                        <h4>TikTokification &amp; Clustered Publics</h4>
+                        <p>Contrasting 1st-gen opt-in social graphs against 2nd-gen micro-behavior sorting ("lizard brain on blast") that erodes social trust.</p>
+                        <span class="flow-arrow-text">Theoretical Mechanism</span>
+                    </div>
+                    <div class="flow-node track-b">
+                        <div class="flow-node-num">TRACK B // SURVEY INFERENCE</div>
+                        <h4>ANES Misperception &amp; Causal Limits</h4>
+                        <p>Evaluating the immigrant-crime belief proxy, 5 threats to observational media effects, and 5 strategies to move closer to causal inference.</p>
+                        <span class="flow-arrow-text">Observational &amp; Panel Design</span>
+                    </div>
+                    <div class="flow-node track-creative">
+                        <div class="flow-node-num">TRACK C // PROPOSED AUDIT</div>
+                        <h4>Sockpuppet "Time-to-Slant" Study</h4>
+                        <p>Conceptualizing a controlled sockpuppet experiment on TikTok and Instagram to measure how rapidly accounts receive anti-immigrant content.</p>
+                        <span class="flow-arrow-text">Pending PI Brainstorm</span>
+                    </div>
+                    <div class="flow-node track-civic">
+                        <div class="flow-node-num">TRACK D // LIVING ARCHIVE</div>
+                        <h4>Research Notebook &amp; Literature Hub</h4>
+                        <p>Centralizing criminological baselines, social media panel references, and ongoing literature synthesis in NotebookLM.</p>
+                        <span class="flow-arrow-text">Open Scoping Repository</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Working Notes</span>
+                    <span class="sub">Scoping Architecture &bull; Pre-Analysis Phase</span>
+                </div>
+
+                <div class="artifacts-container">
+                    <!-- Artifact 1: Track A -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track A &bull; Theoretical Memo</span>
+                                <h3>The &ldquo;TikTokification&rdquo; of Politics: From Networked to Clustered Publics</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Mapping how algorithmic recommendation architectures transform civic communication from human social graphs into ephemeral, trust-free interest clusters.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Artifact Type</span><span>Conceptual Framework</span></li>
+                                <li><span class="meta-label">Core Distinction</span><span>Social Graph (1.0) vs. Clustered Publics (2.0)</span></li>
+                                <li><span class="meta-label">Status</span><span>Working Theoretical Notes</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    First-generation social media was built on <strong>networked publics</strong> governed by the logic of the opt-in social graph: users interacted with real humans they explicitly chose to receive content from. Second-generation platforms (TikTok, Instagram Reels) operate through <strong>clustered publics</strong>—replacing opt-in human ties with recommendation algorithms that mine micro-behavior metadata (scrolling speed, rewatches, opening comments) to predict what your psyche is drawn to.
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 24%;">Dimension</th>
+                                                <th style="width: 38%;">1st-Gen Social Media (1.0)</th>
+                                                <th style="width: 38%;">2nd-Gen Algorithmic Feeds (2.0)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Public Form</strong></td>
+                                                <td>Networked Publics (opt-in social graph)</td>
+                                                <td>Clustered Publics (algorithmic interest clusters)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Sorting Signal</strong></td>
+                                                <td>Explicit human follows &amp; friend ties</td>
+                                                <td>Micro-behavior metadata (scroll speed, rewatch, comment opens — <em>&ldquo;lizard brain on blast&rdquo;</em>)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Social Trust</strong></td>
+                                                <td>Repeated interaction with known humans</td>
+                                                <td>Skipping conversation to conversation among strangers without building social trust</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://notebook.google.com/notebook/e5a5d660-7e5a-4591-97f3-273aacf01ede" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Open Working NotebookLM &nearr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 2: Track B -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track B &bull; Methodological Memo</span>
+                                <h3>ANES Crime-Misperception Proxy &amp; Causal Identification Cautions</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Documenting why agreeing that immigrants increase crime works as a directional proxy—and five reasons an observational gap falls short of a media effect.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Empirical Baseline</span><span>Texas undocumented crime data; criminology consensus (weak/negative link)</span></li>
+                                <li><span class="meta-label">Target Framing</span><span>Descriptive association net of observables (not overclaimed causal effect)</span></li>
+                                <li><span class="meta-label">Status</span><span>Pre-Analysis Scoping Memo</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Because the empirical record points the other way (undocumented immigrants have lower measured crime rates in the Texas data, and criminologists report weak or negative links between immigration and crime), agreeing that immigrants increase crime is a reasonable directional proxy for a false belief—even though it does not yield calibration or magnitude. However, five structural obstacles separate a platform correlation from a true media effect:
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 28%;">Identification Threat</th>
+                                                <th style="width: 72%;">Methodological Implication</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>1. Expressive, Not Informational</strong></td>
+                                                <td>Agreeing immigrants increase crime may signal a symbolic or partisan stance rather than a factual miscalibration.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>2. Selection on the Outcome</strong></td>
+                                                <td>Even controlling for age, income, education, geography, and religiosity, users with stronger priors may seek confirming TikTok/Instagram content.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>3. Partisanship (Bad Control Either Way)</strong></td>
+                                                <td>Omitting partisanship confounds the estimate; including it may absorb part of the platform effect if exposure shapes partisanship. <em>Both specifications must be shown.</em></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>4. Demographic Suppression</strong></td>
+                                                <td>TikTok/Instagram users skew young, urban, and diverse (typically more pro-immigrant), so a null or negative coefficient does not prove absence of effect.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>5. Coarse Exposure Measure</strong></td>
+                                                <td>The binary ANES platform item cannot separate heavy from casual use or test dose-response relationships.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="interactive-embed-box" style="margin-top: 0;">
+                                    <strong style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;">Five Ways to Move Closer to Causal Identification (For Future Brainstorming):</strong>
+                                    <ul class="notes-list">
+                                        <li><strong>Negative-control outcomes:</strong> Compare platform coefficients on the crime belief against beliefs where platform content likely matters less (e.g., immigrants and jobs or welfare).</li>
+                                        <li><strong>Platform contrasts:</strong> Test whether TikTok and Instagram diverge from Facebook, YouTube, or Reddit in theoretically sensible directions.</li>
+                                        <li><strong>Panel data:</strong> Leverage the <strong>ANES 2020–2022 Social Media Study</strong> (3-wave panel) to test whether within-person changes in platform use predict changes in beliefs.</li>
+                                        <li><strong>Sensitivity analysis:</strong> Report how strong an unmeasured confounder must be to erase the association (e.g., <strong>Oster bounds</strong> or <strong>E-values</strong>).</li>
+                                        <li><strong>Heterogeneity:</strong> Check whether the platform gap holds within party and age subgroups.</li>
+                                    </ul>
+                                    <p style="margin-top: 0.85rem; margin-bottom: 0; font-size: 0.86rem; background: var(--surface-subtle); padding: 0.65rem 0.85rem; border-left: 3px solid var(--border-color);">
+                                        <strong>Disciplined Framing:</strong> Present a positive result as <em>&ldquo;TikTok and Instagram use is associated with holding a belief contradicted by the evidence, net of observables&rdquo;</em> rather than an unqualified media effect—a strong, publishable descriptive contribution.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 3: Track C -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track C &bull; Proposed Audit</span>
+                                <h3>Sockpuppet Audit: Time-to-Anti-Immigrant Content on TikTok &amp; Instagram</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Proposed algorithmic audit measuring how rapidly fresh or controlled accounts receive anti-immigrant and ethno-nationalist recommendations.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Target Platforms</span><span>TikTok &amp; Instagram</span></li>
+                                <li><span class="meta-label">Core Question</span><span>How quickly does an account receive anti-immigrant content?</span></li>
+                                <li><span class="meta-label">Status</span><span>Concept Only &bull; Awaiting PI Methodological Brainstorm</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Complementing survey-level ANES associations, this proposed track directly audits the supply side of <em>clustered publics</em>: deploying controlled sockpuppet accounts on TikTok and Instagram to observe the velocity, triggers, and pathways through which algorithmic feeds surface anti-immigration or ethno-nationalist videos.
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <p style="margin: 0; font-size: 0.88rem; line-height: 1.6;">
+                                        <strong>Methodological Design On Hold (Rule 5 Consultation):</strong> Persona initialization, micro-behavior interaction rules (dwell time, rewatch, comment opens), geographic/IP controls, ethical/ToS considerations, and content-coding rubrics will be co-designed during the upcoming PI brainstorming session. No automated scraping or experimental runs have been initiated.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 4: Track D -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track D &bull; Living Workspace</span>
+                                <h3>Project NotebookLM &amp; Decision Log</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Curated literature synthesis, empirical baselines, and transparent project memory tracking every future methodological decision.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Primary Resource</span><span>Google NotebookLM Workspace</span></li>
+                                <li><span class="meta-label">Repository Log</span><span>projects/tiktok_instagram_anti_immigration/AGENTS.md</span></li>
+                                <li><span class="meta-label">Status</span><span>Active Scoping Hub</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    All background literature, conceptual references on networked vs. clustered publics, criminological data on immigration and crime, and ANES documentation are centralized in the working NotebookLM workspace below for collaborative review prior to formal study design.
+                                </p>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://notebook.google.com/notebook/e5a5d660-7e5a-4591-97f3-273aacf01ede" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Launch Project NotebookLM &nearr;</a>
+                                <a href="projects.html" class="btn-brutalist btn-brutalist-outline">&larr; Back to T&amp;S Working Group</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), this checklist explicitly separates agentic web scaffolding from empirical social science inquiry.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">GUIDE-LLM Item</th>
+                            <th style="width: 37%;">Project Specification</th>
+                            <th style="width: 37%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A.1 Scope of LLM Use</strong></td>
+                            <td>Website &amp; Ecosystem Scaffolding Only</td>
+                            <td>No LLM-driven data collection, empirical analysis, coding, or simulation has been executed at this scoping stage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A.2 Degree of Automation</strong></td>
+                            <td>Human-in-the-loop (PI-directed)</td>
+                            <td>All theoretical notes, causal identification cautions, and proposed audit ideas authored by Dr. Jose Marichal; future methodological decisions strictly require PI approval.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B.1–B.5 Model Details &amp; Config</strong></td>
+                            <td>Role 1 (Code/HTML Authoring): Google Antigravity IDE Agent. Role 2/3 (Empirical Object / Evaluator): N/A.</td>
+                            <td>No empirical inference parameters, temperatures, or batch API calls applicable at scoping phase.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C.1–C.2 Prompts &amp; Instructions</strong></td>
+                            <td>Workspace Rule 5 (Mandatory Methodological Consultation) enforced.</td>
+                            <td>PI explicitly instructed: organize provided notes into an ecosystem and defer all empirical analysis and brainstorming.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D.1 Privacy &amp; Human Subjects</strong></td>
+                            <td>No human-subjects or private PII collected.</td>
+                            <td>Any future ANES secondary analysis or sockpuppet platform audit will undergo formal methodological &amp; ethical review with the PI.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>E.1–F.1 Validation &amp; Reproducibility</strong></td>
+                            <td>Decision log tracked in repository <code>projects/tiktok_instagram_anti_immigration/AGENTS.md</code>.</td>
+                            <td>All edits version-controlled in the public GitHub repository; zero fabricated statistics or unverified findings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>G.1 Competing Interests</strong></td>
+                            <td>None.</td>
+                            <td>No competing financial relationships with LLM or social media platform providers.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
