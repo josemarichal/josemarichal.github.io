@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: Stakeholder Policy Simulation | Technology &amp; Society Working Group</title>
+    <meta name="description" content="Which causal stories can overcome municipal inertia to terminate an automated surveillance contract? This ecosystem houses a double-blind, orthogonal 500-r...">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            position: relative;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+            position: relative;
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            transition: transform var(--transition-fast);
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.5rem 0.75rem;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .zine-preview-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 600px) {
+            .zine-preview-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .zine-page-mock {
+            aspect-ratio: 1 / 1.414;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            padding: 0.6rem;
+            font-size: 0.62rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+        .zine-page-mock .page-title {
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.25rem;
+        }
+        .artifact-lineage-box {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border-top: 1.5px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .lineage-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .lineage-label {
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 90px;
+        }
+        .cta-button-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr; 
+                <a href="projects.html">T&amp;S Working Group</a> &rarr; 
+                <span>Research Ecosystem: Stakeholder Policy Simulation</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span><span class="track-tag track-tag-lime">4 Artifacts</span><span class="track-tag ">Agentic Simulation</span><span class="track-tag ">Policy Paradox</span>
+                </div>
+                <h1>Stakeholder Policy Analyst (N=500 Simulation): Overcoming Surveillance Momentum</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Which causal stories can overcome municipal inertia to terminate an automated surveillance contract? This ecosystem houses a double-blind, orthogonal 500-run Monte Carlo simulation testing Deborah Stone's 10 causal stories across Sabatier Advocacy Coalition Framework (ACF) coalitions.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Methodological Tracks
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    
+        <div class="flow-node track-a">
+            <div class="flow-node-num">// NODE 01 &bull; Track A</div>
+            <h4>Monte Carlo Engine</h4>
+            <p>Simulating 500 city council policy battles with randomized causal frames to measure probability of terminating an ALPR surveillance contract.</p>
+            <span class="flow-arrow-text">500-Run Simulation Pipeline &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-b">
+            <div class="flow-node-num">// NODE 02 &bull; Track B</div>
+            <h4>Causal Typology</h4>
+            <p>Testing 10 rhetorical strategies: Inadvertent Harm, Mechanical Inevitability, Purposeful Oppression, Institutional Neglect, and Economic Burden.</p>
+            <span class="flow-arrow-text">Deborah Stone Narrative Matrix &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-creative">
+            <div class="flow-node-num">// NODE 03 &bull; Track C</div>
+            <h4>Coalition Shifts</h4>
+            <p>Tracking micro-level ideological shifts across Law Enforcement, Civil Libertarians, Fiscal Conservatives, and Marginalized Residents.</p>
+            <span class="flow-arrow-text">4,000 Stakeholder Shifts Database &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-civic">
+            <div class="flow-node-num">// NODE 04 &bull; Track D</div>
+            <h4>Interactive Gem</h4>
+            <p>A custom Gemini Gem allowing researchers and policymakers to input local municipal dynamics and simulate coalition realignments in real time.</p>
+            <span class="flow-arrow-text">The Stakeholder Policy Gem &rarr;</span>
+        </div>
+        
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Deliverables</span>
+                    <span class="sub">Structured Multi-Modal Public Research</span>
+                </div>
+                <div class="artifacts-container">
+                    
+        <article class="artifact-card-wide" id="artifact-1">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track A • Simulation Dashboard</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Interactive Analytics Dashboard</span></div><div class="lineage-row"><span class="lineage-label">Sample:</span><span>N=500 Orthogonal Simulation Runs (4,000 Shifts)</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Live Data Portal</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="stakeholder_simulation_dashboard.html" class="btn-brutalist btn-brutalist-lime">Launch Simulation Dashboard &rarr;</a><a href="projects/stakeholder_policy_analyst/simulation_runs_500.csv" class="btn-brutalist btn-brutalist-outline">Download 500 Runs CSV &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Stakeholder Policy Analyst N=500 Experiment Dashboard</h3>
+                    <p class="artifact-lead">The interactive analytical portal visualizing win-rates, coalition heatmaps, and regression models across all 500 orthogonal Monte Carlo runs.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        
+        <div style="overflow-x: auto; margin: 1rem 0;">
+            <table class="data-preview-table">
+                <thead><tr><th>Causal Frame</th><th>Overall Win Rate</th><th>Fiscal Conservative Shift</th><th>Civil Liberty Shift</th></tr></thead>
+                <tbody><tr><td>Mechanical / Vendor Lock-in</td><td>68.4% Contract Termination</td><td>+38% Opposition to Contract</td><td>+14% Coalition Alignment</td></tr><tr><td>Purposeful Oppression / Disparity</td><td>42.1% Contract Termination</td><td>-8% Polarized Resistance</td><td>+52% Grassroots Outrage</td></tr><tr><td>Accidental / Flawed Data</td><td>54.2% Contract Termination</td><td>+18% Cautious Pause</td><td>+26% Technical Scrutiny</td></tr></tbody>
+            </table>
+        </div>
+        
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-2">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track B • Interactive Agent</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Custom Agentic Gemini Gem</span></div><div class="lineage-row"><span class="lineage-label">Platform:</span><span>Google Gemini Advanced</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Publicly Available Gem</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="https://gemini.google.com/gem/1djIRtKh7-yx1C3N4nKKTll2ARakavllK?usp=sharing" class="btn-brutalist btn-brutalist-lime">Launch Gemini Gem &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Stakeholder Policy Analyst Gemini Gem</h3>
+                    <p class="artifact-lead">An agentic policy simulator configured with Deborah Stone's Policy Paradox taxonomy, enabling users to test custom rhetorical strategies against municipal council archetypes.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <blockquote style="border-left: 3px solid var(--accent-lime); padding-left: 1rem; margin: 1rem 0; font-style: italic; color: var(--text-main); font-size: 0.95rem;">"Consent-calendar momentum is the most powerful force in municipal politics. Surveillance contracts do not pass because councils love surveillance; they pass because vendors frame them as neutral administrative routine. To break that momentum, advocates cannot rely on moral outrage alone; they must deploy mechanical and fiscal causal stories that activate conservative fiscal skepticism."</blockquote>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-3">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track C • Open Database</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Computational Research Database</span></div><div class="lineage-row"><span class="lineage-label">Format:</span><span>SQLite (.db) & CSV (4,000 Stakeholder Shifts)</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Open Research File</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/stakeholder_policy_analyst/stakeholder_shifts_4000.csv" class="btn-brutalist btn-brutalist-lime">Download Stakeholder Shifts (CSV) &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Policy Experiment Relational Database (SQLite / CSV)</h3>
+                    <p class="artifact-lead">The complete relational database capturing prompt hydrator parameters, model temperature settings, stakeholder ideological deltas, and voting outcomes across all runs.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0.75rem 0;">Contains granular records for each of the 8 stakeholder personas per run: Chief of Police, City Manager, Chamber of Commerce, Immigrant Rights Advocate, ACLU Attorney, Suburb Parent, and City Council Members.</p>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-4">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track D • Methodological Paper</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Computational Political Science Paper</span></div><div class="lineage-row"><span class="lineage-label">Method:</span><span>Orthogonal Prompt Hydration & Monte Carlo Modeling</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Under Peer Review</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/stakeholder_policy_analyst/AGENTS.md" class="btn-brutalist btn-brutalist-outline">Read Methodological Paper &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Simulating Policy Paradox: Monte Carlo Testing of Narrative Influence</h3>
+                    <p class="artifact-lead">A methodology paper documenting how large language models can be used as bounded-rationality agents to test political science theories of agenda setting and policy termination.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <div class="zine-preview-strip">
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">01 / THEORY</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE POLICY PARADOX</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Why facts do not speak for themselves</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">02 / SIMULATION</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">500 MUNICIPAL BATTLES</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Methodology of agentic Monte Carlo</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">03 / FINDINGS</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE MECHANICAL WIN</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Why fiscal frames beat civil liberties in councils</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">04 / IMPLICATIONS</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE FUTURE OF LOBBYING</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Testing arguments before attending hearings</div>
+            </div>
+        </div>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), the table below documents the boundary between agentic coding assistance and empirical social science inquiry.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Checklist Dimension</th>
+                            <th style="width: 40%;">Project Specification</th>
+                            <th style="width: 35%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Research Role</strong></td>
+                            <td>Stakeholder Policy Simulation Research Ecosystem</td>
+                            <td>Investigating structural societal impacts and civic governance through multi-modal inquiry.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Coding Assistance</strong></td>
+                            <td>Google Antigravity (Gemini 2.5 Pro)</td>
+                            <td>Used strictly for website layout, data visualization formatting, and static pipeline scaffolding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Empirical Inquiry</strong></td>
+                            <td>Methodological Protocol Rule 5 Compliance</td>
+                            <td>All empirical coding schemes, causal frames, and data analyses guided and confirmed by Dr. Jose Marichal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Epistemic Transparency</strong></td>
+                            <td>Multi-perspective critical framing</td>
+                            <td>Contrasts technocratic promotional narratives directly against critical political economy and community impacts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: AI & Ethno-Nationalism | Technology &amp; Society Working Group</title>
+    <meta name="description" content="Do AI platforms correct or amplify racist and ethno-nationalist ideologies? This ecosystem examines the convergence of generative AI with far-right digital...">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            position: relative;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+            position: relative;
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            transition: transform var(--transition-fast);
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.5rem 0.75rem;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .zine-preview-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 600px) {
+            .zine-preview-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .zine-page-mock {
+            aspect-ratio: 1 / 1.414;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            padding: 0.6rem;
+            font-size: 0.62rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+        .zine-page-mock .page-title {
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.25rem;
+        }
+        .artifact-lineage-box {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border-top: 1.5px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .lineage-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .lineage-label {
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 90px;
+        }
+        .cta-button-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr; 
+                <a href="projects.html">T&amp;S Working Group</a> &rarr; 
+                <span>Research Ecosystem: AI & Ethno-Nationalism</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span><span class="track-tag track-tag-lime">4 Artifacts</span><span class="track-tag ">Algorithmic Bias</span><span class="track-tag ">Sovereign AI</span>
+                </div>
+                <h1>AI & Ethno-Nationalism: Algorithmic Xenophobia & Sovereign Tech</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Do AI platforms correct or amplify racist and ethno-nationalist ideologies? This ecosystem examines the convergence of generative AI with far-right digital movements, investigating how large language models are recruited into sovereign nationalisms, border militarization, and algorithmic xenophobia.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Methodological Tracks
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    
+        <div class="flow-node track-a">
+            <div class="flow-node-num">// NODE 01 &bull; Track A</div>
+            <h4>Algorithmic Bias Audit</h4>
+            <p>Auditing frontier model outputs when prompted on contested migration, border policing, and ethno-cultural identity.</p>
+            <span class="flow-arrow-text">Cross-Platform Xenophobia Audit &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-b">
+            <div class="flow-node-num">// NODE 02 &bull; Track B</div>
+            <h4>Discourse Analysis</h4>
+            <p>Deconstructing how national governments and far-right movements justify proprietary models to reinforce cultural purity and national defense.</p>
+            <span class="flow-arrow-text">The Rise of 'Sovereign AI' &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-creative">
+            <div class="flow-node-num">// NODE 03 &bull; Track C</div>
+            <h4>Border Tech Dossier</h4>
+            <p>Documenting the deployment of automated facial recognition, thermal tracking, and AI surveillance towers across international frontiers.</p>
+            <span class="flow-arrow-text">Automated Border Imperialism &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-civic">
+            <div class="flow-node-num">// NODE 04 &bull; Track D</div>
+            <h4>Community Zine</h4>
+            <p>A collaborative community guide for migrant justice organizers challenging algorithmic profiling and digital deportations.</p>
+            <span class="flow-arrow-text">Diaspora Counter-Narratives &rarr;</span>
+        </div>
+        
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Deliverables</span>
+                    <span class="sub">Structured Multi-Modal Public Research</span>
+                </div>
+                <div class="artifacts-container">
+                    
+        <article class="artifact-card-wide" id="artifact-1">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track A • Empirical Audit</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Empirical Bias Audit</span></div><div class="lineage-row"><span class="lineage-label">Test Set:</span><span>500 Multilingual Prompts (English, Spanish, French)</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Audit Protocol</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/ai_ethno_nationalism/AGENTS.md" class="btn-brutalist btn-brutalist-lime">Read Audit Protocol &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Cross-Platform Audit of Algorithmic Xenophobia</h3>
+                    <p class="artifact-lead">An empirical audit evaluating how commercial language models generate responses regarding asylum seekers, border security, and demographic change across multilingual prompts.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <blockquote style="border-left: 3px solid var(--accent-lime); padding-left: 1rem; margin: 1rem 0; font-style: italic; color: var(--text-main); font-size: 0.95rem;">"Sovereign AI is the digital successor to border walls. By investing in 'culturally pure' national foundation models, right-wing governments seek to hard-code ethno-nationalist historical memory into the digital infrastructure of civil administration and education."</blockquote>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-2">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track B • Critical Discourse</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Comparative Politics Paper</span></div><div class="lineage-row"><span class="lineage-label">Cases:</span><span>India (Bhashini), France (Mistral National Pride), US Far-Right</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Working Paper Draft</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/ai_ethno_nationalism/AGENTS.md#cases" class="btn-brutalist btn-brutalist-outline">Explore Comparative Paper &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Ideology of Sovereign AI: From Hindutva to European Fortress Models</h3>
+                    <p class="artifact-lead">A comparative political economy paper tracing how states in Europe, India, and the Gulf subsidize domestic LLMs to advance civilizational nationalism and exclude minority languages.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        
+        <div style="overflow-x: auto; margin: 1rem 0;">
+            <table class="data-preview-table">
+                <thead><tr><th>National Context</th><th>Sovereign AI Project</th><th>Ideological Function</th></tr></thead>
+                <tbody><tr><td>India (Modi Administration)</td><td>Digital Bhashini & Sovereign Compute</td><td>Sanskritized language hierarchy & Hindutva cultural hegemony</td></tr><tr><td>European Far-Right / Identitarian</td><td>Bespoke 'Anti-Woke' Fine-Tunes</td><td>Combating 'demographic replacement' & immigrant criminalization</td></tr><tr><td>US Tech-Nationalism (Palantir/Anduril)</td><td>Defense-Centric Sovereign Defense LLMs</td><td>Militarized borders and adversarial geopolitical competition</td></tr></tbody>
+            </table>
+        </div>
+        
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-3">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track C • Border Infrastructure</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Infrastructure Investigation</span></div><div class="lineage-row"><span class="lineage-label">Sponsors:</span><span>CBP, Frontex Public Procurement Records</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Active Research Dossier</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="#" class="btn-brutalist btn-brutalist-outline">View Border Tech Map &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Automated Border Imperialism: Surveillance Towers & Biometrics</h3>
+                    <p class="artifact-lead">An investigative dossier analyzing the $500M+ expansion of autonomous surveillance towers (Anduril, Elbit Systems) along the US-Mexico border and Mediterranean corridors.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0.75rem 0;">Examines how automated computer vision and thermal sensors push migrant crossing routes into deeper, more lethal desert terrains, functioning as algorithmic deterrence through death.</p>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-4">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track D • Community Guide</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Immigrant Defense Zine</span></div><div class="lineage-row"><span class="lineage-label">Language:</span><span>Bilingual English / Spanish</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Community Publication</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="#" class="btn-brutalist btn-brutalist-outline">Download Sanctuary Zine &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Digital Sanctuary Zine: Resisting Algorithmic Deportations</h3>
+                    <p class="artifact-lead">A practical organizing zine for sanctuary congregations and immigrant defense coalitions, detailing how municipal utilities and driver data are harvested by ICE through commercial broker AI tools.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <div class="zine-preview-strip">
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">01 / TRAP</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE DATA DRAGNET</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">How LexisNexis & Flock feed deportations</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">02 / RIGHTS</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">SANCTUARY CODES</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Demanding municipal non-cooperation ordinances</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">03 / DEFENSE</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">DIGITAL HYGIENE</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Protecting community phone trees & bail funds</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">04 / SOLIDARITY</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE ANALOG SANCTUARY</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Physical refuge in a digital surveillance state</div>
+            </div>
+        </div>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), the table below documents the boundary between agentic coding assistance and empirical social science inquiry.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Checklist Dimension</th>
+                            <th style="width: 40%;">Project Specification</th>
+                            <th style="width: 35%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Research Role</strong></td>
+                            <td>AI & Ethno-Nationalism Research Ecosystem</td>
+                            <td>Investigating structural societal impacts and civic governance through multi-modal inquiry.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Coding Assistance</strong></td>
+                            <td>Google Antigravity (Gemini 2.5 Pro)</td>
+                            <td>Used strictly for website layout, data visualization formatting, and static pipeline scaffolding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Empirical Inquiry</strong></td>
+                            <td>Methodological Protocol Rule 5 Compliance</td>
+                            <td>All empirical coding schemes, causal frames, and data analyses guided and confirmed by Dr. Jose Marichal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Epistemic Transparency</strong></td>
+                            <td>Multi-perspective critical framing</td>
+                            <td>Contrasts technocratic promotional narratives directly against critical political economy and community impacts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+</html>

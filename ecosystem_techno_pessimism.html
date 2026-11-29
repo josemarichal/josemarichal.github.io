@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: Techno-Pessimism | Technology &amp; Society Working Group</title>
+    <meta name="description" content="Why has the triumphant silicon gospel of boundless progress collapsed into systemic gloom? This ecosystem examines 'Techno-Pessimism'—not as reactionary Lu...">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            position: relative;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+            position: relative;
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            transition: transform var(--transition-fast);
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.5rem 0.75rem;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .zine-preview-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 600px) {
+            .zine-preview-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .zine-page-mock {
+            aspect-ratio: 1 / 1.414;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            padding: 0.6rem;
+            font-size: 0.62rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+        .zine-page-mock .page-title {
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.25rem;
+        }
+        .artifact-lineage-box {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border-top: 1.5px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .lineage-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .lineage-label {
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 90px;
+        }
+        .cta-button-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr; 
+                <a href="projects.html">T&amp;S Working Group</a> &rarr; 
+                <span>Research Ecosystem: Techno-Pessimism</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span><span class="track-tag track-tag-lime">4 Artifacts</span><span class="track-tag ">Critical Theory</span><span class="track-tag ">Degrowth Computing</span>
+                </div>
+                <h1>Techno-Pessimism & The Anti-Promethean Turn</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Why has the triumphant silicon gospel of boundless progress collapsed into systemic gloom? This ecosystem examines 'Techno-Pessimism'—not as reactionary Luddism, but as an emergent intellectual and material reckoning with the thermodynamic, ecological, and psychological ceilings of compute expansion.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Methodological Tracks
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    
+        <div class="flow-node track-a">
+            <div class="flow-node-num">// NODE 01 &bull; Track A</div>
+            <h4>Intellectual Genealogy</h4>
+            <p>Tracing the critical philosophical lineage from Günther Anders and Jacques Ellul to contemporary degrowth computing and eco-socialist critique.</p>
+            <span class="flow-arrow-text">The Anti-Promethean Tradition &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-b">
+            <div class="flow-node-num">// NODE 02 &bull; Track B</div>
+            <h4>Planetary Ceilings</h4>
+            <p>Documenting the acute clash between planetary ecological boundaries and the water, energy, and copper requirements of hyperscale AI.</p>
+            <span class="flow-arrow-text">Thermodynamics & AI Infrastructure &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-creative">
+            <div class="flow-node-num">// NODE 03 &bull; Track C</div>
+            <h4>Labor Alienation</h4>
+            <p>Analyzing the psychosocial toll of generative AI on creative professions, administrative workers, and intellectual production.</p>
+            <span class="flow-arrow-text">The Deskilling of Human Agency &rarr;</span>
+        </div>
+        
+        <div class="flow-node track-civic">
+            <div class="flow-node-num">// NODE 04 &bull; Track D</div>
+            <h4>Pedagogical Manifesto</h4>
+            <p>Designing undergraduate learning modules that teach students to interrogate Silicon Valley's inevitability rhetoric.</p>
+            <span class="flow-arrow-text">Pedagogies of Technological Limits &rarr;</span>
+        </div>
+        
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Deliverables</span>
+                    <span class="sub">Structured Multi-Modal Public Research</span>
+                </div>
+                <div class="artifacts-container">
+                    
+        <article class="artifact-card-wide" id="artifact-1">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track A • Philosophical Treatise</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Philosophical Monograph Chapter</span></div><div class="lineage-row"><span class="lineage-label">Authors Cited:</span><span>Günther Anders, Ivan Illich, Jacques Ellul, Langdon Winner</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Manuscript Draft</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/techno_pessimism/AGENTS.md" class="btn-brutalist btn-brutalist-lime">Read Chapter Overview &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Prometheus Bound: The Intellectual Genealogy of Techno-Pessimism</h3>
+                    <p class="artifact-lead">A major scholarly monograph chapter situating contemporary AI malaise within the critical philosophy of technology. Argues that techno-pessimism is the necessary prerequisite for genuine democratic choice.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <blockquote style="border-left: 3px solid var(--accent-lime); padding-left: 1rem; margin: 1rem 0; font-style: italic; color: var(--text-main); font-size: 0.95rem;">"To question technological acceleration is not nostalgia; it is the refusal of fatalism. The silicon myth insists that whatever can be computed must be computed, whatever can be automated must be automated. Techno-pessimism restores human political agency by affirming our right to say: no, this does not serve human flourishing."</blockquote>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-2">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track B • Environmental Dossier</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Ecological Impact Dossier</span></div><div class="lineage-row"><span class="lineage-label">Data Sources:</span><span>EIA, IEA, Municipal Utility Reports</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Curated Research Brief</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="ecosystem_data_center_resistance.html" class="btn-brutalist btn-brutalist-lime">View Ecological Dossier &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Planetary Compute Ceiling: Water, Copper & Megawatts</h3>
+                    <p class="artifact-lead">A rigorous empirical dossier compiling data center power draw projections, grid strain across PJM and ERCOT, and aquifer depletion in drought-stricken municipal corridors.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        
+        <div style="overflow-x: auto; margin: 1rem 0;">
+            <table class="data-preview-table">
+                <thead><tr><th>Infrastructure Vector</th><th>Current 2026 Baseline</th><th>Projected 2030 Strain</th></tr></thead>
+                <tbody><tr><td>Data Center Grid Demand</td><td>4.5% of total US Electricity</td><td>Projected 9.1% to 12.0% of all US power</td></tr><tr><td>Cooling Evaporative Water</td><td>Thousands of gal/MW daily</td><td>Severe competition with municipal drinking aquifers</td></tr><tr><td>Backup Diesel Emissions</td><td>Tier 2/4 generators on standby</td><td>High particulate matter air quality violations in residential zones</td></tr></tbody>
+            </table>
+        </div>
+        
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-3">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track C • Sociological Audit</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Qualitative Labor Study</span></div><div class="lineage-row"><span class="lineage-label">Method:</span><span>Semi-Structured Interviews with Creatives & Coders</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Fieldwork In Progress</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="projects/techno_pessimism/AGENTS.md#labor" class="btn-brutalist btn-brutalist-outline">Explore Labor Study &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>The Cognitive Assembly Line: GenAI and the Deskilling of Work</h3>
+                    <p class="artifact-lead">Interviews and qualitative surveys exploring how knowledge workers, programmers, and writers experience the fragmentation of deep work into rapid synthetic prompt-editing.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0.75rem 0;">Examines what David Graeber called 'bullshit jobs' supercharged by AI: workers forced to generate machine text to satisfy algorithmic surveillance metrics, creating a crisis of professional meaning.</p>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="artifact-card-wide" id="artifact-4">
+            <div class="artifact-aside">
+                <div>
+                    <span class="artifact-type-badge">Track D • Curricular Guide</span>
+                    <div class="artifact-lineage-box">
+                        <div class="lineage-row"><span class="lineage-label">Type:</span><span>Pedagogical Syllabus & Reading Guide</span></div><div class="lineage-row"><span class="lineage-label">Course:</span><span>POLS 307: Technology and Politics</span></div><div class="lineage-row"><span class="lineage-label">Status:</span><span>Active Course Component</span></div>
+                    </div>
+                </div>
+                <div class="cta-button-group">
+                    <a href="syllabus_tech_politics.html" class="btn-brutalist btn-brutalist-outline">View Course Module &rarr;</a>
+                </div>
+            </div>
+            <div class="artifact-main">
+                <div>
+                    <h3>Syllabus Module: The Anti-Promethean Turn in Technology Studies</h3>
+                    <p class="artifact-lead">A complete 4-week upper-division political science teaching module introducing undergraduates to Ivan Illich's convivial tools and Langdon Winner's autonomous technology.</p>
+                    <div class="interactive-embed-box">
+                        <div style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                            // ARTIFACT PREVIEW &bull; VERIFIED EVIDENCE
+                        </div>
+                        <div class="zine-preview-strip">
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">01 / GENEALOGY</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE LIMITS OF GROWTH</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">From the Luddites to Club of Rome</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">02 / ECOLOGY</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">THE CARBON OF COMPUTE</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Why the cloud is made of coal</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">03 / PSYCHOLOGY</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">DIGITAL BURNOUT</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Attention extraction and cognitive fatigue</div>
+            </div>
+        
+            <div class="zine-page-mock">
+                <div>
+                    <div class="page-title">04 / HOPE</div>
+                    <div style="font-weight: 700; margin: 0.3rem 0; color: #0a0a0a;">CONVIVIAL COMPUTING</div>
+                </div>
+                <div style="color: #666; font-size: 0.65rem;">Rebuilding tools that humans control</div>
+            </div>
+        </div>
+                    </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Working Group Lead: <strong>Dr. Jose Marichal</strong></span>
+                    <span>California Lutheran University</span>
+                </div>
+            </div>
+        </article>
+        
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), the table below documents the boundary between agentic coding assistance and empirical social science inquiry.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Checklist Dimension</th>
+                            <th style="width: 40%;">Project Specification</th>
+                            <th style="width: 35%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Research Role</strong></td>
+                            <td>Techno-Pessimism Research Ecosystem</td>
+                            <td>Investigating structural societal impacts and civic governance through multi-modal inquiry.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Coding Assistance</strong></td>
+                            <td>Google Antigravity (Gemini 2.5 Pro)</td>
+                            <td>Used strictly for website layout, data visualization formatting, and static pipeline scaffolding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Empirical Inquiry</strong></td>
+                            <td>Methodological Protocol Rule 5 Compliance</td>
+                            <td>All empirical coding schemes, causal frames, and data analyses guided and confirmed by Dr. Jose Marichal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Epistemic Transparency</strong></td>
+                            <td>Multi-perspective critical framing</td>
+                            <td>Contrasts technocratic promotional narratives directly against critical political economy and community impacts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+</html>
