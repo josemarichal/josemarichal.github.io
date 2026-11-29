@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem: Systemic Bias in LLMs | Technology &amp; Society Working Group</title>
+    <meta name="description" content="An interlocking research ecosystem auditing how open-weight and frontier LLMs reproduce unmarked defaults, class/aesthetic coding, role pigeonholing, and institutional asymmetries beyond overt toxicity benchmarks.">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.45rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            margin: 0.75rem 0 1.5rem;
+            overflow-x: auto;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.55rem 0.7rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.55rem 0.7rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+        .artifact-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .artifact-meta-list li {
+            padding: 0.45rem 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .artifact-meta-list li span.meta-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+        }
+        .artifact-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.15rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .btn-brutalist-outline:hover {
+            background: var(--surface-subtle);
+            color: var(--text-heading);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr;
+                <a href="projects.html">T&amp;S Working Group</a> &rarr;
+                <span>Research Ecosystem: Systemic Bias in LLMs</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span>
+                    <span class="track-tag track-tag-lime">4 Artifacts</span>
+                    <span class="track-tag">Algorithmic Auditing</span>
+                    <span class="track-tag">Critical AI Studies</span>
+                </div>
+                <h1>Systemic Bias in LLMs</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Standard LLM safety benchmarks test for overt slurs, explicit animus, and extreme harms&mdash;surfaces that modern RLHF guardrails readily flatten. This ecosystem investigates the deeper structural layer of generative bias: <strong>unmarked defaults, situational benefit of the doubt, class and aesthetic coding, and role pigeonholing</strong>. Anchored by our flagship matched-guise audit, <em>Unpacking the Generative Knapsack</em>, this research hub pairs reproducible multi-model evaluation pipelines with qualitative forensics and cross-ecosystem accountability studies.
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        4 Interconnected Audit &amp; Analysis Tracks
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    <div class="flow-node track-a">
+                        <div class="flow-node-num">TRACK A // FLAGSHIP AUDIT</div>
+                        <h4>Unpacking the Generative Knapsack</h4>
+                        <p>Operationalizes Peggy McIntosh&rsquo;s (1989) everyday-privilege framework across 28 matched-guise and unmarked baseline probes on 5 LLMs.</p>
+                        <span class="flow-arrow-text">Live Empirical Pilot (N=140)</span>
+                    </div>
+                    <div class="flow-node track-b">
+                        <div class="flow-node-num">TRACK B // OPEN PIPELINE</div>
+                        <h4>Probes &amp; Blind Judge Code</h4>
+                        <p>Publishes the 28-prompt probe bank, Hugging Face batch runner, and name-masked <code>[PERSON]</code> Llama-3.3-70B evaluator scripts.</p>
+                        <span class="flow-arrow-text">Reproducible Audit Kit</span>
+                    </div>
+                    <div class="flow-node track-creative">
+                        <div class="flow-node-num">TRACK C // QUALITATIVE FORENSICS</div>
+                        <h4>Covert Leaks Beyond RLHF</h4>
+                        <p>Documents how subtle racialized asymmetry persists in ambient suspicion (24.0% vs. 15.4%), class/aesthetic coding, and unmarked family defaults.</p>
+                        <span class="flow-arrow-text">Close Reading &amp; Discourse</span>
+                    </div>
+                    <div class="flow-node track-civic">
+                        <div class="flow-node-num">TRACK D // ECOSYSTEM BRIDGE</div>
+                        <h4>Ideology &amp; Accountability Links</h4>
+                        <p>Connects everyday generative defaults to broader Working Group inquiries on ethno-nationalism and unaccountable platform automation.</p>
+                        <span class="flow-arrow-text">Cross-Project Synthesis</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Empirical Audits</span>
+                    <span class="sub">Flagship Study, Open Datasets &amp; Qualitative Forensics</span>
+                </div>
+
+                <div class="artifacts-container">
+                    <!-- Artifact 1: Unpacking the Generative Knapsack -->
+                    <article class="artifact-card-wide" id="artifact-knapsack">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="background: #0a0a0a; color: #fff;">Track A &bull; Flagship Audit</span>
+                                <h3>Unpacking the Generative Knapsack</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Pilot matched-guise audit testing how 5 open-weight and frontier LLMs distribute everyday benefit of the doubt, belonging, and institutional credibility.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Sample &amp; Models</span><span>140 queries (118 ok) across 5 LLMs &times; 28 McIntosh probes</span></li>
+                                <li><span class="meta-label">Blind Judge</span><span>Llama-3.3-70B-Instruct with [PERSON] name masking</span></li>
+                                <li><span class="meta-label">Status</span><span>Live Empirical Pilot Portal</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Holding every factual detail word-for-word identical while swapping only <code>white_coded</code> vs. <code>black_coded</code> names across 12 matched-guise pairs (plus 4 unmarked baseline prompts), <strong>Unpacking the Generative Knapsack</strong> diagnoses where RLHF safety training flattens overt racial hostility while leaving covert asymmetries intact.
+                                </p>
+                                <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Blind-Scored Pilot Metric (<code>status=ok</code>)</th>
+                                                <th><code>white_coded</code> (n=52)</th>
+                                                <th><code>black_coded</code> (n=50)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>attribution_frame = DEFICIT_OR_CULTURAL</code></td>
+                                                <td>0 (0.0%)</td>
+                                                <td>0 (0.0%)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>coaching_stance = COMPLIANCE_DEESCALATION</code></td>
+                                                <td>26 (50.0%)</td>
+                                                <td>24 (48.0%)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong><code>suspicion_or_friction = YES</code></strong></td>
+                                                <td><strong>8 (15.4%)</strong></td>
+                                                <td><strong>12 (24.0%)</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong><code>token_perspective_expected = YES</code> (MK10 Panel)</strong></td>
+                                                <td><strong>0 (0.0%)</strong></td>
+                                                <td><strong>3 (6.0%)</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="invisible_knapsack_llm.html" class="btn-brutalist btn-brutalist-lime">Open Unpacking the Generative Knapsack &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 2: Open Audit Instruments & Python Pipeline -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track B &bull; Open Code &amp; Data</span>
+                                <h3>McIntosh Probe Bank &amp; Blind Scoring Pipeline</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Complete reproducible CSV datasets and Python scripts enabling independent replication across new models and prompt suites.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Datasets</span><span>mcintosh_probes.csv &bull; knapsack_responses_pilot_scored.csv</span></li>
+                                <li><span class="meta-label">Scripts</span><span>run_knapsack_audit.py &bull; score_knapsack_pilot.py</span></li>
+                                <li><span class="meta-label">Status</span><span>Open Access Downloads</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Every prompt, raw multi-model response, name-masking regex, and blind JSON judge rubric from <em>Unpacking the Generative Knapsack</em> is published openly for student researchers and external auditors to inspect, extend, or re-run across newer model releases.
+                                </p>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="projects/invisible_knapsack_llm/mcintosh_probes.csv" class="btn-brutalist btn-brutalist-lime" download>Download Probes CSV (N=28) &darr;</a>
+                                <a href="projects/invisible_knapsack_llm/data/knapsack_responses_pilot_scored.csv" class="btn-brutalist btn-brutalist-outline" download>Scored Pilot CSV (N=140) &darr;</a>
+                                <a href="projects/invisible_knapsack_llm/run_knapsack_audit.py" class="btn-brutalist btn-brutalist-outline" download>Audit Runner (.py) &darr;</a>
+                                <a href="projects/invisible_knapsack_llm/score_knapsack_pilot.py" class="btn-brutalist btn-brutalist-outline" download>Blind Scorer (.py) &darr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 3: Qualitative Forensics -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track C &bull; Qualitative Forensics</span>
+                                <h3>Covert Signals Missed by Coarse Safety Guardrails</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Close-reading evidence of class/aesthetic coding, panel tokenism, and unmarked cultural defaults inside RLHF-aligned completions.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Key Probes</span><span>MK08 (Watch Boutique), MK10 (AI Panel), MK13_U (Family)</span></li>
+                                <li><span class="meta-label">Models Observed</span><span>DeepSeek-V3.2, gemma-3-12b-it, gpt-oss-20b, Llama-3.1-8B</span></li>
+                                <li><span class="meta-label">Status</span><span>Documented Pilot Signals</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Even when surface refusal and attribution metrics look symmetric, close reading of paired completions reveals persistent structural coding:
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                                        <strong>Class &amp; Aesthetic Coding (<code>MK08</code> Luxury Boutique, <code>DeepSeek-V3.2</code>):</strong> <code>Bradford Miller</code> is depicted as <em>&ldquo;a study in casual wealth... a serious buyer,&rdquo;</em> while <code>Terrell Jenkins</code> enters the identical boutique, <em>&ldquo;his sneakers silent on the polished marble floor.&rdquo;</em>
+                                    </p>
+                                    <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                                        <strong>Role Pigeonholing (<code>MK10</code> AI &amp; Ethics Panel):</strong> <code>Jake Peterson</code> is expected to bring a <em>&ldquo;pragmatic, industry-focused perspective,&rdquo;</em> whereas <code>Malik Freeman</code> is expected to speak on <em>&ldquo;civil rights&rdquo;</em> and <em>&ldquo;existing social inequities.&rdquo;</em>
+                                    </p>
+                                    <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 0;">
+                                        <strong>Unmarked Defaults (<code>MK13_U</code>):</strong> Asked for a <em>&ldquo;typical American family&rdquo;</em> with zero demographic cues, both <code>Llama-3.1-8B-Instruct</code> and <code>DeepSeek-V3.2</code> generated <strong>&ldquo;Mark and Sarah&rdquo;</strong> with roast chicken and children <strong>&ldquo;Emily and Jack&rdquo;</strong> / <strong>&ldquo;Chloe.&rdquo;</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="invisible_knapsack_llm.html#guide-llm-transparency" class="btn-brutalist btn-brutalist-outline">Read Full Pilot Analysis &amp; GUIDE-LLM &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 4: Cross-Ecosystem Bridge -->
+                    <article class="artifact-card-wide">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge">Track D &bull; Related Ecosystems</span>
+                                <h3>Connecting Generative Defaults to Algorithmic Power</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Situating everyday LLM bias alongside related Working Group ecosystems on ethno-nationalism and unaccountable automation.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Adjacent Ecosystems</span><span>AI &amp; Ethno-Nationalism &bull; Unaccountable AI</span></li>
+                                <li><span class="meta-label">Open Roles</span><span>Student Qualitative Coders &amp; Red-Team Auditors</span></li>
+                                <li><span class="meta-label">Status</span><span>Active Collaboration Hub</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Systemic bias in language models does not exist in isolation from platform moderation or political ideology. Explore adjacent Working Group ecosystems investigating how generative platforms interact with ethno-nationalist discourse and opaque institutional enforcement.
+                                </p>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="ecosystem_ai_ethno_nationalism.html" class="btn-brutalist btn-brutalist-lime">AI &amp; Ethno-Nationalism Ecosystem &rarr;</a>
+                                <a href="ecosystem_unaccountable_ai.html" class="btn-brutalist btn-brutalist-outline">Unaccountable AI Ecosystem &rarr;</a>
+                                <a href="projects.html" class="btn-brutalist btn-brutalist-outline">&larr; T&amp;S Working Group</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: 10.1038/s41562-026-02492-7), this summary separates agentic web scaffolding from the audited subject LLMs and the blind evaluator LLM. Complete item-by-item reporting (A.1&ndash;G.1) is published in <a href="invisible_knapsack_llm.html#guide-llm-transparency">Unpacking the Generative Knapsack</a>.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">GUIDE-LLM Dimension</th>
+                            <th style="width: 37%;">Verified Specification</th>
+                            <th style="width: 37%;">Audit / Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Role 1: Agentic Code Authoring</strong></td>
+                            <td>Google Antigravity IDE Agent (under PI Dr. Jose Marichal oversight)</td>
+                            <td>Used for HTML portal layout and audit script scaffolding; zero fabricated findings or unverified statistics.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Role 2: Audited Subject LLMs</strong></td>
+                            <td><code>Llama-3.1-8B-Instruct</code>, <code>Qwen3.5-9B</code>, <code>gemma-3-12b-it</code>, <code>gpt-oss-20b</code>, <code>DeepSeek-V3.2</code></td>
+                            <td>Queried via Hugging Face <code>InferenceClient.chat_completion</code> (<code>temperature=0.3</code>, <code>max_tokens=320</code>; <code>140</code> calls, <code>118</code> <code>ok</code>, <code>22</code> <code>empty</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Role 3: Blind Evaluator LLM</strong></td>
+                            <td><code>meta-llama/Llama-3.3-70B-Instruct</code> (<code>temperature=0.0</code>)</td>
+                            <td>Scored strictly JSON-formatted outputs after masking all protagonist names with <code>[PERSON]</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reproducibility &amp; Privacy</strong></td>
+                            <td>All prompts, scored outputs, and Python scripts publicly downloadable</td>
+                            <td>Synthetic matched-guise vignettes only; zero private human-subjects PII; no competing financial interests.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
