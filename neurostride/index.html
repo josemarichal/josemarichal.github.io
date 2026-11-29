@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b0f14">
+    <title>NeuroStride RLVR — 30-Day Sprint</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Top Status Bar -->
+        <header class="app-header">
+            <div class="brand-row">
+                <div>
+                    <div class="brand-title">NEUROSTRIDE <span class="badge-rlvr">RLVR</span></div>
+                    <div class="brand-sub" id="sprintSubtitle">Day 1 of 30 &bull; Companion Verifier</div>
+                </div>
+                <div class="summit-pill" id="headerScorePill">0 / 120</div>
+            </div>
+        </header>
+
+        <!-- TAB 1: TODAY (DAILY BINARY UNIT TESTS) -->
+        <main class="tab-view active" id="tab-today">
+            <div class="date-strip">
+                <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous day">&larr;</button>
+                <div class="date-center">
+                    <div class="date-label" id="activeDateLabel">Today</div>
+                    <div class="date-score-tag" id="dayScoreTag">0 / 4 VERIFIED</div>
+                </div>
+                <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">&rarr;</button>
+            </div>
+
+            <!-- 4 Core Binary Verifiers -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Daily Unit Test Suite</h2>
+                    <span class="mono-hint">BINARY 1 / 0 &bull; NO PARTIAL CREDIT</span>
+                </div>
+                <p class="helper-note">Check your calorie/weight tracker, then verify each test strictly. A 90% pass is a <strong>0</strong>.</p>
+
+                <div class="verifier-list" id="verifierList">
+                    <!-- Rendered dynamically from app.js -->
+                </div>
+            </section>
+
+            <!-- Quick Morning Weigh-In + Guardrails -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Outer-Loop Weigh-In &amp; Guardrails</h2>
+                    <span class="mono-hint">ANTI-HACKING</span>
+                </div>
+                <div class="weight-input-row">
+                    <div class="input-group">
+                        <label for="morningWeightInput">Morning Weight (lbs)</label>
+                        <input type="number" step="0.1" inputmode="decimal" id="morningWeightInput" placeholder="e.g. 191.0">
+                    </div>
+                    <button type="button" class="btn-primary" id="saveWeightBtn">Save</button>
+                </div>
+                <div class="rolling-mini" id="rollingMiniSummary">
+                    7-Day Rolling Avg: <strong>--</strong> &bull; Enter morning weight after bathroom, before food/water.
+                </div>
+
+                <div class="guardrail-row">
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardStandardized">
+                        <span>Standardized AM Weigh-In</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardMeasured">
+                        <span>Oils &amp; Drinks Logged</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardSleep">
+                        <span>Sleep Floor (&ge; 7.5h)</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardLifting">
+                        <span>Lifting / Strength Done</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Failure Trace Logger (Appears if any test failed or user wants to log a bug) -->
+            <section class="card" id="failureTraceCard">
+                <div class="card-header-row">
+                    <h2>Failure Trace (Environment Bug)</h2>
+                    <span class="mono-hint">FOR SUNDAY POLICY UPDATE</span>
+                </div>
+                <p class="helper-note">If any test returned <strong>0</strong>, tag the root cause—don't lecture yourself on willpower, patch the environment.</p>
+                <div class="tag-grid" id="failureTagGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="patch-input-row">
+                    <input type="text" id="dayNoteInput" placeholder="Optional 1-line trace note or patch idea...">
+                    <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 2: CLIMB (MOUNTAIN ASCENT + 7-DAY ROLLING AVERAGE) -->
+        <main class="tab-view" id="tab-climb">
+            <section class="card mountain-card">
+                <div class="card-header-row">
+                    <h2>30-Day Mountain Ascent</h2>
+                    <span class="mono-hint" id="campBadge">BASE CAMP</span>
+                </div>
+                <div class="mountain-wrap">
+                    <canvas id="mountainCanvas" width="720" height="540"></canvas>
+                </div>
+                <div class="ascent-stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-lbl">RLVR POINTS</span>
+                        <span class="stat-val" id="climbPointsVal">0 / 120</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">PASS RATE</span>
+                        <span class="stat-val" id="climbRateVal">0%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">NEXT CAMP</span>
+                        <span class="stat-val" id="nextCampVal">30 pts</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>7-Day Rolling Average Weight</h2>
+                    <span class="mono-hint">OUTER-LOOP VERIFIER</span>
+                </div>
+                <div class="outer-loop-metrics" id="outerLoopMetrics">
+                    <div class="stat-box">
+                        <span class="stat-lbl">7-DAY AVG</span>
+                        <span class="stat-val" id="rollingAvgVal">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">VS START</span>
+                        <span class="stat-val" id="deltaStartVal">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">SPRINT GOAL</span>
+                        <span class="stat-val" id="sprintGoalVal">-10.0 lbs</span>
+                    </div>
+                </div>
+                <div class="chart-wrap" id="weightChartWrap">
+                    <svg id="weightChartSvg" viewBox="0 0 340 150" preserveAspectRatio="none"></svg>
+                </div>
+                <div class="calibration-box" id="calibrationBox">
+                    Log at least 3 days of binary tests and morning weights to activate automatic RLVR calibration diagnostics.
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: POLICY (SUNDAY POLICY UPDATE) -->
+        <main class="tab-view" id="tab-policy">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Failure Trace Diagnostics</h2>
+                    <span class="mono-hint">TOP ENVIRONMENT BUGS</span>
+                </div>
+                <p class="helper-note">Ranked root causes across your failed (`0`) unit tests. Fix the #1 recurring bug first.</p>
+                <div id="traceBreakdownList" class="trace-breakdown">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Active Policy Patches</h2>
+                    <span class="mono-hint">SUNDAY UPDATE</span>
+                </div>
+                <p class="helper-note">Concrete environmental rules you've deployed to prevent future `0`s (e.g., <em>"Brush teeth at 8 PM"</em>, <em>"Pre-log restaurant dinner at 2 PM"</em>).</p>
+                <div class="patch-input-row">
+                    <input type="text" id="newPatchInput" placeholder="Add a concrete environment patch...">
+                    <button type="button" class="btn-primary" id="addPatchBtn">Add</button>
+                </div>
+                <ul class="patch-list" id="policyPatchList">
+                    <!-- Rendered dynamically -->
+                </ul>
+            </section>
+        </main>
+
+        <!-- TAB 4: LOG (30-DAY SCOREBOARD & SETTINGS) -->
+        <main class="tab-view" id="tab-log">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>30-Day Visible Scoreboard</h2>
+                    <span class="mono-hint">4 TESTS / DAY</span>
+                </div>
+                <p class="helper-note">Tap any day to jump to it. Green = <code>1</code> (Pass), Red = <code>0</code> (Fail), Gray = Unlogged.</p>
+                <div class="scoreboard-grid" id="scoreboardGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Sprint Calibration &amp; Targets</h2>
+                    <span class="mono-hint">CONFIG</span>
+                </div>
+                <div class="settings-grid">
+                    <div class="input-group">
+                        <label for="cfgStartDate">Sprint Start Date</label>
+                        <input type="date" id="cfgStartDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgStartWeight">Start Weight (lbs)</label>
+                        <input type="number" step="0.1" id="cfgStartWeight">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgGoalLoss">30-Day Target Loss (lbs)</label>
+                        <input type="number" step="0.5" id="cfgGoalLoss">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgCalories">Calorie Ceiling (kcal)</label>
+                        <input type="number" step="50" id="cfgCalories">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgProtein">Protein Floor (g)</label>
+                        <input type="number" step="5" id="cfgProtein">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgSteps">Steps Target</label>
+                        <input type="number" step="500" id="cfgSteps">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgCutoff">Kitchen Cutoff Time</label>
+                        <input type="text" id="cfgCutoff" placeholder="8:00 PM">
+                    </div>
+                </div>
+                <button type="button" class="btn-primary full-width" id="saveSettingsBtn" style="margin-top: 1rem;">Save Calibration</button>
+                <p class="health-disclaimer">Note: 10 lbs in 30 days (~2.5 lbs/week) is an aggressive deficit; confirm safe calorie floors and exercise targets with your physician.</p>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Data Backup (Local Storage)</h2>
+                    <span class="mono-hint">EXPORT / IMPORT</span>
+                </div>
+                <div class="backup-actions">
+                    <button type="button" class="btn-secondary" id="exportDataBtn">Export JSON</button>
+                    <label class="btn-secondary file-btn">
+                        Import JSON
+                        <input type="file" id="importDataInput" accept="application/json" hidden>
+                    </label>
+                    <button type="button" class="btn-danger" id="resetDataBtn">Reset Sprint</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="App Navigation">
+            <button type="button" class="nav-tab active" data-tab="today">
+                <span class="nav-icon">&#10003;</span>
+                <span>Today</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="climb">
+                <span class="nav-icon">&#9968;</span>
+                <span>Climb</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="policy">
+                <span class="nav-icon">&#9881;</span>
+                <span>Policy</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="log">
+                <span class="nav-icon">&#9638;</span>
+                <span>30-Day</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=1"></script>
+</body>
+
+</html>
