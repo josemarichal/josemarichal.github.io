@@ -9,10 +9,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Inter+Tight:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261018b">
+    <link rel="stylesheet" href="style.css?v=20261129">
 </head>
 
 <body class="home-page">
+    <!-- Mobile-Only Sticky Navigation Bar (Hidden on Desktop >= 980px) -->
+    <div class="mobile-home-bar">
+        <div class="mobile-home-bar-inner">
+            <a href="index.html" class="mobile-home-brand">José Marichal<span class="lime-dot-sm" aria-hidden="true"></span></a>
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+                MENU &#9776;
+            </button>
+        </div>
+        <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+            <ul>
+                <li><a href="projects.html">T&amp;S Working Group</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="teaching.html">Teaching &amp; Syllabi</a></li>
+                <li><a href="ai_tools.html">AI Tools</a></li>
+                <li><a href="mental_models.html">Mental Models</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="media.html">Media &amp; Podcasts</a></li>
+                <li><a href="invited_talks.html">Invited Talks</a></li>
+                <li><a href="cv.html">Curriculum Vitae</a></li>
+            </ul>
+        </nav>
+    </div>
+
     <!-- Subpage Header (Hidden on home page, active on subpages) -->
     <header>
         <div class="container">
@@ -356,6 +379,27 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('mobileMenuToggle');
+            var drawer = document.getElementById('mobileNavDrawer');
+            if (!btn || !drawer) return;
+            btn.addEventListener('click', function () {
+                var isOpen = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!isOpen));
+                btn.innerHTML = isOpen ? 'MENU &#9776;' : 'CLOSE &times;';
+                drawer.hidden = isOpen;
+            });
+            drawer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.innerHTML = 'MENU &#9776;';
+                    drawer.hidden = true;
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
