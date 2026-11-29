@@ -412,6 +412,32 @@
             color: var(--text-heading);
         }
 
+        .eco-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .eco-tab-btn {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.55rem 0.95rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-heading);
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .eco-tab-btn:hover,
+        .eco-tab-btn.active {
+            background: var(--text-heading);
+            color: var(--accent-lime);
+        }
+
         /* Pedagogy Callout */
         .pedagogy-banner {
             background: #0a0a0a;
@@ -491,7 +517,7 @@
                 <div class="ecosystem-badge-bar">
                     <span class="track-tag track-tag-main">RESEARCH ECOSYSTEM // 01</span>
                     <span class="track-tag track-tag-lime">MIXED-SKILL APPRENTICESHIP</span>
-                    <span class="track-tag">6 INTERLOCKING ARTIFACTS</span>
+                    <span class="track-tag">7 INTERLOCKING ARTIFACTS</span>
                 </div>
                 <h1>The Material Politics of<br>Data Center Resistance</h1>
                 <p style="font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-display);">
@@ -566,14 +592,89 @@
                  THE LIVING ARTIFACTS
                  ================================================================= -->
             <div class="ecosystem-section-title">
-                <h2>The 6 Living Artifacts</h2>
-                <span class="sub">// EXPLORE LIVE ARTIFACTS BY ROLE</span>
+                <h2>The 7 Living Artifacts</h2>
+                <span class="sub">// EXPLORE LIVE ARTIFACTS BY TAB OR ROLE</span>
+            </div>
+
+            <div class="eco-tab-bar" role="tablist" aria-label="Data Center Ecosystem Tabs">
+                <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Artifacts (7)</button>
+                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('env-racism', this)">Environmental Racism and Data Centers</button>
+                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('empirical', this)">2026 Election Ads &amp; Moratoriums</button>
+                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('testimony', this)">Public Testimony (N=1,137)</button>
+                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('creative', this)">Audio, Fieldwork &amp; Zine</button>
             </div>
 
             <div class="artifacts-container">
 
+                <!-- ARTIFACT 00: ENVIRONMENTAL RACISM AND DATA CENTERS -->
+                <article class="artifact-card-wide" id="artifact-env-racism" data-tab-group="env-racism" style="border-left: 6px solid #b91c1c;">
+                    <div class="artifact-aside">
+                        <div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
+                                <span class="artifact-type-badge" style="background: #b91c1c; color: #fff; margin-bottom: 0;">ENVIRONMENTAL JUSTICE</span>
+                                <span class="track-tag track-tag-lime" style="font-size: 0.65rem;">ANCHOR RESOURCE</span>
+                            </div>
+                            <h3 style="font-size: 1.3rem;">Environmental Racism and Data Centers</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                                Examining the racial geography of AI infrastructure siting, asymmetric community opposition, and civil rights protections.
+                            </p>
+                        </div>
+                        <div class="artifact-lineage-box">
+                            <div class="lineage-row">
+                                <span class="lineage-label">TRACK:</span>
+                                <strong>Track A (Environmental Justice)</strong>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">KEY REPORT:</span>
+                                <span>GW Law Multiracial Democracy Project</span>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">FOCUS:</span>
+                                <span>Siting Disparities &bull; Opposition Gaps</span>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">STATUS:</span>
+                                <span style="color: #137333; font-weight: 700;">Active Curated Resource Tab</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="artifact-main">
+                        <div>
+                            <p class="artifact-lead">
+                                Who bears the physical burden of the AI boom? Anchored by the <strong>George Washington University Law School Multiracial Democracy Project</strong> report <em>&ldquo;Redlining in the Age of AI: The Relationship between Data Center Locations and Race in the U.S.&rdquo;</em> (with American University&rsquo;s Center for Security, Innovation &amp; New Technology), this track investigates how racialized siting patterns and unequal political capacity shape where hyperscale data centers are built.
+                            </p>
+
+                            <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                <table class="data-preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>GW Law MDP Finding</th>
+                                            <th>Measured Disparity (Controlling for Income, Land &amp; Grid)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Disproportionate Siting</strong></td>
+                                            <td>Majority-Black (~2.2&times;), majority-Hispanic (~2.6&times;), and majority-Asian (~4.2&times;) neighborhoods face significantly higher odds of hosting a data center than majority-white neighborhoods in the same state.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Asymmetric Opposition</strong></td>
+                                            <td>Majority-white communities exhibit roughly <strong>3&times; the odds</strong> of documented opposition to proposed data centers compared to otherwise similar majority-minority communities.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="cta-button-group">
+                            <a href="https://mdp.law.gwu.edu/redlining-age-ai" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Read GW Law Report: Redlining in the Age of AI &nearr;</a>
+                        </div>
+                    </div>
+                </article>
+
                 <!-- ARTIFACT 01: 2026 US ELECTION DATA CENTER POLITICAL ADS METADATA -->
-                <article class="artifact-card-wide" id="artifact-ads">
+                <article class="artifact-card-wide" id="artifact-ads" data-tab-group="empirical">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -653,7 +754,7 @@
                 </article>
 
                 <!-- ARTIFACT 02: ADVANCED OPEN DATA (MORATORIUMS REGISTRY) -->
-                <article class="artifact-card-wide" id="artifact-data">
+                <article class="artifact-card-wide" id="artifact-data" data-tab-group="empirical">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -733,7 +834,7 @@
                 </article>
 
                 <!-- ARTIFACT 03: DELIBERATION CORPUS (PUBLIC SPEAKER TESTIMONY DATASET) -->
-                <article class="artifact-card-wide" id="artifact-testimony" style="border-left: 6px solid #1a73e8;">
+                <article class="artifact-card-wide" id="artifact-testimony" data-tab-group="testimony" style="border-left: 6px solid #1a73e8;">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -819,7 +920,7 @@
                 </article>
 
                 <!-- ARTIFACT 04: QUALITATIVE / MEDIA (INVESTIGATIVE PODCAST - SAMPLE) -->
-                <article class="artifact-card-wide" id="artifact-podcast" style="border-left: 6px solid #e37400;">
+                <article class="artifact-card-wide" id="artifact-podcast" data-tab-group="creative" style="border-left: 6px solid #e37400;">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -881,7 +982,7 @@
                 </article>
 
                 <!-- ARTIFACT 05: FIELD ETHNOGRAPHY & SOUND ARCHIVE (SAMPLE) -->
-                <article class="artifact-card-wide" id="artifact-fieldwork" style="border-left: 6px solid #6e6e6e;">
+                <article class="artifact-card-wide" id="artifact-fieldwork" data-tab-group="creative" style="border-left: 6px solid #6e6e6e;">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -941,7 +1042,7 @@
                 </article>
 
                 <!-- ARTIFACT 06: CIVIC ACTION ZINE & TOOLKIT (SAMPLE) -->
-                <article class="artifact-card-wide" id="artifact-zine" style="border-left: 6px solid #137333;">
+                <article class="artifact-card-wide" id="artifact-zine" data-tab-group="creative" style="border-left: 6px solid #137333;">
                     <div class="artifact-aside">
                         <div>
                             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -1071,5 +1172,21 @@
             <p>&copy; 2026 José Marichal &bull; Technology and Society Working Group &bull; California Lutheran University</p>
         </div>
     </footer>
+
+    <script>
+        function filterEcoTab(group, btn) {
+            document.querySelectorAll('.eco-tab-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            document.querySelectorAll('.artifact-card-wide').forEach(function (card) {
+                if (group === 'all' || card.getAttribute('data-tab-group') === group) {
+                    card.style.display = 'grid';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
