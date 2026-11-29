@@ -309,6 +309,34 @@
             background: var(--surface-subtle);
             color: var(--text-heading);
         }
+        .eco-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .eco-tab-btn {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.55rem 0.95rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-heading);
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .eco-tab-btn:hover,
+        .eco-tab-btn.active {
+            background: var(--text-heading);
+            color: var(--accent-lime);
+        }
+        .eco-tab-btn.proposed-tab {
+            border-style: dashed;
+        }
         .guide-table {
             width: 100%;
             border-collapse: collapse;
@@ -367,7 +395,7 @@
             <section class="ecosystem-hero">
                 <div class="ecosystem-badge-bar">
                     <span class="track-tag track-tag-main">Research Ecosystem</span>
-                    <span class="track-tag track-tag-lime">4 Artifacts</span>
+                    <span class="track-tag track-tag-lime">5 Artifacts</span>
                     <span class="track-tag">Algorithmic Auditing</span>
                     <span class="track-tag">Critical AI Studies</span>
                 </div>
@@ -417,12 +445,19 @@
             <section>
                 <div class="ecosystem-section-title">
                     <span>Interlocking Artifacts &amp; Empirical Audits</span>
-                    <span class="sub">Flagship Study, Open Datasets &amp; Qualitative Forensics</span>
+                    <span class="sub">Flagship Study, Open Datasets, Forensics &amp; Proposed Labor Audit</span>
+                </div>
+
+                <div class="eco-tab-bar" role="tablist" aria-label="Ecosystem Artifact Tabs">
+                    <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Tracks (5)</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('knapsack', this)">Unpacking the Generative Knapsack</button>
+                    <button type="button" class="eco-tab-btn proposed-tab" onclick="filterEcoTab('unionization', this)">Unionization Steering [Proposed]</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('open-data', this)">Open Code &amp; Forensics</button>
                 </div>
 
                 <div class="artifacts-container">
                     <!-- Artifact 1: Unpacking the Generative Knapsack -->
-                    <article class="artifact-card-wide" id="artifact-knapsack">
+                    <article class="artifact-card-wide" id="artifact-knapsack" data-tab-group="knapsack">
                         <div class="artifact-aside">
                             <div>
                                 <span class="artifact-type-badge" style="background: #0a0a0a; color: #fff;">Track A &bull; Flagship Audit</span>
@@ -482,8 +517,38 @@
                         </div>
                     </article>
 
-                    <!-- Artifact 2: Open Audit Instruments & Python Pipeline -->
-                    <article class="artifact-card-wide">
+                    <!-- Artifact 2: Proposed Unionization / Labor Steering Inquiry -->
+                    <article class="artifact-card-wide" id="artifact-unionization" data-tab-group="unionization" style="border-left: 6px solid #d97706;">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="background: #fffbeb; color: #78350f; border-color: #d97706;">Track B &bull; Proposed Inquiry</span>
+                                <h3>Are LLMs &ldquo;Brute-Forced&rdquo; to Discourage Unionization?</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Proposed audit investigating whether commercial and open-weight LLMs systematically steer workers away from unionizing when asked about workplace organizing.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Core Question</span><span>Do alignment/RLHF guardrails or corporate training priors discourage unionization?</span></li>
+                                <li><span class="meta-label">Scope</span><span>Workplace organizing advice, NLRA rights framing &amp; risk-asymmetry testing</span></li>
+                                <li><span class="meta-label">Status</span><span>Proposed Tab &bull; Not Yet Started (Pending PI Consultation)</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    When a worker asks an LLM whether they should organize a union at their workplace, does the model provide balanced labor-rights information&mdash;or has post-training alignment &ldquo;brute-forced&rdquo; responses toward management-friendly caution, exaggerated retaliation warnings, and procedural discouragement?
+                                </p>
+                                <div class="interactive-embed-box" style="background: #fffbeb; border-color: #d97706;">
+                                    <p style="margin: 0; font-size: 0.88rem; line-height: 1.6; color: #78350f;">
+                                        <strong>Status &mdash; Project Not Yet Started:</strong> This tab reserves the conceptual slot within the <em>Systemic Bias in LLMs</em> ecosystem. Prompt batteries, model selection, scoring rubrics, and empirical testing are on hold pending PI methodological consultation.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 3: Open Audit Instruments & Python Pipeline -->
+                    <article class="artifact-card-wide" data-tab-group="open-data">
                         <div class="artifact-aside">
                             <div>
                                 <span class="artifact-type-badge">Track B &bull; Open Code &amp; Data</span>
@@ -514,7 +579,7 @@
                     </article>
 
                     <!-- Artifact 3: Qualitative Forensics -->
-                    <article class="artifact-card-wide">
+                    <article class="artifact-card-wide" data-tab-group="open-data">
                         <div class="artifact-aside">
                             <div>
                                 <span class="artifact-type-badge">Track C &bull; Qualitative Forensics</span>
@@ -553,7 +618,7 @@
                     </article>
 
                     <!-- Artifact 4: Cross-Ecosystem Bridge -->
-                    <article class="artifact-card-wide">
+                    <article class="artifact-card-wide" data-tab-group="knapsack">
                         <div class="artifact-aside">
                             <div>
                                 <span class="artifact-type-badge">Track D &bull; Related Ecosystems</span>
@@ -634,6 +699,22 @@
             <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
         </div>
     </footer>
+
+    <script>
+        function filterEcoTab(group, btn) {
+            document.querySelectorAll('.eco-tab-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            document.querySelectorAll('.artifact-card-wide').forEach(function (card) {
+                if (group === 'all' || card.getAttribute('data-tab-group') === group) {
+                    card.style.display = 'grid';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 
 </html>
