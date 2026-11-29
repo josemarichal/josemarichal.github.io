@@ -1,0 +1,10 @@
+{
+  "name": "NeuroStride RLVR",
+  "short_name": "NeuroStride",
+  "description": "Mobile RLVR binary habit verifier and 30-day Mountain Ascent companion for your calorie and weight tracker.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "orientation": "portrait"
+}
