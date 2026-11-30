@@ -52,7 +52,7 @@
                 startWeight: 191.0,
                 goalLoss: 10.0,
                 calories: 2000,
-                protein: 170,
+                protein: 140,
                 steps: 8000,
                 cutoff: "8:00 PM"
             },
@@ -61,7 +61,8 @@
                 { id: "p1", text: "Brush teeth at 8:00 PM sharp to lock Kitchen-Closed verifier." },
                 { id: "p2", text: "Pre-log dinner in calorie tracker by 2:00 PM on restaurant nights." }
             ],
-            lastCelebratedCamp: 0
+            lastCelebratedCamp: 0,
+            migratedProtein140: true
         };
     }
 
@@ -77,13 +78,19 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return defaultState();
             const parsed = JSON.parse(raw);
-            return {
+            const merged = {
                 ...defaultState(),
                 ...parsed,
                 config: { ...defaultState().config, ...(parsed.config || {}) },
                 days: parsed.days || {},
                 patches: parsed.patches || defaultState().patches
             };
+            if (!parsed.migratedProtein140 && merged.config.protein === 170) {
+                merged.config.protein = 140;
+                merged.migratedProtein140 = true;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            }
+            return merged;
         } catch (e) {
             return defaultState();
         }
@@ -686,7 +693,7 @@
             startWeight: parseFloat(document.getElementById("cfgStartWeight").value) || 191.0,
             goalLoss: parseFloat(document.getElementById("cfgGoalLoss").value) || 10.0,
             calories: parseInt(document.getElementById("cfgCalories").value, 10) || 2000,
-            protein: parseInt(document.getElementById("cfgProtein").value, 10) || 170,
+            protein: parseInt(document.getElementById("cfgProtein").value, 10) || 140,
             steps: parseInt(document.getElementById("cfgSteps").value, 10) || 8000,
             cutoff: document.getElementById("cfgCutoff").value.trim() || "8:00 PM"
         };
