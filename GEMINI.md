@@ -9,7 +9,7 @@
 
 | Project Name | Memory & Decision Log | Primary Files | Status |
 | :--- | :--- | :--- | :--- |
-| **Thousand Oaks Civic Knowledge Graph** | [`projects/thousand_oaks_civic_knowledge_graph/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/thousand_oaks_civic_knowledge_graph/AGENTS.md) | `thousand_oaks_civic_graph.html` | Active |
+| **Thousand Oaks Civic Knowledge Graph** | [`projects/thousand_oaks_civic_knowledge_graph/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/thousand_oaks_civic_knowledge_graph/AGENTS.md) | `thousand_oaks_civic_graph.html` & `thousand_oaks_misinfo_audit.html` | Active |
 | **Idea Assemblage Studio** | [`projects/idea_assemblage_studio/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/idea_assemblage_studio/AGENTS.md) | `idea_assemblage.html` | Active |
 | **Flock Cameras in Low-Income Communities** | [`projects/flock_cameras_in_low_income_communities/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/flock_cameras_in_low_income_communities/AGENTS.md) | `flock_cameras_low_income_dashboard.html` | Active |
 | **Rhetoric of Data Center Resistance** | [`projects/rhetoric_of_data_center_resistance/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/rhetoric_of_data_center_resistance/AGENTS.md) | `data_center_resistance_dashboard.html` | Active |
