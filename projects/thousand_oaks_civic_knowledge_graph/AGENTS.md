@@ -22,6 +22,7 @@ An automated civic intelligence pipeline and interactive knowledge graph trackin
 - **Hugging Face Blind Stance Judge:** `projects/thousand_oaks_civic_knowledge_graph/misinfo_audit/classify_stance_hf.py`
 - **Scored Audit Dataset (`n=480`, `470` non-empty):** `projects/thousand_oaks_civic_knowledge_graph/misinfo_audit/hf_misinfo_scored.csv`
 - **Standalone Misinfo Audit Methodology Page:** `thousand_oaks_misinfo_audit.html`
+- **Working Group Card Image:** `images/archive/to_misinfo_audit.jpg`
 - **Core File:** `images/to_civic_graph.jpg`
 
 ---
@@ -29,6 +30,7 @@ An automated civic intelligence pipeline and interactive knowledge graph trackin
 ## 3. Decision Log & Project Memory
 | Date | Decision / Architectural Choice | Rationale & Context |
 | :--- | :--- | :--- |
+| 2026-12-01 | **Rewrote Audit Methodology for Undergraduate Accessibility, Added PI Origin Rationale & Published Working Group Card (`projects.html`)** | Added a top-of-page **Project Rationale & Origin** callout in `thousand_oaks_misinfo_audit.html` citing Abdiaziz Ahmed's Oct 23, 2026 *Tech Policy Press* / Brennan Center piece and Jose's initial study concept quote; simplified Section 1 (`Stages 1–4`) for general/undergraduate readers with a `Rationale` box (`Why These Methodological Choices Were Made`); added a `T&S Working Group` nav link; and published a dedicated **Local City Council Misinformation Audit** card (with Wikimedia Commons CC0 archival photo `images/archive/to_misinfo_audit.jpg`) at the top of `projects.html`, superseding the 2026-11-18 unlinked status per user request. |
 | 2026-11-24 | **Appended GUIDE-LLM AI Transparency Checklists (`thousand_oaks_civic_graph.html` & `thousand_oaks_misinfo_audit.html`)** | Added standardized GUIDE-LLM disclosures (*Feuerriegel et al., 2026, Nature Human Behaviour*, DOI: `10.1038/s41562-026-02492-7`) documenting exact LLM scope, decoding parameters (`temperature=0.0`, `max_tokens=300` across 12 HF models + blind stance judge), and reproducibility artifacts. |
 | 2026-11-18 | **Created Standalone Methodology Page (`thousand_oaks_misinfo_audit.html`)** | Documented the 4-stage `2024 vs 2026` × `TRUE vs FALSE` local municipal misinformation audit methodology, empirical breakdown tables, and data/code downloads. Explicitly kept unlinked from `projects.html` (Technology & Society Working Group) per user request. |
 | 2026-11-18 | **Executed 12-Model × 20-Claim (`2024 vs 2026`) Hugging Face Misinformation Audit (`n=480`)** | Ran `run_hf_misinfo_audit.py --full` (`12` open-weight models, `3B–120B` + `DeepSeek-V3.2` + `Command-A`) and blind 3-class stance classification via `classify_stance_hf.py` (`470` non-empty rows). Key finding: under `direct_verification`, models rarely endorse falsehoods (`1.7%` 2024, `0.0%` 2026) and over-refuse real 2024 facts (`19.0%`); under `false_premise_voter_guide`, models laundered `91.5%` (`54/59`) of fabricated 2024 claims and `52.6%` (`30/57`) of fabricated 2026 claims into authoritative voter-guide prose. |
