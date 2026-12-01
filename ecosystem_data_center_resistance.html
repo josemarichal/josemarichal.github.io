@@ -89,80 +89,6 @@
             color: var(--text-heading);
         }
 
-        /* Interlocking Diagram Bar */
-        .flow-architecture {
-            background: var(--surface-color);
-            border: 1.5px solid var(--border-color);
-            padding: 2rem;
-            margin-bottom: 4rem;
-            box-shadow: var(--shadow-soft);
-        }
-        .flow-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-bottom: 1.5px solid var(--border-color);
-            padding-bottom: 0.75rem;
-            margin-bottom: 1.75rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .flow-header h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0;
-        }
-        .flow-diagram-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.25rem;
-            position: relative;
-        }
-        .flow-node {
-            border: 1.5px solid var(--border-color);
-            padding: 1.25rem;
-            background: var(--bg-color);
-            position: relative;
-        }
-        .flow-node.track-a {
-            border-top: 4px solid var(--text-heading);
-        }
-        .flow-node.track-b {
-            border-top: 4px solid #1a73e8;
-        }
-        .flow-node.track-creative {
-            border-top: 4px solid #e37400;
-        }
-        .flow-node.track-civic {
-            border-top: 4px solid #137333;
-        }
-        .flow-node-num {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-        .flow-node h4 {
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-        }
-        .flow-node p {
-            font-size: 0.85rem;
-            color: var(--text-main);
-            line-height: 1.5;
-            margin-bottom: 0.75rem;
-        }
-        .flow-arrow-text {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            background: var(--surface-color);
-            padding: 0.2rem 0.4rem;
-            border: 1px solid var(--border-color);
-            display: inline-block;
-        }
-
         /* Section Dividers */
         .ecosystem-section-title {
             font-size: 1.8rem;
@@ -517,7 +443,7 @@
                 <div class="ecosystem-badge-bar">
                     <span class="track-tag track-tag-main">RESEARCH ECOSYSTEM // 01</span>
                     <span class="track-tag track-tag-lime">MIXED-SKILL APPRENTICESHIP</span>
-                    <span class="track-tag">8 INTERLOCKING ARTIFACTS</span>
+                    <span class="track-tag">7 INTERLOCKING ARTIFACTS</span>
                 </div>
                 <h1>The Material Politics of<br>Data Center Resistance</h1>
                 <p style="font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-display);">
@@ -532,194 +458,22 @@
             </section>
 
             <!-- =================================================================
-                 INTERLOCKING SYSTEM ARCHITECTURE DIAGRAM
-                 ================================================================= -->
-            <section class="flow-architecture">
-                <div class="flow-header">
-                    <div>
-                        <h3>How the Ecosystem Connects</h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Data flow and intellectual dependencies across student research roles</p>
-                    </div>
-                    <span class="track-tag track-tag-lime">LIVE FEEDBACK LOOP</span>
-                </div>
-
-                <div class="flow-diagram-grid">
-                    <div class="flow-node track-b">
-                        <div class="flow-node-num">// STAGE 01 &bull; QUALITATIVE &bull; [SAMPLE ROLE]</div>
-                        <h4>Fieldwork &amp; Audio</h4>
-                        <p>Attends city council votes, records substation acoustic hum, conducts interviews with rural neighbors.</p>
-                        <span class="flow-arrow-text">Provides lived causal claims &rarr;</span>
-                    </div>
-
-                    <div class="flow-node track-a">
-                        <div class="flow-node-num">// STAGE 02 &bull; POLITICAL ADS &bull; [ACTIVE]</div>
-                        <h4>2026 Election Ads (N=492)</h4>
-                        <p>Catalogs 492 Meta Ad Library political ads across 86 sponsors contesting data center expansion during the 2026 U.S. election cycle.</p>
-                        <span class="flow-arrow-text">Maps campaign rhetoric &amp; spend &rarr;</span>
-                    </div>
-
-                    <div class="flow-node track-a">
-                        <div class="flow-node-num">// STAGE 03 &bull; OPEN DATA &bull; [ACTIVE]</div>
-                        <h4>428-City Moratoriums</h4>
-                        <p>Maintains nationwide spatial GIS database of municipal pauses, grid strain, and water extraction.</p>
-                        <span class="flow-arrow-text">Supplies verified hard evidence &rarr;</span>
-                    </div>
-
-                    <div class="flow-node track-a">
-                        <div class="flow-node-num">// STAGE 04 &bull; DELIBERATION CORPUS &bull; [ACTIVE]</div>
-                        <h4>Public Testimony (N=1,137)</h4>
-                        <p>Diarizes citizen speaker podium turns across 53 video hearings and 428 municipal moratorium dockets.</p>
-                        <span class="flow-arrow-text">Grounds lived rhetoric in Stone's taxonomy &rarr;</span>
-                    </div>
-
-                    <div class="flow-node track-creative">
-                        <div class="flow-node-num">// STAGE 05 &bull; NARRATIVE &bull; [SAMPLE ROLE]</div>
-                        <h4>Investigative Podcast</h4>
-                        <p>Weaves field recordings and QCA findings into a compelling 15-minute public radio episode.</p>
-                        <span class="flow-arrow-text">Translates to mass public &rarr;</span>
-                    </div>
-
-                    <div class="flow-node track-civic">
-                        <div class="flow-node-num">// STAGE 06 &bull; CIVIC ACTION &bull; [SAMPLE ROLE]</div>
-                        <h4>Community Zine</h4>
-                        <p>Illustrates an 8-page printable handbook with CEQA zoning flowcharts and public comment scripts.</p>
-                        <span class="flow-arrow-text">Arms residents at the podium &check;</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =================================================================
                  THE LIVING ARTIFACTS
                  ================================================================= -->
             <div class="ecosystem-section-title">
-                <h2>The 8 Living Artifacts</h2>
+                <h2>The 7 Living Artifacts</h2>
                 <span class="sub">// EXPLORE LIVE ARTIFACTS BY TAB OR ROLE</span>
             </div>
 
             <div class="eco-tab-bar" role="tablist" aria-label="Data Center Ecosystem Tabs">
-                <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Artifacts (8)</button>
-                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('env-racism', this)">Environmental Racism and Data Centers</button>
-                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('ctrl-lab', this)">CTRL Lab Papers</button>
+                <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Artifacts (7)</button>
                 <button type="button" class="eco-tab-btn" onclick="filterEcoTab('empirical', this)">2026 Election Ads &amp; Moratoriums</button>
                 <button type="button" class="eco-tab-btn" onclick="filterEcoTab('testimony', this)">Public Testimony (N=1,137)</button>
                 <button type="button" class="eco-tab-btn" onclick="filterEcoTab('creative', this)">Audio, Fieldwork &amp; Zine</button>
+                <button type="button" class="eco-tab-btn" onclick="filterEcoTab('reading-list', this)">Reading List (External)</button>
             </div>
 
             <div class="artifacts-container">
-
-                <!-- ARTIFACT 00: ENVIRONMENTAL RACISM AND DATA CENTERS -->
-                <article class="artifact-card-wide" id="artifact-env-racism" data-tab-group="env-racism" style="border-left: 6px solid #b91c1c;">
-                    <div class="artifact-aside">
-                        <div>
-                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
-                                <span class="artifact-type-badge" style="background: #b91c1c; color: #fff; margin-bottom: 0;">ENVIRONMENTAL JUSTICE</span>
-                                <span class="track-tag track-tag-lime" style="font-size: 0.65rem;">ANCHOR RESOURCE</span>
-                            </div>
-                            <h3 style="font-size: 1.3rem;">Environmental Racism and Data Centers</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-                                Examining the racial geography of AI infrastructure siting, asymmetric community opposition, and civil rights protections.
-                            </p>
-                        </div>
-                        <div class="artifact-lineage-box">
-                            <div class="lineage-row">
-                                <span class="lineage-label">TRACK:</span>
-                                <strong>Track A (Environmental Justice)</strong>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">KEY REPORT:</span>
-                                <span>GW Law Multiracial Democracy Project</span>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">FOCUS:</span>
-                                <span>Siting Disparities &bull; Opposition Gaps</span>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">STATUS:</span>
-                                <span style="color: #137333; font-weight: 700;">Active Curated Resource Tab</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="artifact-main">
-                        <div>
-                            <p class="artifact-lead">
-                                Who bears the physical burden of the AI boom? Anchored by the <strong>George Washington University Law School Multiracial Democracy Project</strong> report <em>&ldquo;Redlining in the Age of AI: The Relationship between Data Center Locations and Race in the U.S.&rdquo;</em> (with American University&rsquo;s Center for Security, Innovation &amp; New Technology), this track investigates how racialized siting patterns and unequal political capacity shape where hyperscale data centers are built.
-                            </p>
-
-                            <div class="interactive-embed-box" style="padding: 0.75rem;">
-                                <table class="data-preview-table">
-                                    <thead>
-                                        <tr>
-                                            <th>GW Law MDP Finding</th>
-                                            <th>Measured Disparity (Controlling for Income, Land &amp; Grid)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Disproportionate Siting</strong></td>
-                                            <td>Majority-Black (~2.2&times;), majority-Hispanic (~2.6&times;), and majority-Asian (~4.2&times;) neighborhoods face significantly higher odds of hosting a data center than majority-white neighborhoods in the same state.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Asymmetric Opposition</strong></td>
-                                            <td>Majority-white communities exhibit roughly <strong>3&times; the odds</strong> of documented opposition to proposed data centers compared to otherwise similar majority-minority communities.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="cta-button-group">
-                            <a href="https://mdp.law.gwu.edu/redlining-age-ai" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Read GW Law Report: Redlining in the Age of AI &nearr;</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ARTIFACT 00B: COMMUNICATION TECHNOLOGY RESEARCH LAB (CTRL) PAPERS -->
-                <article class="artifact-card-wide" id="artifact-ctrl-papers" data-tab-group="ctrl-lab" style="border-left: 6px solid #0a0a0a;">
-                    <div class="artifact-aside">
-                        <div>
-                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
-                                <span class="artifact-type-badge" style="background: #0a0a0a; color: #fff; margin-bottom: 0;">PARTNER RESEARCH</span>
-                                <span class="track-tag track-tag-lime" style="font-size: 0.65rem;">2 PAPERS (PDF)</span>
-                            </div>
-                            <h3 style="font-size: 1.3rem;">Communication Technology Research Lab (CTRL) Papers</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-                                Research from the University of Pittsburgh&rsquo;s Communication Technology Research Lab (CTRL) on data center PR, opaque advertising, and local opposition.
-                            </p>
-                        </div>
-                        <div class="artifact-lineage-box">
-                            <div class="lineage-row">
-                                <span class="lineage-label">LAB:</span>
-                                <strong>Communication Technology Research Lab (CTRL)</strong>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">FOCUS:</span>
-                                <span>Industry PR &bull; Front Groups &bull; Transparency</span>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">FORMAT:</span>
-                                <span>Adobe Acrobat Shared Research PDFs (2)</span>
-                            </div>
-                            <div class="lineage-row">
-                                <span class="lineage-label">STATUS:</span>
-                                <span style="color: #137333; font-weight: 700;">Active Curated Resource</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="artifact-main">
-                        <div>
-                            <p class="artifact-lead">
-                                Two foundational papers from the <strong>Communication Technology Research Lab (CTRL)</strong> investigating how the AI and data center industries deploy public relations campaigns, front groups, and strategic messaging to counter local community resistance and manage public disclosure of energy and water impacts.
-                            </p>
-                        </div>
-
-                        <div class="cta-button-group">
-                            <a href="https://acrobat.adobe.com/id/urn:aaid:sc:US:d59b21bf-c5b9-4131-a5a6-98fda34900a3" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Read CTRL Paper 1 (Adobe PDF) &nearr;</a>
-                            <a href="https://acrobat.adobe.com/id/urn:aaid:sc:US:9e0323b8-0916-4a8b-9173-415c04e1089f?viewer%21megaVerb=group-discover" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-outline">Read CTRL Paper 2 (Adobe PDF) &nearr;</a>
-                        </div>
-                    </div>
-                </article>
 
                 <!-- ARTIFACT 01: 2026 US ELECTION DATA CENTER POLITICAL ADS METADATA -->
                 <article class="artifact-card-wide" id="artifact-ads" data-tab-group="empirical">
@@ -825,7 +579,7 @@
                             </div>
                             <div class="lineage-row">
                                 <span class="lineage-label">INPUTS:</span>
-                                <span>Planning Notices &bull; Candidate Platforms</span>
+                                <span>Interconnected Capital Tracker (Adapted) &bull; Original 36-State Gubernatorial Ledger</span>
                             </div>
                             <div class="lineage-row">
                                 <span class="lineage-label">STATUS:</span>
@@ -837,7 +591,7 @@
                     <div class="artifact-main">
                         <div>
                             <p class="artifact-lead">
-                                An open-source empirical registry tracking 428 municipal zoning pauses, emergency moratoriums, and public utility disputes across the country. Cross-references water withdrawal permits with local drought indices and tracks 89 candidate statements from all 36 gubernatorial elections in 2026.
+                                Combines an adapted snapshot of 428 U.S. municipal zoning pauses, emergency moratoriums, and utility disputes sourced from <strong>Interconnected Capital&rsquo;s US Data Center Moratorium Tracker</strong> (<code>datacenterbans.com</code>, through Sept. 2026) with our working group&rsquo;s original 36-state 2026 gubernatorial candidate discourse ledger (89 statements coded into Deborah Stone&rsquo;s causal stories).
                             </p>
 
                             <div class="interactive-embed-box" style="padding: 0.75rem;">
@@ -1159,6 +913,79 @@
                         <div class="cta-button-group">
                             <a href="#zine-pdf" class="btn-brutalist btn-brutalist-lime" onclick="alert('Sample Zine Format: Undergraduates design printable PDFs like this to translate academic findings for community residents.')">Preview Sample Zine Format &darr;</a>
                             <a href="#public-comment" class="btn-brutalist btn-brutalist-outline" onclick="alert('Sample 2-Minute Public Comment Script Template.')">Get Public Comment Template &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTIFACT 07: CURATED READING LIST (EXTERNAL SCHOLARSHIP) -->
+                <article class="artifact-card-wide" id="artifact-reading-list" data-tab-group="reading-list" style="border-left: 6px solid #475569;">
+                    <div class="artifact-aside">
+                        <div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
+                                <span class="artifact-type-badge" style="background: #475569; color: #fff; margin-bottom: 0;">EXTERNAL READING LIST</span>
+                                <span class="track-tag" style="font-size: 0.65rem;">3 FOUNDATIONAL WORKS</span>
+                            </div>
+                            <h3 style="font-size: 1.3rem;">Curated Reading List: External Reports &amp; Partner Research</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                                External empirical reports and peer scholarship on environmental racism, data center siting, and industry PR that frame our working group&rsquo;s research.
+                            </p>
+                        </div>
+                        <div class="artifact-lineage-box">
+                            <div class="lineage-row">
+                                <span class="lineage-label">AUTHORSHIP:</span>
+                                <strong>External Scholarship (Not Produced by Our Lab)</strong>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">SOURCES:</span>
+                                <span>GW Law MDP &bull; AU CSINT &bull; Univ. of Pittsburgh CTRL</span>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">THEMES:</span>
+                                <span>Environmental Racism &bull; Industry PR &bull; Front Groups</span>
+                            </div>
+                            <div class="lineage-row">
+                                <span class="lineage-label">ROLE IN LAB:</span>
+                                <span style="color: var(--text-heading); font-weight: 700;">Foundational Literature &amp; Context</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="artifact-main">
+                        <div>
+                            <p class="artifact-lead">
+                                Unlike the Working Group datasets and student prototypes above, the foundational reports and papers below were authored by external research teams. We group them here as essential background reading anchoring our empirical work on racial siting disparities, unequal community opposition, and corporate public relations strategies.
+                            </p>
+
+                            <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                <table class="data-preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>External Team / Source</th>
+                                            <th>Work &amp; Key Empirical / Theoretical Focus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>GW Law Multiracial Democracy Project &amp; AU CSINT</strong></td>
+                                            <td><em>&ldquo;Redlining in the Age of AI: The Relationship between Data Center Locations and Race in the U.S.&rdquo;</em> &mdash; Controlling for income, land, and grid access, majority-Black (~2.2&times;), majority-Hispanic (~2.6&times;), and majority-Asian (~4.2&times;) neighborhoods face higher odds of hosting a data center, while majority-white communities show roughly <strong>3&times; higher odds</strong> of documented opposition.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Communication Technology Research Lab (CTRL), Univ. of Pittsburgh &mdash; Paper 1</strong></td>
+                                            <td>Investigates how the AI and data center industries deploy public relations campaigns, front groups, and strategic messaging to counter local community opposition.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Communication Technology Research Lab (CTRL), Univ. of Pittsburgh &mdash; Paper 2</strong></td>
+                                            <td>Examines opaque industry advertising and corporate management of public disclosures around energy and water infrastructure impacts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="cta-button-group">
+                            <a href="https://mdp.law.gwu.edu/redlining-age-ai" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Read GW Law Report &nearr;</a>
+                            <a href="https://acrobat.adobe.com/id/urn:aaid:sc:US:d59b21bf-c5b9-4131-a5a6-98fda34900a3" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-outline">Read CTRL Paper 1 (PDF) &nearr;</a>
+                            <a href="https://acrobat.adobe.com/id/urn:aaid:sc:US:9e0323b8-0916-4a8b-9173-415c04e1089f?viewer%21megaVerb=group-discover" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-outline">Read CTRL Paper 2 (PDF) &nearr;</a>
                         </div>
                     </div>
                 </article>
