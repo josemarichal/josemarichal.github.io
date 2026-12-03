@@ -681,7 +681,7 @@ header nav ul li a.active {
 
 .project-row {
     display: grid;
-    grid-template-columns: 60px 1fr auto;
+    grid-template-columns: 1fr auto;
     gap: 1.5rem;
     align-items: center;
     padding: 1.75rem 2rem;
