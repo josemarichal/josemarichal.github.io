@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CBC Lab Timeline (2-Week Summary)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-latest: #fffbeb;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --group-wbc: #eef2ff;
+      --group-wbc-text: #3730a3;
+      --group-rbc: #fef2f2;
+      --group-rbc-text: #991b1b;
+      --group-plt: #ecfdf5;
+      --group-plt-text: #065f46;
+      --flag-n-bg: #dcfce7;
+      --flag-n-text: #166534;
+      --flag-h-bg: #fee2e2;
+      --flag-h-text: #991b1b;
+      --flag-l-bg: #e0f2fe;
+      --flag-l-text: #075985;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .header-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .header-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .print-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+    }
+
+    .summary-metric {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .table-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      min-width: 920px;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 10px;
+      border-bottom: 2px solid var(--border-strong);
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      padding-left: 16px;
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: #f1f5f9;
+      border-right: 1px solid var(--border);
+    }
+
+    thead th:last-child {
+      text-align: left;
+      padding-left: 14px;
+      white-space: normal;
+      min-width: 190px;
+    }
+
+    thead th.col-latest {
+      background: #fef3c7;
+      border-bottom-color: #f59e0b;
+    }
+
+    .facility-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    tbody tr.group-row td {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr.group-wbc td {
+      background: var(--group-wbc);
+      color: var(--group-wbc-text);
+    }
+
+    tbody tr.group-rbc td {
+      background: var(--group-rbc);
+      color: var(--group-rbc-text);
+    }
+
+    tbody tr.group-plt td {
+      background: var(--group-plt);
+      color: var(--group-plt-text);
+    }
+
+    tbody tr.data-row td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+    }
+
+    tbody tr.data-row:hover td {
+      background: #f8fafc;
+    }
+
+    tbody tr.data-row td:first-child {
+      text-align: left;
+      padding-left: 16px;
+      font-weight: 600;
+      color: var(--text);
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr.data-row:hover td:first-child {
+      background: #f8fafc;
+    }
+
+    tbody tr.data-row td.col-latest {
+      background: var(--surface-latest);
+    }
+
+    tbody tr.data-row:hover td.col-latest {
+      background: #fef3c7;
+    }
+
+    tbody tr.data-row td.pattern-cell {
+      text-align: left;
+      padding-left: 14px;
+      padding-right: 14px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .unit {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      margin-left: 3px;
+    }
+
+    .val-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .flag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+
+    .flag-n {
+      background: var(--flag-n-bg);
+      color: var(--flag-n-text);
+    }
+
+    .flag-h {
+      background: var(--flag-h-bg);
+      color: var(--flag-h-text);
+    }
+
+    .flag-l {
+      background: var(--flag-l-bg);
+      color: var(--flag-l-text);
+    }
+
+    .muted-dash {
+      color: #94a3b8;
+    }
+
+    .takeaways-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .takeaways-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .takeaways-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .takeaways-list li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .takeaways-list strong {
+      color: var(--text);
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      text-align: center;
+      padding: 4px 12px;
+    }
+
+    @media (max-width: 820px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 14px 10px 28px;
+      }
+
+      .header-card,
+      .takeaways-card {
+        padding: 16px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.45in;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        color: #000000;
+        font-size: 10pt;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .print-btn {
+        display: none;
+      }
+
+      .header-card,
+      .summary-card,
+      .table-card,
+      .takeaways-card {
+        box-shadow: none;
+        border-color: #cbd5e1;
+        break-inside: avoid;
+      }
+
+      .header-card {
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+
+      .header-text h1 {
+        font-size: 14pt;
+      }
+
+      .summary-grid {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .summary-card {
+        padding: 8px 10px;
+      }
+
+      .summary-metric {
+        font-size: 11pt;
+      }
+
+      .summary-desc {
+        font-size: 8.5pt;
+      }
+
+      .table-scroll {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 8.2pt;
+      }
+
+      thead th,
+      tbody tr.data-row td {
+        padding: 4px 6px;
+      }
+
+      thead th:first-child,
+      tbody tr.data-row td:first-child {
+        position: static;
+        padding-left: 8px;
+      }
+
+      tbody tr.group-row td {
+        padding: 4px 8px;
+        font-size: 7.5pt;
+      }
+
+      .flag {
+        padding: 0 4px;
+        font-size: 7pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      thead th,
+      tbody tr.group-row td,
+      tbody tr.data-row td.col-latest,
+      thead th.col-latest {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .takeaways-card {
+        padding: 10px 14px;
+        margin-bottom: 8px;
+      }
+
+      .takeaways-card h2 {
+        font-size: 10.5pt;
+        margin-bottom: 6px;
+      }
+
+      .takeaways-list {
+        gap: 4px;
+      }
+
+      .takeaways-list li {
+        font-size: 8.5pt;
+      }
+
+      .footer-note {
+        font-size: 7.8pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header-card">
+      <div class="header-text">
+        <h1>CBC Lab Timeline (2-Week Summary)</h1>
+        <p class="header-subtitle">6 Blood Draws &middot; Nov 21&ndash;22 through Dec 4 &middot; De-identified Family Summary</p>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </header>
+
+    <section class="summary-grid" aria-label="At-a-glance summary">
+      <article class="summary-card">
+        <div class="summary-label">White Blood Cells (WBC)</div>
+        <div class="summary-metric">10.40 &rarr; 17.8 <span class="unit">K/&mu;L</span></div>
+        <p class="summary-desc">Normal baseline ~10.4&ndash;10.6; sawtooth rebounds reaching 17.8 on Dec 4 (90.1% neutrophils).</p>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Red Blood Cells (Hemoglobin)</div>
+        <div class="summary-metric">10.2 &rarr; 10.0 <span class="unit">g/dL</span></div>
+        <p class="summary-desc">Steady chronic mild anemia baseline (10.0&ndash;10.2 g/dL) across two weeks; brief Dec 3 dip to 9.2 rebounded to 10.0.</p>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Platelets</div>
+        <div class="summary-metric">288 &rarr; 390 &rarr; 336 <span class="unit">K/&mu;L</span></div>
+        <p class="summary-desc">Classic reactive rise during inflammation, now calmly easing back toward the 288 baseline.</p>
+      </article>
+    </section>
+
+    <section class="table-card" aria-label="Complete Blood Count timeline table">
+      <div class="table-toolbar">
+        <span class="table-title">Complete 6-Point Chronological CBC Table</span>
+        <div class="legend" aria-label="Lab flag key">
+          <span class="legend-item"><span class="flag flag-n">N</span> Normal</span>
+          <span class="legend-item"><span class="flag flag-h">H</span> High</span>
+          <span class="legend-item"><span class="flag flag-l">L</span> Low</span>
+          <span class="legend-item"><span class="muted-dash">&mdash;</span> Not reported on draw</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Nov 21&ndash;22<span class="facility-sub">Hospital 1</span></th>
+              <th scope="col">Nov 25&ndash;26<span class="facility-sub">Hospital 1</span></th>
+              <th scope="col">Nov 28<span class="facility-sub">Hospital 1</span></th>
+              <th scope="col">Nov 30&ndash;Dec 1<span class="facility-sub">Hospital 2</span></th>
+              <th scope="col">Dec 3<span class="facility-sub">Hospital 2</span></th>
+              <th scope="col" class="col-latest">Dec 4<span class="facility-sub">Hospital 2 &middot; Latest</span></th>
+              <th scope="col">2-Week Pattern</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row group-wbc">
+              <td colspan="8">White Blood Cells (Infection &amp; Inflammation)</td>
+            </tr>
+            <tr class="data-row">
+              <td>WBC <span class="unit">K/&mu;L</span></td>
+              <td><span class="val-cell"><strong>10.40</strong> <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">14.11 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell"><strong>10.56</strong> <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">16.6 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">13.1 <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>17.8</strong> <span class="flag flag-h">H</span></span></td>
+              <td class="pattern-cell">Normal baseline ~10.4; escalating rebounds</td>
+            </tr>
+            <tr class="data-row">
+              <td>Neutrophils <span class="unit">Abs / %</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="val-cell">13.81 / 83% <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">11.47 / 87.9% <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>16.06 / 90.1%</strong> <span class="flag flag-h">H</span></span></td>
+              <td class="pattern-cell">Surged +4.59 overnight</td>
+            </tr>
+            <tr class="data-row">
+              <td>Immature Granulocytes</td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="val-cell">0.10 (0.6%) <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">0.12 (0.9%) <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>0.17 (1.0%)</strong> <span class="flag flag-h">H</span></span></td>
+              <td class="pattern-cell">Edging up 3 draws in a row</td>
+            </tr>
+            <tr class="data-row">
+              <td>Lymphocytes <span class="unit">Abs / %</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="val-cell">1.20 (7.2%) <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">0.72 (5.5%) <span class="flag flag-l">L</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>0.69 (3.9%)</strong> <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Staying low</td>
+            </tr>
+            <tr class="data-row">
+              <td>Eosinophils <span class="unit">Abs / %</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="val-cell">0.24 (1.4%) <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">0 (0%) <span class="flag flag-l">L</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>0 (0%)</strong> <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Dropped to zero since Dec 3</td>
+            </tr>
+            <tr class="data-row">
+              <td>Monocytes <span class="unit">Abs / %</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="val-cell">1.24 (7.5%) <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">0.72 (5.5%) <span class="flag flag-n">N</span></span></td>
+              <td class="col-latest"><span class="val-cell">0.87 <span class="flag flag-h">H</span> / 4.9% <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Mildly bumped back up</td>
+            </tr>
+
+            <tr class="group-row group-rbc">
+              <td colspan="8">Red Blood Cells (Anemia &amp; Oxygen Capacity)</td>
+            </tr>
+            <tr class="data-row">
+              <td>Hemoglobin <span class="unit">g/dL</span></td>
+              <td><span class="val-cell"><strong>10.2</strong> <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">10.2 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">10.0 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">10.9 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">9.2 <span class="flag flag-l">L</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>10.0</strong> <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Stable chronic ~10.0&ndash;10.2 baseline</td>
+            </tr>
+            <tr class="data-row">
+              <td>Hematocrit <span class="unit">%</span></td>
+              <td><span class="val-cell"><strong>31.8%</strong> <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">30.5% <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">31.6% <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">32.9% <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">28% <span class="flag flag-l">L</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>30.4%</strong> <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Stable around ~30&ndash;32% baseline</td>
+            </tr>
+            <tr class="data-row">
+              <td>RBC <span class="unit">M/&mu;L</span></td>
+              <td><span class="val-cell"><strong>3.24</strong> <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">3.17 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">3.20 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">3.36 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">2.85 <span class="flag flag-l">L</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>3.16</strong> <span class="flag flag-l">L</span></span></td>
+              <td class="pattern-cell">Stable around ~3.16&ndash;3.24 baseline</td>
+            </tr>
+            <tr class="data-row">
+              <td>MCV <span class="unit">fL</span></td>
+              <td><span class="val-cell">98.1 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">96.2 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">98.8 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">97.9 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">98.2 <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell">96.2 <span class="flag flag-h">H</span></span></td>
+              <td class="pattern-cell">Unchanged across 2 weeks <em>(lab cutoffs differ)</em></td>
+            </tr>
+            <tr class="data-row">
+              <td>MCH <span class="unit">pg</span></td>
+              <td><span class="val-cell">31.5 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">32.2 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">31.3 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">32.4 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">32.3 <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell">31.6 <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Steady</td>
+            </tr>
+            <tr class="data-row">
+              <td>MCHC <span class="unit">g/dL</span></td>
+              <td><span class="val-cell">32.1 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">33.4 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">31.6 <span class="flag flag-l">L</span></span></td>
+              <td><span class="val-cell">33.1 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">32.9 <span class="flag flag-n">N</span></span></td>
+              <td class="col-latest"><span class="val-cell">32.9 <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Normal</td>
+            </tr>
+            <tr class="data-row">
+              <td>RDW-SD <span class="unit">fL</span></td>
+              <td><span class="val-cell">43.2 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">42.2 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">44.9 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">45.5 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">44.1 <span class="flag flag-h">H</span></span></td>
+              <td class="col-latest"><span class="val-cell">43.9 <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Back in normal range</td>
+            </tr>
+            <tr class="data-row">
+              <td>RDW-CV <span class="unit">%</span></td>
+              <td><span class="val-cell">12.0% <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">12.0% <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">12.3% <span class="flag flag-n">N</span></span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td><span class="muted-dash">&mdash;</span></td>
+              <td class="col-latest"><span class="muted-dash">&mdash;</span></td>
+              <td class="pattern-cell">Normal at Hospital 1</td>
+            </tr>
+
+            <tr class="group-row group-plt">
+              <td colspan="8">Platelets &amp; Nucleated RBCs</td>
+            </tr>
+            <tr class="data-row">
+              <td>Platelet Count <span class="unit">K/&mu;L</span></td>
+              <td><span class="val-cell"><strong>288</strong> <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">367 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">390 <span class="flag flag-h">H</span></span></td>
+              <td><span class="val-cell">388 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">353 <span class="flag flag-n">N</span></span></td>
+              <td class="col-latest"><span class="val-cell"><strong>336</strong> <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Reactive rise (288&rarr;390), now easing</td>
+            </tr>
+            <tr class="data-row">
+              <td>MPV <span class="unit">fL</span></td>
+              <td><span class="val-cell">10.2 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">10.7 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">10.7 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">10.3 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">10.5 <span class="flag flag-n">N</span></span></td>
+              <td class="col-latest"><span class="val-cell">11.3 <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Normal throughout</td>
+            </tr>
+            <tr class="data-row">
+              <td>NRBC <span class="unit">Abs / %</span></td>
+              <td><span class="val-cell">0.00 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">0.00 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">0.00 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">0 <span class="flag flag-n">N</span></span></td>
+              <td><span class="val-cell">0 <span class="flag flag-n">N</span></span></td>
+              <td class="col-latest"><span class="val-cell">0 <span class="flag flag-n">N</span></span></td>
+              <td class="pattern-cell">Normal throughout</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="takeaways-card" aria-label="Plain-English key takeaways">
+      <h2>Key Takeaways (Plain English)</h2>
+      <ul class="takeaways-list">
+        <li>
+          <strong>Steady Red Blood Cell Baseline:</strong> Starting on Nov 21&ndash;22 (when WBC and platelets were normal), Hemoglobin was 10.2, Hematocrit 31.8%, and RBC 3.24. Returning to 10.0 / 30.4% / 3.16 on Dec 4 confirms this mild anemia is a stable chronic baseline rather than acute bleeding.
+        </li>
+        <li>
+          <strong>Reactive Platelet Arc:</strong> Platelets rose from 288 to 390 during peak inflammation (a normal reactive response to infection) and are now calmly trending back toward baseline (353 &rarr; 336).
+        </li>
+        <li>
+          <strong>WBC Sawtooth Pattern:</strong> Baseline WBC sits around 10.4&ndash;10.6, with rebounds to 14.11, 16.6, and 17.8 (neutrophil-dominant at 90.1%, eosinophils 0). This trend helps the care team evaluate active medications (including whether any systemic steroids were given), vitals and oxygen needs, and repeat inflammatory markers.
+        </li>
+        <li>
+          <strong>Why Flags Differ Slightly Between Facilities:</strong> Hospital 1 and Hospital 2 use slightly different reference cutoffs (for instance, Hospital 1 flags Platelets high above 360 and MCV normal up to 100, while Hospital 2 marks 388 platelets normal and 96&ndash;98 MCV mildly high). The underlying numbers themselves are directly comparable.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer-note">
+      De-identified personal reference compiled from lab reports. Always interpret lab trends alongside bedside vitals, symptoms, and the inpatient care team.
+    </footer>
+  </main>
+</body>
+</html>
