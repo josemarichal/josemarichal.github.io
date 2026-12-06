@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tv_21c",
+    "title": "100 Best TV Shows of the 21st Century",
+    "shortLabel": "21st-C TV",
+    "icon": "📺",
+    "source": "The New York Times",
+    "mediaType": "tv",
+    "file": "canon_packs/tv_21c.json",
+    "subtitle": "Prestige drama, modern comedy, and landmark limited series from 2000 onward.",
+    "count": 100
+  },
+  {
+    "id": "movies_all_time",
+    "title": "100 Greatest Movies of All Time",
+    "shortLabel": "Greatest Movies",
+    "icon": "🎬",
+    "source": "Sight & Sound / AFI Consensus",
+    "mediaType": "movie",
+    "file": "canon_packs/movies_all_time.json",
+    "subtitle": "Essential world and American cinema spanning silent classics to modern masterpieces.",
+    "count": 100
+  },
+  {
+    "id": "movies_1970s",
+    "title": "100 Best Movies of the 1970s",
+    "shortLabel": "1970s Cinema",
+    "icon": "🎞️",
+    "source": "New Hollywood & World Cinema Canon",
+    "mediaType": "movie",
+    "file": "canon_packs/movies_1970s.json",
+    "subtitle": "Auteur thrillers, paranoiac dramas, comedies, and international landmarks (1970–1979).",
+    "count": 100
+  },
+  {
+    "id": "comedies",
+    "title": "100 Best Comedies of All Time",
+    "shortLabel": "Best Comedies",
+    "icon": "😂",
+    "source": "AFI / BBC Critics Consensus",
+    "mediaType": "movie",
+    "file": "canon_packs/comedies.json",
+    "subtitle": "Screwball classics, satire, slapstick, mockumentaries, and cult favorites.",
+    "count": 100
+  }
+]

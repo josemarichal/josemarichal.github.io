@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The 100 Best TV Shows of the 21st Century — Tracker</title>
+    <title>Cultural Canon Tracker — Dynamic 100 Best Explorer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,13 +14,14 @@
             --surface-variant: #f0eee6;
             --text-primary: #121212;
             --text-secondary: #5a5a5a;
-            --text-muted: #888888;
-            --border-color: #e0ded7;
+            --text-muted: #6e6e6e;
+            --border-color: #dcd9d0;
             --accent-green: #2e7d32;
             --accent-green-light: #e8f5e9;
             --accent-red: #c62828;
             --accent-red-light: #ffebee;
             --accent-blue: #1565c0;
+            --accent-amber: #b45309;
             --font-nyt: 'Libre Baskerville', Georgia, serif;
             --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
             --font-title: 'Cinzel', 'Libre Baskerville', serif;
@@ -38,14 +39,15 @@
                 --surface: #1a1e24;
                 --surface-variant: #252b33;
                 --text-primary: #f2f2f2;
-                --text-secondary: #b0b4ba;
-                --text-muted: #737882;
+                --text-secondary: #b8bcc2;
+                --text-muted: #8b919c;
                 --border-color: #2e3540;
                 --accent-green: #4caf50;
                 --accent-green-light: rgba(76, 175, 80, 0.15);
                 --accent-red: #ef5350;
                 --accent-red-light: rgba(239, 83, 80, 0.15);
                 --accent-blue: #42a5f5;
+                --accent-amber: #f59e0b;
                 --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
                 --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
                 --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
@@ -58,6 +60,10 @@
             padding: 0;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-color);
@@ -67,32 +73,57 @@
             min-height: 100vh;
         }
 
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
         /* Top Brand Header */
         .masthead {
             text-align: center;
-            padding: 2.5rem 1rem 1.75rem;
+            padding: 2rem 1rem 1.5rem;
             border-bottom: 2px solid var(--text-primary);
             max-width: 1100px;
             margin: 0 auto;
         }
 
+        .back-link {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+        }
+
         .nyt-logo {
             font-family: var(--font-nyt);
-            font-size: 1.4rem;
-            letter-spacing: 0.05em;
-            text-transform: none;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
             font-weight: 700;
         }
 
         .main-headline {
             font-family: var(--font-nyt);
-            font-size: 2.4rem;
+            font-size: 2.25rem;
             font-weight: 700;
             line-height: 1.15;
             letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.6rem;
         }
 
         .headline-sub {
@@ -100,6 +131,19 @@
             font-size: 0.95rem;
             font-style: italic;
             font-family: var(--font-nyt);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .fetch-notice {
+            margin: 0.85rem auto 0;
+            max-width: 720px;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-variant);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
 
         .container {
@@ -108,13 +152,155 @@
             padding: 0 1.25rem;
         }
 
+        /* Canon & Deck Switcher Bar */
+        .switcher-bar {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1.15rem;
+            margin: 1.25rem auto 0;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .switcher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .switcher-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .switcher-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.38rem 0.75rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-variant);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .action-chip:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .action-chip.primary-chip {
+            background: var(--text-primary);
+            color: var(--bg-color);
+            border-color: var(--text-primary);
+        }
+
+        .action-chip.tmdb-ready {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            background: var(--accent-green-light);
+        }
+
+        .deck-chips-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .deck-chip-wrap {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            overflow: hidden;
+            transition: all 0.15s;
+        }
+
+        .deck-chip-wrap.active {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .deck-chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+
+        .deck-chip-wrap.active .deck-chip-btn {
+            color: var(--bg-color);
+        }
+
+        .deck-chip-pct {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.1rem 0.42rem;
+            border-radius: 20px;
+            background: var(--surface-variant);
+            color: var(--text-secondary);
+        }
+
+        .deck-chip-wrap.active .deck-chip-pct {
+            background: rgba(128,128,128,0.28);
+            color: var(--bg-color);
+        }
+
+        .deck-chip-del {
+            background: transparent;
+            border: none;
+            border-left: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.4rem 0.55rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+        }
+
+        .deck-chip-del:hover {
+            color: var(--accent-red);
+            background: var(--accent-red-light);
+        }
+
+        .deck-chip-wrap.active .deck-chip-del {
+            color: var(--bg-color);
+            border-left-color: rgba(128,128,128,0.35);
+        }
+
         /* Stats & Progress Tracker Bar */
         .stats-bar {
             background: var(--surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 1rem 1.5rem;
-            margin: 1.5rem auto;
+            margin: 1.15rem auto;
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
@@ -171,7 +357,7 @@
             padding: 4px;
             border-radius: var(--radius-md);
             gap: 4px;
-            margin: 1.5rem 0;
+            margin: 1.25rem 0;
             border: 1px solid var(--border-color);
         }
 
@@ -201,16 +387,50 @@
 
         /* CARD DECK MODE */
         .deck-view {
-            max-width: 620px;
+            max-width: 780px;
             margin: 0 auto;
-            text-align: center;
+        }
+
+        .deck-top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .order-toggle {
+            display: inline-flex;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .order-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.32rem 0.75rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .order-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-color);
         }
 
         .card-container {
             background: var(--surface);
             border: 2px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 2.5rem 2rem;
+            padding: 2rem;
             box-shadow: var(--shadow-md);
             position: relative;
             transition: transform 0.25s ease, opacity 0.25s ease;
@@ -221,59 +441,206 @@
             opacity: 0;
         }
 
+        .card-grid {
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (max-width: 640px) {
+            .card-container {
+                padding: 1.35rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        .card-poster-col {
+            width: 100%;
+        }
+
+        .poster-frame {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--surface-variant);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .poster-frame {
+                max-width: 180px;
+                margin: 0 auto;
+            }
+        }
+
+        .poster-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-placeholder {
+            padding: 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            color: var(--text-secondary);
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(155deg, var(--surface-variant) 0%, var(--surface) 100%);
+        }
+
+        .poster-placeholder-icon {
+            font-size: 2rem;
+        }
+
+        .poster-placeholder-rank {
+            font-family: var(--font-nyt);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .poster-placeholder-year {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .card-main-col {
+            text-align: left;
+            min-width: 0;
+        }
+
+        .card-top-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.85rem;
+        }
+
         .rank-pill {
             display: inline-block;
             background: var(--surface-variant);
             border: 1px solid var(--border-color);
-            padding: 0.35rem 1rem;
+            padding: 0.28rem 0.85rem;
             border-radius: 50px;
             font-family: var(--font-nyt);
             font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
+        }
+
+        .rating-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: rgba(180, 83, 9, 0.12);
+            border: 1px solid rgba(180, 83, 9, 0.35);
+            color: var(--accent-amber);
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
         }
 
         .card-title {
             font-family: var(--font-nyt);
-            font-size: 2.2rem;
+            font-size: 1.9rem;
             font-weight: 700;
             line-height: 1.2;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.35rem;
             color: var(--text-primary);
         }
 
-        .card-years {
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
+        .card-meta-line {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.85rem;
             font-weight: 500;
+        }
+
+        .card-blurb {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 0.9rem;
+            min-height: 2.8rem;
+        }
+
+        .stream-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stream-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.26rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            background: var(--surface-variant);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: border-color 0.15s;
+        }
+
+        a.stream-pill:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .stream-pill.provider-badge {
+            background: var(--accent-green-light);
+            border-color: rgba(46, 125, 50, 0.35);
+            color: var(--accent-green);
         }
 
         .card-question {
             font-family: var(--font-nyt);
-            font-size: 1.35rem;
+            font-size: 1.15rem;
             font-style: italic;
-            margin-bottom: 1.75rem;
+            margin-bottom: 0.9rem;
             color: var(--text-primary);
         }
 
         .deck-actions {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.75rem;
         }
 
         .btn-seen {
             background: var(--accent-green);
             color: #ffffff;
             border: none;
-            padding: 1.15rem;
-            font-size: 1.1rem;
+            padding: 0.95rem 1.15rem;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: var(--radius-md);
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
             transition: transform 0.15s, background-color 0.15s;
             display: flex;
             align-items: center;
@@ -294,8 +661,8 @@
             background: transparent;
             color: var(--accent-red);
             border: 2px solid var(--accent-red);
-            padding: 0.85rem;
-            font-size: 0.95rem;
+            padding: 0.78rem 1rem;
+            font-size: 0.92rem;
             font-weight: 600;
             border-radius: var(--radius-md);
             cursor: pointer;
@@ -325,25 +692,40 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 1.75rem;
-            padding: 0 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+            padding: 0 0.25rem;
         }
 
         .nav-btn {
-            background: transparent;
+            background: var(--surface);
             border: 1px solid var(--border-color);
-            padding: 0.5rem 1.25rem;
+            padding: 0.5rem 1.05rem;
             border-radius: var(--radius-sm);
             color: var(--text-secondary);
-            font-weight: 500;
-            font-size: 0.9rem;
+            font-weight: 600;
+            font-size: 0.86rem;
             cursor: pointer;
             transition: all 0.2s;
         }
 
-        .nav-btn:hover {
+        .nav-btn:hover:not(:disabled) {
             background: var(--surface-variant);
             color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .shortcut-hint {
+            margin-top: 0.75rem;
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
         }
 
         /* CHECKLIST MODE */
@@ -445,22 +827,24 @@
         }
 
         .col-rank {
-            width: 32px;
+            width: 34px;
             font-family: var(--font-nyt);
             font-weight: 700;
             font-size: 0.9rem;
             color: var(--text-muted);
+            flex-shrink: 0;
         }
 
         .col-info {
             flex: 1;
             padding: 0 0.5rem;
+            min-width: 0;
         }
 
         .show-title {
             font-family: var(--font-nyt);
-            font-weight: 700;
             font-size: 0.95rem;
+            font-weight: 700;
             color: var(--text-primary);
         }
 
@@ -473,6 +857,7 @@
             display: flex;
             gap: 1.25rem;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .check-btn {
@@ -486,6 +871,7 @@
             align-items: center;
             justify-content: center;
             transition: all 0.15s;
+            font-size: 0.85rem;
         }
 
         .check-btn.seen-checked {
@@ -511,25 +897,25 @@
 
         .celebration-box h2 {
             font-family: var(--font-nyt);
-            font-size: 2.2rem;
+            font-size: 2rem;
             margin: 1rem 0 0.5rem;
         }
 
         .footer-tools {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            margin-top: 3rem;
+            gap: 0.85rem;
+            margin-top: 2.5rem;
             flex-wrap: wrap;
         }
 
         .tool-btn {
-            padding: 0.65rem 1.4rem;
+            padding: 0.65rem 1.25rem;
             border-radius: var(--radius-sm);
             background: var(--surface);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             cursor: pointer;
             font-weight: 600;
             transition: all 0.2s;
@@ -540,27 +926,199 @@
             color: var(--text-primary);
         }
 
-        .back-link {
-            display: inline-block;
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            padding: 1.5rem;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.15rem;
+        }
+
+        .modal-head h2 {
+            font-family: var(--font-nyt);
+            font-size: 1.28rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (max-width: 540px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-field label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            padding: 0.58rem 0.78rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+        }
+
+        textarea.form-control {
+            min-height: 170px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        .modal-callout {
+            background: var(--surface-variant);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-status {
+            font-size: 0.84rem;
+            margin-top: 0.5rem;
+            min-height: 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-status.error { color: var(--accent-red); }
+        .modal-status.ok { color: var(--accent-green); }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-primary-solid {
+            background: var(--text-primary);
+            color: var(--bg-color);
+            border: 1px solid var(--text-primary);
+            padding: 0.58rem 1.15rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary-solid:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .btn-secondary-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.58rem 1.05rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary-outline:hover {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--text-primary);
+            color: var(--bg-color);
+            padding: 0.7rem 1.1rem;
+            border-radius: var(--radius-sm);
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--text-secondary);
-            text-decoration: none;
-            margin-bottom: 0.9rem;
-            border-bottom: 1px solid transparent;
-            transition: color 0.15s, border-color 0.15s;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.2s;
+            z-index: 1100;
         }
 
-        .back-link:hover {
-            color: var(--text-primary);
-            border-bottom-color: var(--text-primary);
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible {
-            outline: 2px solid var(--accent-blue);
-            outline-offset: 2px;
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         @media print {
@@ -570,16 +1128,21 @@
                 padding-bottom: 0 !important;
             }
             .back-link,
+            .fetch-notice,
+            .switcher-bar,
             .mode-switch,
             #deckView,
             .checklist-controls,
-            .footer-tools {
+            .footer-tools,
+            .modal-backdrop,
+            .toast {
                 display: none !important;
             }
             #listView {
                 display: block !important;
             }
             .stats-bar,
+            .shows-newspaper-grid,
             .show-column {
                 background: #ffffff !important;
                 color: #000000 !important;
@@ -593,18 +1156,32 @@
 
     <header class="masthead">
         <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
-        <div class="nyt-logo">The New York Times</div>
-        <h1 class="main-headline">The 100 Best TV Shows of the 21<sup>st</sup> Century</h1>
-        <p class="headline-sub">An interactive checklist to review what you've seen, track watchlists, and discover modern classics.</p>
+        <div class="nyt-logo" id="deckSource">The New York Times</div>
+        <h1 class="main-headline" id="deckHeadline">100 Best TV Shows of the 21st Century</h1>
+        <p class="headline-sub" id="deckSubtitle">Prestige drama, modern comedy, and landmark limited series from 2000 onward.</p>
+        <div class="fetch-notice" id="fetchNotice" hidden></div>
     </header>
 
     <main class="container">
+        <!-- Category & Deck Switcher Bar -->
+        <section class="switcher-bar" id="deckSwitcherBar" aria-label="Category and Custom Deck Switcher">
+            <div class="switcher-header">
+                <span class="switcher-label">Canon Packs &amp; Custom Decks</span>
+                <div class="switcher-actions">
+                    <button type="button" class="action-chip primary-chip" id="btnOpenTmdbBuilder">✨ Build Live Deck</button>
+                    <button type="button" class="action-chip" id="btnOpenImportModal">📋 Paste / Import List</button>
+                    <button type="button" class="action-chip" id="btnOpenTmdbSettings">🔑 TMDB API</button>
+                </div>
+            </div>
+            <div class="deck-chips-row" id="deckChipsRow"></div>
+        </section>
+
         <!-- Live Status Bar -->
         <section class="stats-bar">
             <div class="stats-row">
                 <div class="stat-badge">
                     <span class="stat-num" id="seenCountDisplay">0</span>
-                    <span class="stat-label">Seen of 100</span>
+                    <span class="stat-label" id="seenTotalLabel">Seen of 100</span>
                 </div>
                 <div class="stat-badge">
                     <span class="stat-num" style="color: var(--text-secondary);" id="unseenCountDisplay">100</span>
@@ -626,47 +1203,69 @@
 
         <!-- Mode Toggle -->
         <div class="mode-switch">
-            <button class="mode-btn active" id="btnModeDeck" onclick="setMode('deck')">
+            <button type="button" class="mode-btn active" id="btnModeDeck" onclick="setMode('deck')">
                 <span>🎴 Deck Mode (One-by-One)</span>
             </button>
-            <button class="mode-btn" id="btnModeList" onclick="setMode('list')">
-                <span>📋 Full Checklist (100)</span>
+            <button type="button" class="mode-btn" id="btnModeList" onclick="setMode('list')">
+                <span id="modeListLabel">📋 Full Checklist (100)</span>
             </button>
         </div>
 
-        <!-- 1. DECK ITERATION MODE (User Request: Iterates through list & asks "Have you seen it" and removes when checked) -->
+        <!-- 1. DECK ITERATION MODE -->
         <section id="deckView" class="deck-view">
+            <div class="deck-top-controls">
+                <span class="switcher-label" id="deckProgressHint">Ranked iteration</span>
+                <div class="order-toggle" role="group" aria-label="Deck iteration order">
+                    <button type="button" class="order-btn active" id="btnOrderRanked" onclick="setOrderMode('ranked')">Ranked Order</button>
+                    <button type="button" class="order-btn" id="btnOrderShuffle" onclick="setOrderMode('shuffle')">🔀 Shuffle</button>
+                </div>
+            </div>
+
             <div class="card-container" id="cardContainer">
-                <span class="rank-pill" id="cardRankPill">Rank #1 of 100</span>
-                <h2 class="card-title" id="cardTitle">Breaking Bad</h2>
-                <div class="card-years" id="cardYears">2008–2013</div>
+                <div class="card-grid">
+                    <div class="card-poster-col">
+                        <div class="poster-frame" id="cardPosterFrame"></div>
+                    </div>
+                    <div class="card-main-col">
+                        <div class="card-top-badges">
+                            <span class="rank-pill" id="cardRankPill">Rank #1</span>
+                            <span class="rating-pill" id="cardRatingPill" hidden></span>
+                        </div>
+                        <h2 class="card-title" id="cardTitle">Loading...</h2>
+                        <div class="card-meta-line" id="cardMetaLine"></div>
+                        <p class="card-blurb" id="cardBlurb"></p>
+                        <div class="stream-row" id="cardStreamRow"></div>
 
-                <div class="card-question">Have you seen it?</div>
-
-                <div class="deck-actions">
-                    <button class="btn-seen" onclick="onSeenCurrent()">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                        <span>YES, I'VE SEEN IT (Remove)</span>
-                    </button>
-                    <button class="btn-want" id="btnCardWant" onclick="onWantCurrent()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-                        <span id="btnCardWantText">I WANT TO SEE IT</span>
-                    </button>
+                        <div class="card-question">Have you seen it?</div>
+                        <div class="deck-actions">
+                            <button type="button" class="btn-seen" onclick="onSeenCurrent()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>YES, I'VE SEEN IT (Remove)</span>
+                            </button>
+                            <button type="button" class="btn-want" id="btnCardWant" onclick="onWantCurrent()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                                <span id="btnCardWantText">I WANT TO SEE IT</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="deck-nav-bar">
-                    <button class="nav-btn" onclick="prevCard()">&larr; Previous</button>
-                    <button class="nav-btn" onclick="skipCard()">Skip for Now &rarr;</button>
-                    <button class="nav-btn" onclick="nextCard()">Next &rarr;</button>
+                    <button type="button" class="nav-btn" onclick="prevCard()">&larr; Previous</button>
+                    <button type="button" class="nav-btn" id="btnDeckUndo" onclick="undoLast()" disabled>&#8617; Undo</button>
+                    <button type="button" class="nav-btn" onclick="skipCard()">Skip for Now &rarr;</button>
+                    <button type="button" class="nav-btn" onclick="nextCard()">Next &rarr;</button>
                 </div>
             </div>
+
+            <div class="shortcut-hint">Shortcuts: <strong>Y</strong> Seen &middot; <strong>W</strong> Watchlist &middot; <strong>S</strong> / <strong>&rarr;</strong> Skip &middot; <strong>&larr;</strong> Prev &middot; <strong>Z</strong> Undo</div>
 
             <!-- Completion Box -->
             <div class="celebration-box" id="celebrationBox" style="display: none;">
                 <div style="font-size: 3rem;">🏆</div>
                 <h2>You've Cleared the Entire List!</h2>
-                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">You have reviewed all 100 TV shows. You can inspect your seen history or reset your progress below.</p>
-                <button class="btn-seen" style="margin: 0 auto; display: inline-flex;" onclick="setMode('list')">View Full Completed List</button>
+                <p id="celebrationSub" style="color: var(--text-secondary); margin-bottom: 1.5rem;">You have reviewed every entry in this list.</p>
+                <button type="button" class="btn-seen" style="margin: 0 auto; display: inline-flex;" onclick="setMode('list')">View Full Completed List</button>
             </div>
         </section>
 
@@ -674,19 +1273,18 @@
         <section id="listView" style="display: none;">
             <div class="checklist-controls">
                 <div class="filter-tabs">
-                    <button class="filter-chip active" id="chipRemaining" onclick="setFilter('remaining')">Remaining Unseen (<span id="chipRemainingCount">100</span>)</button>
-                    <button class="filter-chip" id="chipSeen" onclick="setFilter('seen')">Seen (<span id="chipSeenCount">0</span>)</button>
-                    <button class="filter-chip" id="chipWant" onclick="setFilter('want')">Watchlist (<span id="chipWantCount">0</span>)</button>
-                    <button class="filter-chip" id="chipAll" onclick="setFilter('all')">All 100</button>
+                    <button type="button" class="filter-chip active" id="chipRemaining" onclick="setFilter('remaining')">Remaining Unseen (<span id="chipRemainingCount">100</span>)</button>
+                    <button type="button" class="filter-chip" id="chipSeen" onclick="setFilter('seen')">Seen (<span id="chipSeenCount">0</span>)</button>
+                    <button type="button" class="filter-chip" id="chipWant" onclick="setFilter('want')">Watchlist (<span id="chipWantCount">0</span>)</button>
+                    <button type="button" class="filter-chip" id="chipAll" onclick="setFilter('all')">All <span id="chipAllCount">100</span></button>
                 </div>
-                <input type="text" id="searchInput" class="search-box" placeholder="Search show title or year..." oninput="renderList()">
+                <input type="text" id="searchInput" class="search-box" placeholder="Search title, year, or creator..." oninput="renderList()">
             </div>
 
             <div class="shows-newspaper-grid">
-                <!-- Column 1 (Shows 1–50) -->
                 <div class="show-column" id="col1Container">
                     <div class="show-table-header">
-                        <span># Show Title</span>
+                        <span># Title</span>
                         <div style="display: flex; gap: 1.5rem;">
                             <span>Seen</span>
                             <span>Want</span>
@@ -695,10 +1293,9 @@
                     <div id="col1List"></div>
                 </div>
 
-                <!-- Column 2 (Shows 51–100) -->
                 <div class="show-column" id="col2Container">
                     <div class="show-table-header">
-                        <span># Show Title</span>
+                        <span># Title</span>
                         <div style="display: flex; gap: 1.5rem;">
                             <span>Seen</span>
                             <span>Want</span>
@@ -711,14 +1308,189 @@
 
         <!-- Utility Action Tools -->
         <div class="footer-tools">
-            <button class="tool-btn" onclick="resetAll()">🔄 Reset Checklist</button>
-            <button class="tool-btn" onclick="checkAllSeen()">✅ Mark All as Seen</button>
-            <button class="tool-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button type="button" class="tool-btn" onclick="copyWatchlist()">📋 Copy Watchlist</button>
+            <button type="button" class="tool-btn" onclick="resetAll()">🔄 Reset Checklist</button>
+            <button type="button" class="tool-btn" onclick="checkAllSeen()">✅ Mark All as Seen</button>
+            <button type="button" class="tool-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
         </div>
     </main>
 
+    <!-- Modal 1: Live TMDB Custom Deck Builder -->
+    <div class="modal-backdrop" id="tmdbBuilderModal" role="dialog" aria-modal="true" aria-labelledby="tmdbBuilderTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="tmdbBuilderTitle">✨ Build Live Dynamic Deck (TMDB)</h2>
+                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal('tmdbBuilderModal')">&#10005;</button>
+            </div>
+
+            <div class="modal-callout" id="builderKeyCallout">
+                <span>Connect a free TMDB API key (or Cloudflare proxy) to generate any live decade/genre deck with posters and streaming providers.</span>
+                <button type="button" class="action-chip" onclick="closeModal('tmdbBuilderModal'); openModal('tmdbSettingsModal');">Configure Free TMDB Key</button>
+            </div>
+
+            <form id="tmdbBuilderForm">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="builderMediaType">Media Type</label>
+                        <select id="builderMediaType" class="form-control">
+                            <option value="movie">Movies</option>
+                            <option value="tv">TV Shows</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="builderDecade">Era / Decade</label>
+                        <select id="builderDecade" class="form-control">
+                            <option value="all">All-Time</option>
+                            <option value="2020s">2020s (2020–2029)</option>
+                            <option value="2010s">2010s (2010–2019)</option>
+                            <option value="2000s">2000s (2000–2009)</option>
+                            <option value="1990s">1990s (1990–1999)</option>
+                            <option value="1980s">1980s (1980–1989)</option>
+                            <option value="1970s" selected>1970s (1970–1979)</option>
+                            <option value="1960s">1960s (1960–1969)</option>
+                            <option value="1950s">1950s (1950–1959)</option>
+                            <option value="pre1950">Classic Era (Pre-1950)</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="builderGenre">Genre</label>
+                        <select id="builderGenre" class="form-control">
+                            <option value="">Any Genre</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="crime">Crime &amp; Noir</option>
+                            <option value="scifi">Sci-Fi &amp; Fantasy</option>
+                            <option value="thriller">Thriller / Mystery</option>
+                            <option value="horror">Horror</option>
+                            <option value="documentary">Documentary</option>
+                            <option value="animation">Animation</option>
+                            <option value="action">Action &amp; Adventure</option>
+                            <option value="romance">Romance</option>
+                            <option value="war">War / Politics</option>
+                            <option value="western">Western</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="builderLanguage">Original Language</label>
+                        <select id="builderLanguage" class="form-control">
+                            <option value="">Any Language</option>
+                            <option value="en">English</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="it">Italian</option>
+                            <option value="de">German</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="builderSort">Ranking Style</label>
+                        <select id="builderSort" class="form-control">
+                            <option value="vote_average.desc">Critically Acclaimed (Top Rated)</option>
+                            <option value="popularity.desc">Most Popular</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="builderSize">Deck Size</label>
+                        <select id="builderSize" class="form-control">
+                            <option value="25">25 Titles</option>
+                            <option value="50">50 Titles</option>
+                            <option value="100" selected>100 Titles</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="builderCustomName">Custom Deck Name (Optional)</label>
+                    <input type="text" id="builderCustomName" class="form-control" placeholder="Leave blank to auto-name from filters">
+                </div>
+
+                <div class="modal-status" id="builderStatus" aria-live="polite"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-outline" onclick="closeModal('tmdbBuilderModal')">Cancel</button>
+                    <button type="submit" class="btn-primary-solid" id="btnGenerateTmdbDeck">Generate Deck</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: TMDB API Key & Proxy Settings -->
+    <div class="modal-backdrop" id="tmdbSettingsModal" role="dialog" aria-modal="true" aria-labelledby="tmdbSettingsTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="tmdbSettingsTitle">🔑 TMDB API Configuration</h2>
+                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal('tmdbSettingsModal')">&#10005;</button>
+            </div>
+
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                Saved strictly in your browser's localStorage. Paste a free <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">TMDB v3 API Key or v4 Read Token</a>, or point to a Cloudflare Worker proxy URL so no client key is needed.
+            </p>
+
+            <form id="tmdbSettingsForm">
+                <div class="form-field">
+                    <label for="tmdbKeyInput">TMDB API Key (v3) or Read Access Token (v4)</label>
+                    <input type="password" id="tmdbKeyInput" class="form-control" autocomplete="off" placeholder="Paste v3 key or v4 Bearer token...">
+                </div>
+                <div class="form-field">
+                    <label for="tmdbProxyInput">Optional Proxy Base URL (e.g. Cloudflare Worker)</label>
+                    <input type="url" id="tmdbProxyInput" class="form-control" placeholder="https://your-tmdb-proxy.workers.dev">
+                </div>
+
+                <div class="modal-status" id="tmdbSettingsStatus" aria-live="polite"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-outline" onclick="clearTmdbConfig()">Clear Saved Key</button>
+                    <button type="button" class="btn-secondary-outline" onclick="testTmdbConnection()">Test Connection</button>
+                    <button type="submit" class="btn-primary-solid">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Paste / Import Any List -->
+    <div class="modal-backdrop" id="importListModal" role="dialog" aria-modal="true" aria-labelledby="importListTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="importListTitle">📋 Paste / Import Custom List</h2>
+                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal('importListModal')">&#10005;</button>
+            </div>
+
+            <form id="importListForm">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="importDeckTitle">Deck Title</label>
+                        <input type="text" id="importDeckTitle" class="form-control" placeholder="e.g. 50 Best Noir Films" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="importMediaType">Category / Enrichment Hint</label>
+                        <select id="importMediaType" class="form-control">
+                            <option value="movie">Movies</option>
+                            <option value="tv">TV Shows</option>
+                            <option value="custom">Books / Albums / Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="importRawText">Paste Titles (One per Line — supports `1. Title (Year)` or plain titles)</label>
+                    <textarea id="importRawText" class="form-control" placeholder="1. Double Indemnity (1944)&#10;2. Out of the Past (1947)&#10;3. Sunset Boulevard (1950)&#10;4. Touch of Evil (1958)" oninput="updateImportPreview()"></textarea>
+                </div>
+
+                <div class="modal-status" id="importItemPreview">Detected 0 items</div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-outline" onclick="closeModal('importListModal')">Cancel</button>
+                    <button type="submit" class="btn-primary-solid">Create Deck</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        const SHOWS_DATA = [
+        const FALLBACK_TV_SHOWS = [
             { rank: 1, title: "Breaking Bad", years: "2008-2013" },
             { rank: 2, title: "The Wire", years: "2002-2008" },
             { rank: 3, title: "Mad Men", years: "2007-2015" },
@@ -821,118 +1593,669 @@
             { rank: 100, title: "Scandal", years: "2012-2018" }
         ];
 
-        // State Store
-        let state = {
-            seen: JSON.parse(localStorage.getItem('nyt_tv_seen') || '{}'),
-            want: JSON.parse(localStorage.getItem('nyt_tv_want') || '{}'),
-            deckIndex: 0,
-            activeMode: 'deck',
-            activeFilter: 'remaining'
-        };
+        const STORAGE_ACTIVE_ID = 'canon_active_deck_id';
+        const STORAGE_SAVED_DECKS = 'canon_saved_decks_v1';
+        const STORAGE_TMDB_CFG = 'canon_tmdb_config_v1';
+        const STORAGE_META_CACHE = 'canon_meta_cache_v1';
 
-        let skippedOrder = {};
-        let skipCounter = 0;
+        const curatedMetaCache = {};
+        let curatedManifest = [];
+        let savedDecks = [];
+        let activeDeck = null;
+        let deckState = { seen: {}, want: {}, skipped: {}, skipCounter: 0, deckIndex: 0 };
+        let activeMode = 'deck';
+        let activeFilter = 'remaining';
+        let orderMode = 'ranked';
+        let shufflePositions = {};
+        let undoStack = [];
+        let enrichmentSeq = 0;
+        let isSwiping = false;
+        let metaCache = {};
+
         try {
-            skippedOrder = JSON.parse(localStorage.getItem('nyt_tv_skipped') || '{}');
-            const seqs = Object.values(skippedOrder).filter(n => typeof n === 'number');
-            skipCounter = seqs.length ? Math.max(...seqs) : 0;
-        } catch (e) {}
+            metaCache = JSON.parse(sessionStorage.getItem(STORAGE_META_CACHE) || '{}');
+        } catch (e) { metaCache = {}; }
 
-        function saveState() {
-            localStorage.setItem('nyt_tv_seen', JSON.stringify(state.seen));
-            localStorage.setItem('nyt_tv_want', JSON.stringify(state.want));
-            localStorage.setItem('nyt_tv_skipped', JSON.stringify(skippedOrder));
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        function migrateLegacyTvState() {
+            const targetKey = 'canon_state_tv_21c';
+            if (localStorage.getItem(targetKey)) return;
+            const oldSeen = localStorage.getItem('nyt_tv_seen');
+            const oldWant = localStorage.getItem('nyt_tv_want');
+            const oldSkipped = localStorage.getItem('nyt_tv_skipped');
+            if (oldSeen || oldWant || oldSkipped) {
+                let seen = {}, want = {}, skipped = {}, skipCounter = 0;
+                try { seen = JSON.parse(oldSeen || '{}'); } catch (e) {}
+                try { want = JSON.parse(oldWant || '{}'); } catch (e) {}
+                try {
+                    skipped = JSON.parse(oldSkipped || '{}');
+                    const seqs = Object.values(skipped).filter(n => typeof n === 'number');
+                    skipCounter = seqs.length ? Math.max(...seqs) : 0;
+                } catch (e) {}
+                localStorage.setItem(targetKey, JSON.stringify({
+                    seen, want, skipped, skipCounter, deckIndex: 0
+                }));
+            }
+        }
+
+        function loadDeckState(deckId) {
+            try {
+                const raw = localStorage.getItem('canon_state_' + deckId);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        seen: parsed.seen || {},
+                        want: parsed.want || {},
+                        skipped: parsed.skipped || {},
+                        skipCounter: Number(parsed.skipCounter) || 0,
+                        deckIndex: Number(parsed.deckIndex) || 0
+                    };
+                }
+            } catch (e) {}
+            return { seen: {}, want: {}, skipped: {}, skipCounter: 0, deckIndex: 0 };
+        }
+
+        function saveDeckState() {
+            if (!activeDeck) return;
+            localStorage.setItem('canon_state_' + activeDeck.id, JSON.stringify(deckState));
             updateMetrics();
+            renderDeckSwitcher();
+        }
+
+        function loadSavedDecks() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SAVED_DECKS);
+                savedDecks = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(savedDecks)) savedDecks = [];
+            } catch (e) { savedDecks = []; }
+        }
+
+        function persistSavedDecks() {
+            localStorage.setItem(STORAGE_SAVED_DECKS, JSON.stringify(savedDecks));
+        }
+
+        function getTmdbConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_TMDB_CFG);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return { apiKey: '', proxyUrl: '' };
+        }
+
+        function updateTmdbButtonUI() {
+            const cfg = getTmdbConfig();
+            const hasTmdb = Boolean((cfg.apiKey && cfg.apiKey.trim()) || (cfg.proxyUrl && cfg.proxyUrl.trim()));
+            const btn = document.getElementById('btnOpenTmdbSettings');
+            const callout = document.getElementById('builderKeyCallout');
+            if (btn) {
+                btn.classList.toggle('tmdb-ready', hasTmdb);
+                btn.textContent = hasTmdb ? '🔑 TMDB Ready' : '🔑 TMDB API';
+            }
+            if (callout) {
+                callout.style.display = hasTmdb ? 'none' : 'flex';
+            }
+        }
+
+        function computeCompletionPct(deckMeta) {
+            const total = deckMeta.count || (deckMeta.items ? deckMeta.items.length : 0);
+            if (!total) return 0;
+            const st = loadDeckState(deckMeta.id);
+            const seenCount = Object.values(st.seen || {}).filter(Boolean).length;
+            return Math.min(100, Math.round((seenCount / total) * 100));
+        }
+
+        function renderDeckSwitcher() {
+            const row = document.getElementById('deckChipsRow');
+            if (!row) return;
+            const allEntries = [
+                ...curatedManifest.map(m => ({ ...m, origin: 'curated', count: m.count || 100 })),
+                ...savedDecks.map(d => ({ ...d, count: d.items ? d.items.length : 0 }))
+            ];
+            row.innerHTML = allEntries.map(entry => {
+                const isActive = activeDeck && activeDeck.id === entry.id;
+                const pct = computeCompletionPct(entry);
+                const label = `${entry.icon || '🗂️'} ${entry.shortLabel || entry.title}`;
+                const delBtn = entry.origin !== 'curated'
+                    ? `<button type="button" class="deck-chip-del" aria-label="Delete ${escapeHtml(entry.title)}" onclick="deleteSavedDeck('${escapeHtml(entry.id)}')">&#10005;</button>`
+                    : '';
+                return `
+                    <div class="deck-chip-wrap ${isActive ? 'active' : ''}">
+                        <button type="button" class="deck-chip-btn" onclick="selectDeck('${escapeHtml(entry.id)}')">
+                            <span>${escapeHtml(label)}</span>
+                            <span class="deck-chip-pct">${pct}%</span>
+                        </button>
+                        ${delBtn}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function selectDeck(deckId) {
+            let nextDeck = null;
+            const saved = savedDecks.find(d => d.id === deckId);
+            if (saved) {
+                nextDeck = saved;
+            } else {
+                const manifestItem = curatedManifest.find(m => m.id === deckId);
+                if (manifestItem) {
+                    if (curatedMetaCache[deckId]) {
+                        nextDeck = { ...manifestItem, origin: 'curated', items: curatedMetaCache[deckId] };
+                    } else {
+                        try {
+                            const res = await fetch(manifestItem.file);
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            const items = await res.json();
+                            curatedMetaCache[deckId] = items;
+                            nextDeck = { ...manifestItem, origin: 'curated', items };
+                        } catch (err) {
+                            if (deckId === 'tv_21c') {
+                                nextDeck = { ...manifestItem, origin: 'curated', items: FALLBACK_TV_SHOWS };
+                                showNotice('Loaded offline fallback for 21st-Century TV Shows (multi-pack JSON requires HTTP serving).');
+                            } else {
+                                showToast(`Could not load "${manifestItem.title}" offline.`);
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!nextDeck) return;
+            isSwiping = false;
+            activeDeck = nextDeck;
+            deckState = loadDeckState(activeDeck.id);
+            undoStack = [];
+            shufflePositions = {};
+            if (orderMode === 'shuffle') rebuildShuffleOrder();
+
+            localStorage.setItem(STORAGE_ACTIVE_ID, activeDeck.id);
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('deck', activeDeck.id);
+                window.history.replaceState({}, '', url.toString());
+            } catch (e) {}
+
+            updateMasthead();
+            updateMetrics();
+            renderDeckSwitcher();
+            renderDeck();
+            renderList();
+        }
+
+        function deleteSavedDeck(deckId) {
+            const target = savedDecks.find(d => d.id === deckId);
+            if (!target) return;
+            if (!confirm(`Delete saved deck "${target.title}" and its tracking progress?`)) return;
+            savedDecks = savedDecks.filter(d => d.id !== deckId);
+            persistSavedDecks();
+            localStorage.removeItem('canon_state_' + deckId);
+            if (activeDeck && activeDeck.id === deckId) {
+                const fallbackId = curatedManifest.length ? curatedManifest[0].id : 'tv_21c';
+                selectDeck(fallbackId);
+            } else {
+                renderDeckSwitcher();
+            }
+            showToast(`Deleted "${target.title}".`);
+        }
+
+        function showNotice(msg) {
+            const el = document.getElementById('fetchNotice');
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.hidden = false;
+            } else {
+                el.hidden = true;
+            }
+        }
+
+        function updateMasthead() {
+            if (!activeDeck) return;
+            document.getElementById('deckSource').textContent = activeDeck.source || 'Cultural Canon';
+            document.getElementById('deckHeadline').textContent = activeDeck.title || 'Cultural Canon Tracker';
+            document.getElementById('deckSubtitle').textContent = activeDeck.subtitle || '';
+            document.title = `${activeDeck.title} — Cultural Canon Tracker`;
+        }
+
+        function updateMetrics() {
+            if (!activeDeck) return;
+            const total = activeDeck.items.length;
+            const validRanks = new Set(activeDeck.items.map(i => String(i.rank)));
+            const seenCount = Object.entries(deckState.seen || {}).filter(([k, v]) => v && validRanks.has(String(k))).length;
+            const wantCount = Object.entries(deckState.want || {}).filter(([k, v]) => v && validRanks.has(String(k))).length;
+            const unseenCount = Math.max(0, total - seenCount);
+            const pct = total > 0 ? Math.round((seenCount / total) * 100) : 0;
+
+            document.getElementById('seenCountDisplay').textContent = seenCount;
+            document.getElementById('seenTotalLabel').textContent = `Seen of ${total}`;
+            document.getElementById('unseenCountDisplay').textContent = unseenCount;
+            document.getElementById('wantCountDisplay').textContent = wantCount;
+            document.getElementById('pctDisplay').textContent = `${pct}%`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            document.getElementById('chipRemainingCount').textContent = unseenCount;
+            document.getElementById('chipSeenCount').textContent = seenCount;
+            document.getElementById('chipWantCount').textContent = wantCount;
+            document.getElementById('chipAllCount').textContent = total;
+            document.getElementById('modeListLabel').textContent = `📋 Full Checklist (${total})`;
+            document.getElementById('celebrationSub').textContent = `You have reviewed all ${total} entries in "${activeDeck.title}". You can inspect your history or reset progress below.`;
+        }
+
+        function rebuildShuffleOrder() {
+            if (!activeDeck) return;
+            const ranks = activeDeck.items.map(i => i.rank);
+            for (let i = ranks.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [ranks[i], ranks[j]] = [ranks[j], ranks[i]];
+            }
+            shufflePositions = {};
+            ranks.forEach((r, idx) => { shufflePositions[r] = idx; });
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            document.getElementById('btnOrderRanked').classList.toggle('active', mode === 'ranked');
+            document.getElementById('btnOrderShuffle').classList.toggle('active', mode === 'shuffle');
+            if (mode === 'shuffle') {
+                rebuildShuffleOrder();
+            }
+            deckState.deckIndex = 0;
+            renderDeck();
         }
 
         function getUnseenList() {
-            return SHOWS_DATA
-                .filter(s => !state.seen[s.rank])
+            if (!activeDeck) return [];
+            return activeDeck.items
+                .filter(item => !deckState.seen[item.rank])
                 .sort((a, b) => {
-                    const sa = skippedOrder[a.rank] || 0;
-                    const sb = skippedOrder[b.rank] || 0;
+                    const sa = deckState.skipped[a.rank] || 0;
+                    const sb = deckState.skipped[b.rank] || 0;
                     if (sa !== sb) return sa - sb;
+                    if (orderMode === 'shuffle') {
+                        return (shufflePositions[a.rank] ?? a.rank) - (shufflePositions[b.rank] ?? b.rank);
+                    }
                     return a.rank - b.rank;
                 });
         }
 
-        function updateMetrics() {
-            const seenCount = Object.values(state.seen).filter(Boolean).length;
-            const wantCount = Object.values(state.want).filter(Boolean).length;
-            const unseenCount = 100 - seenCount;
-            const pct = Math.round((seenCount / 100) * 100);
+        function updateUndoButton() {
+            const btn = document.getElementById('btnDeckUndo');
+            if (btn) btn.disabled = undoStack.length === 0;
+        }
 
-            document.getElementById('seenCountDisplay').innerText = seenCount;
-            document.getElementById('unseenCountDisplay').innerText = unseenCount;
-            document.getElementById('wantCountDisplay').innerText = wantCount;
-            document.getElementById('pctDisplay').innerText = `${pct}%`;
-            document.getElementById('progressBar').style.width = `${pct}%`;
+        function renderPosterPlaceholder(item) {
+            const frame = document.getElementById('cardPosterFrame');
+            const icon = (activeDeck && activeDeck.icon) || '🎬';
+            frame.innerHTML = `
+                <div class="poster-placeholder">
+                    <span class="poster-placeholder-icon">${escapeHtml(icon)}</span>
+                    <span class="poster-placeholder-rank">#${escapeHtml(item.rank)}</span>
+                    <span class="poster-placeholder-year">${escapeHtml(item.years || '')}</span>
+                </div>
+            `;
+        }
 
-            document.getElementById('chipRemainingCount').innerText = unseenCount;
-            document.getElementById('chipSeenCount').innerText = seenCount;
-            document.getElementById('chipWantCount').innerText = wantCount;
+        function renderDefaultLinksHtml(item, mediaType, wikiUrl = '') {
+            const q = encodeURIComponent(`${item.title} ${extractFirstYear(item.years)}`.trim());
+            const justWatchUrl = `https://www.justwatch.com/us/search?q=${q}`;
+            const secondaryLink = mediaType === 'tv'
+                ? `<a class="stream-pill" href="https://www.imdb.com/find/?q=${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">IMDb ↗</a>`
+                : mediaType === 'movie'
+                    ? `<a class="stream-pill" href="https://letterboxd.com/search/${encodeURIComponent(item.title)}/" target="_blank" rel="noopener noreferrer">Letterboxd ↗</a>`
+                    : `<a class="stream-pill" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">Search Wiki ↗</a>`;
+            const wikiLink = wikiUrl
+                ? `<a class="stream-pill" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>`
+                : '';
+            const streamLink = mediaType === 'custom'
+                ? ''
+                : `<a class="stream-pill" href="${escapeHtml(justWatchUrl)}" target="_blank" rel="noopener noreferrer">Where to Stream (JustWatch) ↗</a>`;
+            return `${streamLink}${secondaryLink}${wikiLink}`;
+        }
+
+        function extractFirstYear(yearsStr) {
+            const m = String(yearsStr || '').match(/\d{4}/);
+            return m ? m[0] : '';
+        }
+
+        function persistMetaCache() {
+            try {
+                const keys = Object.keys(metaCache);
+                if (keys.length > 250) {
+                    keys.slice(0, keys.length - 200).forEach(k => delete metaCache[k]);
+                }
+                sessionStorage.setItem(STORAGE_META_CACHE, JSON.stringify(metaCache));
+            } catch (e) {}
+        }
+
+        async function tmdbFetchJson(path, paramsObj = {}) {
+            const cfg = getTmdbConfig();
+            const rawKey = (cfg.apiKey || '').trim();
+            const rawProxy = (cfg.proxyUrl || '').trim().replace(/\/$/, '');
+            const base = rawProxy || 'https://api.themoviedb.org/3';
+            const url = new URL(`${base}${path.startsWith('/') ? path : '/' + path}`);
+            Object.entries(paramsObj).forEach(([k, v]) => {
+                if (v !== '' && v !== null && v !== undefined) {
+                    url.searchParams.set(k, String(v));
+                }
+            });
+
+            const headers = { 'Accept': 'application/json' };
+            if (rawKey) {
+                const isBearer = rawKey.length > 45 || rawKey.startsWith('eyJ');
+                if (isBearer) {
+                    headers['Authorization'] = `Bearer ${rawKey}`;
+                } else {
+                    url.searchParams.set('api_key', rawKey);
+                }
+            }
+
+            const res = await fetch(url.toString(), { headers });
+            if (!res.ok) {
+                throw new Error(`TMDB HTTP ${res.status}`);
+            }
+            return res.json();
+        }
+
+        async function fetchTmdbMetadata(item, mediaType) {
+            const type = mediaType === 'tv' ? 'tv' : 'movie';
+            const year = extractFirstYear(item.years);
+            let tmdbId = item.tmdbId;
+
+            if (!tmdbId) {
+                const cleanTitle = item.title.replace(/\s*\(Season\s*\d+\)\s*/i, '').trim();
+                const searchParams = { query: cleanTitle };
+                if (year) {
+                    searchParams[type === 'tv' ? 'first_air_date_year' : 'primary_release_year'] = year;
+                }
+                let sRes = await tmdbFetchJson(`/search/${type}`, searchParams);
+                if (!sRes.results || sRes.results.length === 0) {
+                    sRes = await tmdbFetchJson(`/search/${type}`, { query: cleanTitle });
+                }
+                if (sRes.results && sRes.results.length > 0) {
+                    tmdbId = sRes.results[0].id;
+                }
+            }
+
+            if (!tmdbId) return null;
+
+            const details = await tmdbFetchJson(`/${type}/${tmdbId}`, { append_to_response: 'watch/providers' });
+            const posterUrl = details.poster_path ? `https://image.tmdb.org/t/p/w342${details.poster_path}` : '';
+            const rating = typeof details.vote_average === 'number' && details.vote_average > 0
+                ? details.vote_average.toFixed(1)
+                : '';
+            const genres = Array.isArray(details.genres) ? details.genres.slice(0, 3).map(g => g.name).join(' · ') : '';
+            const runtime = type === 'movie' && details.runtime
+                ? `${details.runtime} min`
+                : (type === 'tv' && details.number_of_seasons ? `${details.number_of_seasons} season${details.number_of_seasons > 1 ? 's' : ''}` : '');
+
+            const usProviders = details['watch/providers'] && details['watch/providers'].results && details['watch/providers'].results.US;
+            const flatrate = usProviders ? ([...(usProviders.flatrate || []), ...(usProviders.free || [])]) : [];
+            const seenNames = new Set();
+            const providers = [];
+            for (const p of flatrate) {
+                if (p.provider_name && !seenNames.has(p.provider_name)) {
+                    seenNames.add(p.provider_name);
+                    providers.push(p.provider_name);
+                    if (providers.length >= 4) break;
+                }
+            }
+
+            return {
+                source: 'tmdb',
+                posterUrl,
+                rating,
+                extraMeta: [runtime, genres].filter(Boolean).join(' • '),
+                overview: details.overview || item.overview || '',
+                providers,
+                justWatchLink: (usProviders && usProviders.link) || `https://www.justwatch.com/us/search?q=${encodeURIComponent(item.title)}`,
+                tmdbUrl: `https://www.themoviedb.org/${type}/${tmdbId}`
+            };
+        }
+
+        async function fetchWikiMetadata(item, mediaType) {
+            const year = extractFirstYear(item.years);
+            const cleanTitle = item.title
+                .replace(/\s*\(Season\s*\d+\)\s*/i, '')
+                .replace(/\s*\(U\.[KS]\.\)\s*/i, '')
+                .trim();
+            const typeHint = mediaType === 'tv' ? 'television series' : (mediaType === 'movie' ? 'film' : '');
+            const queries = [`${cleanTitle} ${year} ${typeHint}`.trim(), cleanTitle];
+
+            let chosenPage = null;
+            for (const q of queries) {
+                const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=4&format=json&origin=*`;
+                const res = await fetch(searchUrl);
+                if (!res.ok) continue;
+                const data = await res.json();
+                const results = data.query && data.query.search ? data.query.search : [];
+                if (results.length > 0) {
+                    chosenPage = results.find(r => !/\(disambiguation\)/i.test(r.title)) || results[0];
+                    break;
+                }
+            }
+
+            if (!chosenPage) return null;
+
+            const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(chosenPage.title.replace(/ /g, '_'))}`;
+            const sumRes = await fetch(sumUrl);
+            if (!sumRes.ok) return null;
+            const summary = await sumRes.json();
+
+            let extract = summary.extract || '';
+            if (extract.length > 260) {
+                extract = extract.slice(0, 257).replace(/\s+\S*$/, '') + '...';
+            }
+
+            return {
+                source: 'wikipedia',
+                posterUrl: (summary.thumbnail && summary.thumbnail.source) || '',
+                overview: extract,
+                wikiUrl: (summary.content_urls && summary.content_urls.desktop && summary.content_urls.desktop.page) || ''
+            };
+        }
+
+        function applyCardMetadata(item, mediaType, meta, seq) {
+            if (seq !== enrichmentSeq) return;
+            const posterFrame = document.getElementById('cardPosterFrame');
+            const ratingPill = document.getElementById('cardRatingPill');
+            const metaLine = document.getElementById('cardMetaLine');
+            const blurbEl = document.getElementById('cardBlurb');
+            const streamRow = document.getElementById('cardStreamRow');
+
+            if (meta && meta.posterUrl && /^https:\/\//i.test(meta.posterUrl)) {
+                const img = document.createElement('img');
+                img.src = meta.posterUrl;
+                img.alt = `${item.title} poster`;
+                img.loading = 'lazy';
+                img.onerror = () => renderPosterPlaceholder(item);
+                posterFrame.innerHTML = '';
+                posterFrame.appendChild(img);
+            }
+
+            if (meta && meta.rating) {
+                ratingPill.textContent = `★ ${meta.rating} / 10`;
+                ratingPill.hidden = false;
+            } else {
+                ratingPill.hidden = true;
+            }
+
+            const baseParts = [item.years, item.creator].filter(Boolean);
+            if (meta && meta.extraMeta) baseParts.push(meta.extraMeta);
+            metaLine.textContent = baseParts.join(' • ');
+
+            if (meta && meta.overview) {
+                blurbEl.textContent = meta.overview;
+            } else if (item.overview) {
+                blurbEl.textContent = item.overview;
+            } else {
+                blurbEl.textContent = 'Use the links below to inspect full credits, reviews, or where to watch.';
+            }
+
+            if (meta && meta.source === 'tmdb') {
+                const providerHtml = (meta.providers || []).map(p => `<span class="stream-pill provider-badge">▶ ${escapeHtml(p)}</span>`).join('');
+                const justWatchUrl = (meta.justWatchLink && /^https:\/\//i.test(meta.justWatchLink))
+                    ? meta.justWatchLink
+                    : `https://www.justwatch.com/us/search?q=${encodeURIComponent(item.title)}`;
+                streamRow.innerHTML = `${providerHtml}<a class="stream-pill" href="${escapeHtml(justWatchUrl)}" target="_blank" rel="noopener noreferrer">JustWatch ↗</a><a class="stream-pill" href="${escapeHtml(meta.tmdbUrl)}" target="_blank" rel="noopener noreferrer">TMDB ↗</a>`;
+            } else {
+                streamRow.innerHTML = renderDefaultLinksHtml(item, mediaType, meta ? meta.wikiUrl : '');
+            }
+        }
+
+        async function enrichActiveCard(item, mediaType) {
+            const seq = ++enrichmentSeq;
+            const cfg = getTmdbConfig();
+            const hasTmdb = Boolean((cfg.apiKey && cfg.apiKey.trim()) || (cfg.proxyUrl && cfg.proxyUrl.trim()));
+            const tierKey = hasTmdb ? 'tmdb' : 'wiki';
+            const cacheKey = `${tierKey}::${mediaType}::${item.title.toLowerCase()}::${extractFirstYear(item.years)}`;
+
+            if (item.posterUrl || item.overview || item.rating) {
+                applyCardMetadata(item, mediaType, {
+                    source: hasTmdb ? 'tmdb' : 'preloaded',
+                    posterUrl: item.posterUrl || '',
+                    overview: item.overview || '',
+                    rating: item.rating || '',
+                    providers: [],
+                    tmdbUrl: item.tmdbId ? `https://www.themoviedb.org/${mediaType === 'tv' ? 'tv' : 'movie'}/${item.tmdbId}` : ''
+                }, seq);
+            }
+
+            if (metaCache[cacheKey]) {
+                applyCardMetadata(item, mediaType, metaCache[cacheKey], seq);
+                return;
+            }
+
+            if (!item.overview) {
+                document.getElementById('cardBlurb').textContent = 'Fetching poster & synopsis...';
+            }
+
+            try {
+                let meta = null;
+                if (hasTmdb && mediaType !== 'custom') {
+                    meta = await fetchTmdbMetadata(item, mediaType);
+                }
+                if (!meta) {
+                    meta = await fetchWikiMetadata(item, mediaType);
+                }
+                if (seq !== enrichmentSeq) return;
+                if (meta) {
+                    metaCache[cacheKey] = meta;
+                    persistMetaCache();
+                }
+                applyCardMetadata(item, mediaType, meta, seq);
+            } catch (err) {
+                if (seq === enrichmentSeq) {
+                    applyCardMetadata(item, mediaType, null, seq);
+                }
+            }
         }
 
         // DECK FUNCTIONS
         function renderDeck() {
+            if (!activeDeck) return;
             const unseen = getUnseenList();
             const cardEl = document.getElementById('cardContainer');
             const celebEl = document.getElementById('celebrationBox');
+            const hintEl = document.getElementById('deckProgressHint');
+
+            updateUndoButton();
 
             if (unseen.length === 0) {
+                enrichmentSeq++;
                 cardEl.style.display = 'none';
                 celebEl.style.display = 'block';
+                if (hintEl) hintEl.textContent = 'Deck complete';
                 return;
             }
 
             cardEl.style.display = 'block';
             celebEl.style.display = 'none';
 
-            if (state.deckIndex >= unseen.length) {
-                state.deckIndex = 0;
+            if (deckState.deckIndex >= unseen.length || deckState.deckIndex < 0) {
+                deckState.deckIndex = 0;
             }
 
-            const current = unseen[state.deckIndex];
-            document.getElementById('cardRankPill').innerText = `Card ${state.deckIndex + 1} of ${unseen.length} remaining • Rank #${current.rank}`;
-            document.getElementById('cardTitle').innerText = current.title;
-            document.getElementById('cardYears').innerText = current.years;
+            const current = unseen[deckState.deckIndex];
+            if (hintEl) {
+                hintEl.textContent = `${orderMode === 'shuffle' ? 'Shuffled' : 'Ranked'} · Card ${deckState.deckIndex + 1} of ${unseen.length} unseen`;
+            }
 
-            const isWant = !!state.want[current.rank];
+            document.getElementById('cardRankPill').textContent = `Rank #${current.rank} of ${activeDeck.items.length}`;
+            document.getElementById('cardRatingPill').hidden = true;
+            document.getElementById('cardTitle').textContent = current.title;
+            document.getElementById('cardMetaLine').textContent = [current.years, current.creator].filter(Boolean).join(' • ');
+            document.getElementById('cardBlurb').textContent = current.overview || '';
+            document.getElementById('cardStreamRow').innerHTML = renderDefaultLinksHtml(current, activeDeck.mediaType);
+
+            renderPosterPlaceholder(current);
+
+            const isWant = !!deckState.want[current.rank];
             const wantBtn = document.getElementById('btnCardWant');
             const wantText = document.getElementById('btnCardWantText');
             if (isWant) {
                 wantBtn.classList.add('active');
-                wantText.innerText = "SAVED TO WATCHLIST";
+                wantText.textContent = 'SAVED TO WATCHLIST';
             } else {
                 wantBtn.classList.remove('active');
-                wantText.innerText = "I WANT TO SEE IT";
+                wantText.textContent = 'I WANT TO SEE IT';
             }
+
+            enrichActiveCard(current, activeDeck.mediaType || 'movie');
         }
 
         function onSeenCurrent() {
+            if (isSwiping) return;
             const unseen = getUnseenList();
             if (unseen.length === 0) return;
-            const current = unseen[state.deckIndex];
-
-            // Animate card removal
+            const current = unseen[deckState.deckIndex];
+            const deckIdSnapshot = activeDeck.id;
             const cardEl = document.getElementById('cardContainer');
+            isSwiping = true;
             cardEl.classList.add('swiping-seen');
 
             setTimeout(() => {
-                state.seen[current.rank] = true;
-                saveState();
+                isSwiping = false;
+                if (!activeDeck || activeDeck.id !== deckIdSnapshot) {
+                    cardEl.classList.remove('swiping-seen');
+                    return;
+                }
+                undoStack.push({
+                    rank: current.rank,
+                    prevSeen: !!deckState.seen[current.rank],
+                    prevSkip: deckState.skipped[current.rank],
+                    deckIndex: deckState.deckIndex
+                });
+                deckState.seen[current.rank] = true;
+                saveDeckState();
                 cardEl.classList.remove('swiping-seen');
                 renderDeck();
                 renderList();
-            }, 180);
+            }, 160);
         }
 
         function onWantCurrent() {
             const unseen = getUnseenList();
             if (unseen.length === 0) return;
-            const current = unseen[state.deckIndex];
-            state.want[current.rank] = !state.want[current.rank];
-            saveState();
+            const current = unseen[deckState.deckIndex];
+            deckState.want[current.rank] = !deckState.want[current.rank];
+            saveDeckState();
             renderDeck();
             renderList();
         }
@@ -940,12 +2263,12 @@
         function skipCard() {
             const unseen = getUnseenList();
             if (unseen.length <= 1) return;
-            const current = unseen[state.deckIndex];
-            skippedOrder[current.rank] = ++skipCounter;
-            saveState();
+            const current = unseen[deckState.deckIndex];
+            deckState.skipped[current.rank] = ++deckState.skipCounter;
+            saveDeckState();
             const nextUnseen = getUnseenList();
-            if (state.deckIndex >= nextUnseen.length || nextUnseen[state.deckIndex].rank === current.rank) {
-                state.deckIndex = 0;
+            if (deckState.deckIndex >= nextUnseen.length || nextUnseen[deckState.deckIndex].rank === current.rank) {
+                deckState.deckIndex = 0;
             }
             renderDeck();
         }
@@ -953,20 +2276,43 @@
         function nextCard() {
             const unseen = getUnseenList();
             if (unseen.length === 0) return;
-            state.deckIndex = (state.deckIndex + 1) % unseen.length;
+            deckState.deckIndex = (deckState.deckIndex + 1) % unseen.length;
+            saveDeckState();
             renderDeck();
         }
 
         function prevCard() {
             const unseen = getUnseenList();
             if (unseen.length === 0) return;
-            state.deckIndex = (state.deckIndex - 1 + unseen.length) % unseen.length;
+            deckState.deckIndex = (deckState.deckIndex - 1 + unseen.length) % unseen.length;
+            saveDeckState();
             renderDeck();
+        }
+
+        function undoLast() {
+            if (undoStack.length === 0) return;
+            const last = undoStack.pop();
+            if (last.prevSeen) {
+                deckState.seen[last.rank] = true;
+            } else {
+                delete deckState.seen[last.rank];
+            }
+            if (last.prevSkip !== undefined) {
+                deckState.skipped[last.rank] = last.prevSkip;
+            } else {
+                delete deckState.skipped[last.rank];
+            }
+            saveDeckState();
+            const unseen = getUnseenList();
+            const restoredIdx = unseen.findIndex(i => i.rank === last.rank);
+            deckState.deckIndex = restoredIdx >= 0 ? restoredIdx : 0;
+            renderDeck();
+            renderList();
         }
 
         // CHECKLIST VIEW FUNCTIONS
         function setFilter(filter) {
-            state.activeFilter = filter;
+            activeFilter = filter;
             document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
             if (filter === 'remaining') document.getElementById('chipRemaining').classList.add('active');
             if (filter === 'seen') document.getElementById('chipSeen').classList.add('active');
@@ -976,27 +2322,26 @@
         }
 
         function renderList() {
-            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!activeDeck) return;
+            const search = (document.getElementById('searchInput').value || '').toLowerCase().trim();
             const col1 = document.getElementById('col1List');
             const col2 = document.getElementById('col2List');
-
             col1.innerHTML = '';
             col2.innerHTML = '';
 
-            const filtered = SHOWS_DATA.filter(show => {
-                const isSeen = !!state.seen[show.rank];
-                const isWant = !!state.want[show.rank];
+            const filtered = activeDeck.items.filter(item => {
+                const isSeen = !!deckState.seen[item.rank];
+                const isWant = !!deckState.want[item.rank];
 
                 let matchFilter = true;
-                if (state.activeFilter === 'remaining') matchFilter = !isSeen;
-                if (state.activeFilter === 'seen') matchFilter = isSeen;
-                if (state.activeFilter === 'want') matchFilter = isWant;
+                if (activeFilter === 'remaining') matchFilter = !isSeen;
+                if (activeFilter === 'seen') matchFilter = isSeen;
+                if (activeFilter === 'want') matchFilter = isWant;
 
                 let matchSearch = true;
                 if (search) {
-                    matchSearch = show.title.toLowerCase().includes(search) ||
-                                  show.years.toLowerCase().includes(search) ||
-                                  show.rank.toString() === search;
+                    const hay = `${item.title} ${item.years || ''} ${item.creator || ''} ${item.rank}`.toLowerCase();
+                    matchSearch = hay.includes(search);
                 }
 
                 return matchFilter && matchSearch;
@@ -1006,22 +2351,23 @@
             const firstHalf = filtered.slice(0, mid);
             const secondHalf = filtered.slice(mid);
 
-            function createRowHtml(show) {
-                const isSeen = !!state.seen[show.rank];
-                const isWant = !!state.want[show.rank];
+            function createRowHtml(item) {
+                const isSeen = !!deckState.seen[item.rank];
+                const isWant = !!deckState.want[item.rank];
+                const meta = [item.years, item.creator].filter(Boolean).join(' • ');
 
                 return `
-                    <div class="show-row ${isSeen ? 'is-seen' : ''}" id="row-${show.rank}">
-                        <div class="col-rank">${show.rank}.</div>
+                    <div class="show-row ${isSeen ? 'is-seen' : ''}" id="row-${escapeHtml(item.rank)}">
+                        <div class="col-rank">${escapeHtml(item.rank)}.</div>
                         <div class="col-info">
-                            <div class="show-title">${show.title}</div>
-                            <div class="show-years">${show.years}</div>
+                            <div class="show-title">${escapeHtml(item.title)}</div>
+                            <div class="show-years">${escapeHtml(meta)}</div>
                         </div>
                         <div class="col-checks">
-                            <button class="check-btn ${isSeen ? 'seen-checked' : ''}" title="I've seen it" onclick="toggleSeen(${show.rank})">
+                            <button type="button" class="check-btn ${isSeen ? 'seen-checked' : ''}" title="Mark seen" aria-label="Mark ${escapeHtml(item.title)} seen" onclick="toggleSeen(${Number(item.rank)})">
                                 ${isSeen ? '✓' : ''}
                             </button>
-                            <button class="check-btn ${isWant ? 'want-checked' : ''}" title="I want to see it" onclick="toggleWant(${show.rank})">
+                            <button type="button" class="check-btn ${isWant ? 'want-checked' : ''}" title="Add to watchlist" aria-label="Add ${escapeHtml(item.title)} to watchlist" onclick="toggleWant(${Number(item.rank)})">
                                 ${isWant ? '★' : ''}
                             </button>
                         </div>
@@ -1038,26 +2384,26 @@
             }
 
             if (filtered.length === 0) {
-                col1.innerHTML = `<p style="padding: 1rem; color: var(--text-muted); font-style: italic;">No matching shows found.</p>`;
+                col1.innerHTML = `<p style="padding: 1rem; color: var(--text-muted); font-style: italic;">No matching titles found.</p>`;
             }
         }
 
         function toggleSeen(rank) {
-            state.seen[rank] = !state.seen[rank];
-            saveState();
+            deckState.seen[rank] = !deckState.seen[rank];
+            saveDeckState();
             renderList();
             renderDeck();
         }
 
         function toggleWant(rank) {
-            state.want[rank] = !state.want[rank];
-            saveState();
+            deckState.want[rank] = !deckState.want[rank];
+            saveDeckState();
             renderList();
             renderDeck();
         }
 
         function setMode(mode) {
-            state.activeMode = mode;
+            activeMode = mode;
             if (mode === 'deck') {
                 document.getElementById('btnModeDeck').classList.add('active');
                 document.getElementById('btnModeList').classList.remove('active');
@@ -1074,30 +2420,441 @@
         }
 
         function resetAll() {
-            if (confirm("Reset all your checked TV shows?")) {
-                state.seen = {};
-                state.want = {};
-                state.deckIndex = 0;
-                skippedOrder = {};
-                skipCounter = 0;
-                saveState();
-                renderDeck();
-                renderList();
-            }
+            if (!activeDeck) return;
+            if (!confirm(`Reset your Seen, Watchlist, and Skip progress for "${activeDeck.title}"?`)) return;
+            deckState = { seen: {}, want: {}, skipped: {}, skipCounter: 0, deckIndex: 0 };
+            undoStack = [];
+            saveDeckState();
+            renderDeck();
+            renderList();
+            showToast('Deck progress reset.');
         }
 
         function checkAllSeen() {
-            if (!confirm("Mark all 100 TV shows as seen?")) return;
-            SHOWS_DATA.forEach(s => { state.seen[s.rank] = true; });
-            saveState();
+            if (!activeDeck) return;
+            const total = activeDeck.items.length;
+            if (!confirm(`Mark all ${total} entries in "${activeDeck.title}" as seen?`)) return;
+            activeDeck.items.forEach(item => { deckState.seen[item.rank] = true; });
+            undoStack = [];
+            saveDeckState();
             renderDeck();
             renderList();
         }
 
-        // Initialize on load
-        updateMetrics();
-        renderDeck();
-        renderList();
+        function copyWatchlist() {
+            if (!activeDeck) return;
+            const list = activeDeck.items.filter(i => deckState.want[i.rank]);
+            if (list.length === 0) {
+                showToast('No titles saved in your Watchlist for this deck yet.');
+                return;
+            }
+            const lines = [
+                `${activeDeck.title} — Watchlist (${list.length})`,
+                '',
+                ...list.map(i => `- #${i.rank} ${i.title}${i.years ? ` (${i.years})` : ''}`)
+            ];
+            const text = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`Copied ${list.length} watchlist title${list.length > 1 ? 's' : ''}!`);
+                }).catch(() => fallbackCopyText(text, list.length));
+            } else {
+                fallbackCopyText(text, list.length);
+            }
+        }
+
+        function fallbackCopyText(text, count) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(ok ? `Copied ${count} watchlist titles!` : 'Copy unavailable in this browser.');
+            } catch (e) {
+                showToast('Clipboard copy failed.');
+            }
+        }
+
+        // MODALS
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+            if (id === 'tmdbSettingsModal') {
+                const cfg = getTmdbConfig();
+                document.getElementById('tmdbKeyInput').value = cfg.apiKey || '';
+                document.getElementById('tmdbProxyInput').value = cfg.proxyUrl || '';
+                document.getElementById('tmdbSettingsStatus').textContent = '';
+            }
+            if (id === 'tmdbBuilderModal') {
+                updateTmdbButtonUI();
+                document.getElementById('builderStatus').textContent = '';
+            }
+            if (id === 'importListModal') {
+                updateImportPreview();
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        }
+
+        function hasOpenModal() {
+            return Boolean(document.querySelector('.modal-backdrop.active'));
+        }
+
+        // TMDB SETTINGS HANDLERS
+        function saveTmdbConfig(apiKey, proxyUrl) {
+            localStorage.setItem(STORAGE_TMDB_CFG, JSON.stringify({
+                apiKey: apiKey.trim(),
+                proxyUrl: proxyUrl.trim()
+            }));
+            updateTmdbButtonUI();
+        }
+
+        function clearTmdbConfig() {
+            localStorage.removeItem(STORAGE_TMDB_CFG);
+            document.getElementById('tmdbKeyInput').value = '';
+            document.getElementById('tmdbProxyInput').value = '';
+            const status = document.getElementById('tmdbSettingsStatus');
+            status.className = 'modal-status ok';
+            status.textContent = 'Saved TMDB credentials cleared. Using zero-key Wikipedia enrichment.';
+            updateTmdbButtonUI();
+            renderDeck();
+        }
+
+        async function testTmdbConnection() {
+            const status = document.getElementById('tmdbSettingsStatus');
+            const key = document.getElementById('tmdbKeyInput').value.trim();
+            const proxy = document.getElementById('tmdbProxyInput').value.trim();
+            if (!key && !proxy) {
+                status.className = 'modal-status error';
+                status.textContent = 'Enter a TMDB API key/token or a proxy URL first.';
+                return;
+            }
+            saveTmdbConfig(key, proxy);
+            status.className = 'modal-status';
+            status.textContent = 'Testing TMDB connection...';
+            try {
+                const res = await tmdbFetchJson('/configuration');
+                if (res && res.images) {
+                    status.className = 'modal-status ok';
+                    status.textContent = 'Connected to TMDB successfully!';
+                    renderDeck();
+                } else {
+                    status.className = 'modal-status error';
+                    status.textContent = 'Unexpected response from TMDB endpoint.';
+                }
+            } catch (err) {
+                status.className = 'modal-status error';
+                status.textContent = `Connection failed: ${err.message}`;
+            }
+        }
+
+        // TMDB LIVE DECK BUILDER
+        const TMDB_GENRE_MAP = {
+            comedy: { movie: 35, tv: 35, label: 'Comedy' },
+            drama: { movie: 18, tv: 18, label: 'Drama' },
+            crime: { movie: 80, tv: 80, label: 'Crime' },
+            scifi: { movie: 878, tv: 10765, label: 'Sci-Fi & Fantasy' },
+            thriller: { movie: 53, tv: 9648, label: 'Thriller & Mystery' },
+            horror: { movie: 27, tv: 9648, label: 'Horror & Mystery' },
+            documentary: { movie: 99, tv: 99, label: 'Documentary' },
+            animation: { movie: 16, tv: 16, label: 'Animation' },
+            action: { movie: 28, tv: 10759, label: 'Action & Adventure' },
+            romance: { movie: 10749, tv: 10749, label: 'Romance' },
+            war: { movie: 10752, tv: 10768, label: 'War & Politics' },
+            western: { movie: 37, tv: 37, label: 'Western' }
+        };
+
+        const DECADE_RANGES = {
+            all: ['', '', 'All-Time'],
+            '2020s': ['2020-01-01', '2029-12-31', '2020s'],
+            '2010s': ['2010-01-01', '2019-12-31', '2010s'],
+            '2000s': ['2000-01-01', '2009-12-31', '2000s'],
+            '1990s': ['1990-01-01', '1999-12-31', '1990s'],
+            '1980s': ['1980-01-01', '1989-12-31', '1980s'],
+            '1970s': ['1970-01-01', '1979-12-31', '1970s'],
+            '1960s': ['1960-01-01', '1969-12-31', '1960s'],
+            '1950s': ['1950-01-01', '1959-12-31', '1950s'],
+            pre1950: ['', '1949-12-31', 'Pre-1950']
+        };
+
+        async function generateTmdbDeck(e) {
+            e.preventDefault();
+            const cfg = getTmdbConfig();
+            const status = document.getElementById('builderStatus');
+            const submitBtn = document.getElementById('btnGenerateTmdbDeck');
+
+            if (!cfg.apiKey && !cfg.proxyUrl) {
+                status.className = 'modal-status error';
+                status.textContent = 'Please configure a TMDB API key or proxy URL first.';
+                return;
+            }
+
+            const mediaType = document.getElementById('builderMediaType').value;
+            const decadeKey = document.getElementById('builderDecade').value;
+            const genreKey = document.getElementById('builderGenre').value;
+            const lang = document.getElementById('builderLanguage').value;
+            const sortBy = document.getElementById('builderSort').value;
+            const size = parseInt(document.getElementById('builderSize').value, 10) || 50;
+            const customName = document.getElementById('builderCustomName').value.trim();
+
+            const [dateStart, dateEnd, decadeLabel] = DECADE_RANGES[decadeKey] || ['', '', ''];
+            const datePrefix = mediaType === 'tv' ? 'first_air_date' : 'primary_release_date';
+            const genreObj = TMDB_GENRE_MAP[genreKey];
+            const genreId = genreObj ? genreObj[mediaType] : '';
+
+            const isNarrow = Boolean(lang || genreKey === 'documentary' || genreKey === 'western' || ['pre1950', '1950s', '1960s', '1970s'].includes(decadeKey));
+            let minVotes = sortBy === 'vote_average.desc' ? (isNarrow ? 60 : 250) : 30;
+
+            submitBtn.disabled = true;
+            status.className = 'modal-status';
+            status.textContent = 'Querying TMDB discover catalog...';
+
+            try {
+                async function collectPages(voteThreshold) {
+                    const collected = [];
+                    const seenIds = new Set();
+                    const pagesNeeded = Math.ceil(size / 20) + 1;
+                    for (let page = 1; page <= pagesNeeded && collected.length < size; page++) {
+                        const params = {
+                            sort_by: sortBy,
+                            'vote_count.gte': voteThreshold,
+                            include_adult: 'false',
+                            page
+                        };
+                        if (dateStart) params[`${datePrefix}.gte`] = dateStart;
+                        if (dateEnd) params[`${datePrefix}.lte`] = dateEnd;
+                        if (genreId) params.with_genres = genreId;
+                        if (lang) params.with_original_language = lang;
+
+                        const res = await tmdbFetchJson(`/discover/${mediaType}`, params);
+                        if (!res.results || res.results.length === 0) break;
+                        for (const r of res.results) {
+                            if (!seenIds.has(r.id)) {
+                                seenIds.add(r.id);
+                                collected.push(r);
+                                if (collected.length >= size) break;
+                            }
+                        }
+                        if (page >= (res.total_pages || 1)) break;
+                    }
+                    return collected;
+                }
+
+                let rawResults = await collectPages(minVotes);
+                if (rawResults.length < Math.min(size, 25) && minVotes > 20) {
+                    rawResults = await collectPages(15);
+                }
+
+                if (rawResults.length === 0) {
+                    status.className = 'modal-status error';
+                    status.textContent = 'No TMDB titles matched that filter combination. Try broadening era or language.';
+                    return;
+                }
+
+                const items = rawResults.map((r, idx) => {
+                    const dateVal = mediaType === 'tv' ? r.first_air_date : r.release_date;
+                    return {
+                        rank: idx + 1,
+                        title: r.title || r.name || `Untitled #${idx + 1}`,
+                        years: dateVal ? dateVal.slice(0, 4) : '',
+                        tmdbId: r.id,
+                        posterUrl: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : '',
+                        overview: r.overview || '',
+                        rating: typeof r.vote_average === 'number' && r.vote_average > 0 ? r.vote_average.toFixed(1) : ''
+                    };
+                });
+
+                const langLabel = lang ? document.getElementById('builderLanguage').selectedOptions[0].text : '';
+                const sortLabel = sortBy === 'vote_average.desc' ? 'Acclaimed' : 'Popular';
+                const genreLabel = genreObj ? genreObj.label : '';
+                const mediaLabel = mediaType === 'tv' ? 'TV Shows' : 'Movies';
+                const autoTitle = customName || `${items.length} ${sortLabel} ${decadeLabel === 'All-Time' ? '' : decadeLabel + ' '}${langLabel ? langLabel + ' ' : ''}${genreLabel ? genreLabel + ' ' : ''}${mediaLabel}`.replace(/\s+/g, ' ').trim();
+                const shortLabel = customName ? customName.slice(0, 22) : `${decadeLabel === 'All-Time' ? sortLabel : decadeLabel} ${genreLabel || mediaLabel}`.slice(0, 24);
+
+                const newDeck = {
+                    id: 'tmdb_' + Date.now(),
+                    title: autoTitle,
+                    shortLabel,
+                    icon: mediaType === 'tv' ? '📺' : '🎞️',
+                    source: 'TMDB Live Query',
+                    mediaType,
+                    origin: 'tmdb',
+                    subtitle: `${sortLabel} ${mediaLabel} · ${decadeLabel}${genreLabel ? ' · ' + genreLabel : ''}${langLabel ? ' · ' + langLabel : ''}`,
+                    items
+                };
+
+                savedDecks.push(newDeck);
+                persistSavedDecks();
+                closeModal('tmdbBuilderModal');
+                await selectDeck(newDeck.id);
+                showToast(`Generated "${newDeck.title}" (${items.length} titles)!`);
+            } catch (err) {
+                status.className = 'modal-status error';
+                status.textContent = `TMDB error: ${err.message}`;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        // PASTE / IMPORT LIST
+        function parseImportedLines(rawText) {
+            const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const items = [];
+            lines.forEach(line => {
+                let cleaned = line.replace(/^\s*(?:#?\d+[.)\]:\-]|\*|-|•)\s+/, '').trim();
+                if (!cleaned) return;
+                let title = cleaned;
+                let years = '';
+
+                const parenYear = cleaned.match(/^(.*?)\s*\((\d{4}(?:\s*[-–]\s*(?:\d{4}|present))?)\)\s*$/i);
+                const dashYear = cleaned.match(/^(.*?)\s+[-–,]\s+(\d{4})\s*$/);
+                if (parenYear && parenYear[1].trim()) {
+                    title = parenYear[1].trim();
+                    years = parenYear[2].replace(/\s+/g, '');
+                } else if (dashYear && dashYear[1].trim()) {
+                    title = dashYear[1].trim();
+                    years = dashYear[2];
+                }
+
+                items.push({ rank: items.length + 1, title, years });
+            });
+            return items;
+        }
+
+        function updateImportPreview() {
+            const items = parseImportedLines(document.getElementById('importRawText').value);
+            document.getElementById('importItemPreview').textContent = `Detected ${items.length} item${items.length === 1 ? '' : 's'}`;
+        }
+
+        async function handleImportSubmit(e) {
+            e.preventDefault();
+            const title = (document.getElementById('importDeckTitle').value || '').trim() || 'Custom Canon Deck';
+            const mediaType = document.getElementById('importMediaType').value;
+            const items = parseImportedLines(document.getElementById('importRawText').value);
+
+            if (items.length === 0) {
+                document.getElementById('importItemPreview').className = 'modal-status error';
+                document.getElementById('importItemPreview').textContent = 'Paste at least 1 title line before creating a deck.';
+                return;
+            }
+
+            const icon = mediaType === 'tv' ? '📺' : (mediaType === 'movie' ? '🎬' : '📚');
+            const newDeck = {
+                id: 'custom_' + Date.now(),
+                title,
+                shortLabel: title.slice(0, 24),
+                icon,
+                source: 'Custom Imported List',
+                mediaType,
+                origin: 'custom',
+                subtitle: `${items.length} imported entries for iterative tracking.`,
+                items
+            };
+
+            savedDecks.push(newDeck);
+            persistSavedDecks();
+            document.getElementById('importRawText').value = '';
+            document.getElementById('importDeckTitle').value = '';
+            closeModal('importListModal');
+            await selectDeck(newDeck.id);
+            showToast(`Created "${newDeck.title}" (${items.length} titles)!`);
+        }
+
+        // INIT & EVENTS
+        async function initApp() {
+            migrateLegacyTvState();
+            loadSavedDecks();
+            updateTmdbButtonUI();
+
+            try {
+                const res = await fetch('canon_packs/manifest.json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                curatedManifest = await res.json();
+                showNotice('');
+            } catch (err) {
+                curatedManifest = [{
+                    id: 'tv_21c',
+                    title: '100 Best TV Shows of the 21st Century',
+                    shortLabel: '21st-C TV',
+                    icon: '📺',
+                    source: 'The New York Times',
+                    mediaType: 'tv',
+                    file: 'canon_packs/tv_21c.json',
+                    subtitle: 'Prestige drama, modern comedy, and landmark limited series from 2000 onward.',
+                    count: 100
+                }];
+                curatedMetaCache['tv_21c'] = FALLBACK_TV_SHOWS;
+                showNotice('Running in offline fallback mode (open over HTTP or GitHub Pages to load all curated category packs).');
+            }
+
+            let targetDeckId = '';
+            try {
+                targetDeckId = new URLSearchParams(window.location.search).get('deck') || '';
+            } catch (e) {}
+            if (!targetDeckId) {
+                targetDeckId = localStorage.getItem(STORAGE_ACTIVE_ID) || '';
+            }
+
+            const existsInSaved = savedDecks.some(d => d.id === targetDeckId);
+            const existsInCurated = curatedManifest.some(m => m.id === targetDeckId);
+            if (!existsInSaved && !existsInCurated) {
+                targetDeckId = curatedManifest.length ? curatedManifest[0].id : 'tv_21c';
+            }
+
+            await selectDeck(targetDeckId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('btnOpenTmdbBuilder').addEventListener('click', () => openModal('tmdbBuilderModal'));
+            document.getElementById('btnOpenImportModal').addEventListener('click', () => openModal('importListModal'));
+            document.getElementById('btnOpenTmdbSettings').addEventListener('click', () => openModal('tmdbSettingsModal'));
+
+            document.getElementById('tmdbBuilderForm').addEventListener('submit', generateTmdbDeck);
+            document.getElementById('importListForm').addEventListener('submit', handleImportSubmit);
+            document.getElementById('tmdbSettingsForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveTmdbConfig(document.getElementById('tmdbKeyInput').value, document.getElementById('tmdbProxyInput').value);
+                closeModal('tmdbSettingsModal');
+                renderDeck();
+                showToast('TMDB settings saved!');
+            });
+
+            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) {
+                        backdrop.classList.remove('active');
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-backdrop.active').forEach(m => m.classList.remove('active'));
+                    return;
+                }
+                if (hasOpenModal()) return;
+                if (activeMode !== 'deck') return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                if (e.target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.isContentEditable)) return;
+
+                const k = e.key.toLowerCase();
+                if (k === 'y') { e.preventDefault(); onSeenCurrent(); }
+                else if (k === 'w') { e.preventDefault(); onWantCurrent(); }
+                else if (k === 's' || e.key === 'ArrowRight') { e.preventDefault(); skipCard(); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+                else if (k === 'z') { e.preventDefault(); undoLast(); }
+            });
+
+            initApp();
+        });
     </script>
 </body>
 </html>
