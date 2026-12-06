@@ -49,16 +49,95 @@
 
         /* Header Navigation */
         .app-header {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 0.85rem 2rem;
-            position: sticky;
+            position: sticky !important;
             top: 0;
             z-index: 100;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Override global style.css link hover / nav width bleed */
+        .app-header a:hover,
+        .app-container a:hover {
+            background: transparent;
+            border-bottom-color: transparent;
+        }
+
+        .app-header .nav-links {
+            width: auto !important;
+            overflow-x: visible !important;
+            flex-wrap: wrap;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 960px) {
+            .app-header {
+                padding: 0.75rem 1rem;
+            }
+            .app-container {
+                padding: 1.15rem 1rem 2.5rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #111827 !important;
+            }
+            .app-header,
+            .app-container,
+            .modal-header button,
+            .modal-footer,
+            #toast {
+                display: none !important;
+            }
+            .modal-overlay {
+                position: static !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                backdrop-filter: none !important;
+            }
+            .modal-box {
+                position: static !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .modal-body,
+            .modal-body * {
+                color: #111827 !important;
+                background: transparent !important;
+                overflow: visible !important;
+                max-height: none !important;
+            }
+            .modal-header {
+                border-bottom: 2px solid #111827 !important;
+                background: #ffffff !important;
+            }
+            .modal-header h3 {
+                color: #111827 !important;
+            }
         }
 
         .brand-group {
@@ -1128,6 +1207,7 @@
         </div>
 
         <nav class="nav-links">
+            <a href="just_for_fun.html">🎲 Just for Fun</a>
             <a href="teaching.html">← Teaching</a>
             <a href="syllabus.html" title="Global Politics Syllabus">🌐 Global Politics</a>
             <a href="syllabus_california_politics.html" title="California Politics Syllabus">🐻 CA Politics</a>
@@ -1310,7 +1390,7 @@
             <div class="sidebar-card">
                 <div class="sidebar-header">
                     <h3>🎯 Target Organizations <span class="badge-count" id="targetCount">0</span></h3>
-                    <a href="internships.html" style="font-size: 0.78rem; color: var(--accent-cyan); text-decoration: none;" target="_blank">Browse All ↗</a>
+                    <a href="internships.html" style="font-size: 0.78rem; color: var(--accent-cyan); text-decoration: none;" target="_blank" rel="noopener noreferrer">Browse All ↗</a>
                 </div>
                 <p style="font-size: 0.82rem; margin: 0; color: var(--text-muted);">Add organizations from Module 2 (Ecosystem) to track your relationship building pipeline.</p>
                 <ul class="target-list" id="targetList">
@@ -1358,11 +1438,11 @@
     </div>
 
     <!-- Export Modal -->
-    <div class="modal-overlay" id="exportModal">
+    <div class="modal-overlay" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle" onclick="if (event.target === this) closeExportModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>My "Acting Like a Local" Blueprint</h3>
-                <button onclick="closeExportModal()" style="background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer;">✕</button>
+                <h3 id="exportModalTitle">My "Acting Like a Local" Blueprint</h3>
+                <button type="button" onclick="closeExportModal()" aria-label="Close modal" style="background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer;">✕</button>
             </div>
             <div class="modal-body" id="exportContent">
                 <!-- Injected printable report -->
@@ -2621,6 +2701,15 @@
             }
         };
 
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // Initialize App
         function initApp() {
             // Restore saved values
@@ -2642,6 +2731,7 @@
             document.getElementById('locationSelect').value = selectedLocation;
 
             updateScopeDisplay();
+            syncStepperUI();
             renderModule(currentStep);
             updateSidebar();
         }
@@ -2702,16 +2792,11 @@
             document.getElementById('bpLocation').innerText = locText;
         }
 
-        function goToStep(step) {
-            currentStep = step;
-            studentData.currentStep = step;
-            saveState();
-            
-            // Update Stepper List UI
+        function syncStepperUI() {
             const tabs = document.querySelectorAll('#stepperList .step-tab');
             tabs.forEach((tab, index) => {
                 tab.classList.remove('active');
-                if (index + 1 === step) {
+                if (index + 1 === currentStep) {
                     tab.classList.add('active');
                 }
                 if (studentData.completedSteps.includes(index + 1)) {
@@ -2720,9 +2805,19 @@
                     tab.classList.remove('completed');
                 }
             });
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            studentData.currentStep = step;
+            saveState();
+            syncStepperUI();
 
             renderModule(step);
-            window.scrollTo({ top: 380, behavior: 'smooth' });
+            const workspace = document.getElementById('moduleWorkspace');
+            if (workspace) {
+                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         // Render Individual Module Workspaces
@@ -2766,7 +2861,7 @@
                 <div class="homework-card">
                     <h3 class="homework-task">${getHomeworkTask(step, pw, locText)}</h3>
                     <div class="homework-input-wrapper">
-                        <textarea class="homework-textarea" id="hwInput_${step}" placeholder="Type your response / homework completion notes here (auto-saved to your blueprint)..." oninput="saveHomeworkAnswer(${step})">${studentData.homeworkAnswers[step] || ''}</textarea>
+                        <textarea class="homework-textarea" id="hwInput_${step}" placeholder="Type your response / homework completion notes here (auto-saved to your blueprint)..." oninput="saveHomeworkAnswer(${step})">${escapeHtml(studentData.homeworkAnswers[step] || '')}</textarea>
                     </div>
                 </div>
             `;
@@ -2871,7 +2966,7 @@
                             <div>
                                 <label class="scope-label" style="margin-bottom:0.6rem;">Local Industry Jargon Cloud (Click any to integrate):</label>
                                 <div class="pill-cloud">
-                                    ${pw.localJargon.map(j => `<span class="jargon-pill" onclick="appendJargon('${j}')">+ ${j}</span>`).join('')}
+                                    ${pw.localJargon.map((j, idx) => `<span class="jargon-pill" onclick="appendJargonByIdx(${idx})">+ ${escapeHtml(j)}</span>`).join('')}
                                 </div>
                             </div>
                         </div>
@@ -2883,25 +2978,36 @@
                     return `
                         <div class="workbench-panel">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                                <h3>🗺️ Local Ecosystem Map: ${pw.title} in ${loc}</h3>
-                                <a href="internships.html" class="btn-header" target="_blank">Open Full Directory (${directoryData.length} Listings) ↗</a>
+                                <h3>🗺️ Local Ecosystem Map: ${escapeHtml(pw.title)} in ${escapeHtml(loc)}</h3>
+                                <a href="internships.html" class="btn-header" target="_blank" rel="noopener noreferrer">Open Full Directory (${directoryData.length} Listings) ↗</a>
                             </div>
                             <p style="margin:0; font-size:0.9rem;">These verified organizations have active internships, constituent casework, or research programs in your target area. Click <strong>"+ Add to Pipeline"</strong> to save them to your active outreach list.</p>
                             
+                            ${filteredOrgs.length === 0 ? `
+                                <div style="background:rgba(30,41,59,0.4); border:1px dashed var(--border-subtle); border-radius:8px; padding:1.5rem; text-align:center; color:var(--text-muted);">
+                                    No direct matches found for this pathway and scope filter. Browse all ${directoryData.length} verified listings in the <a href="internships.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">Master Directory ↗</a>.
+                                </div>
+                            ` : `
                             <div class="directory-mini-grid">
-                                ${filteredOrgs.map(org => `
+                                ${filteredOrgs.map(org => {
+                                    const inPipeline = studentData.targetOrgs.some(o => o.id === org.id);
+                                    return `
                                     <div class="org-mini-card">
-                                        <span class="org-card-meta">${org.city} • ${org.countyLabel}</span>
-                                        <h4 class="org-card-title">${org.title}</h4>
-                                        <div style="font-size:0.8rem; color:var(--accent-cyan);">${org.subtitle || ''}</div>
-                                        <p class="org-card-desc">${org.description}</p>
+                                        <span class="org-card-meta">${escapeHtml(org.city)} • ${escapeHtml(org.countyLabel)}</span>
+                                        <h4 class="org-card-title">${escapeHtml(org.title)}</h4>
+                                        <div style="font-size:0.8rem; color:var(--accent-cyan);">${escapeHtml(org.subtitle || '')}</div>
+                                        <p class="org-card-desc">${escapeHtml(org.description)}</p>
+                                        <div style="font-size:0.78rem; color:#94a3b8; margin:0.25rem 0 0.5rem 0; line-height:1.4;">
+                                            Contact: <strong style="color:#e2e8f0;">${escapeHtml(org.contactName || 'Directory Listing')}</strong>${org.contactPhone ? ` • ${escapeHtml(org.contactPhone)}` : ''}${org.contactEmail ? ` • ${escapeHtml(org.contactEmail)}` : ''}
+                                        </div>
                                         <div class="org-card-actions">
-                                            <a href="${org.portalUrl || 'internships.html'}" target="_blank" style="font-size:0.78rem; color:var(--text-muted); text-decoration:none;">Website ↗</a>
-                                            <button class="btn-add-target" onclick="addTargetOrg('${org.id}', '${org.title.replace(/'/g, "\'")}')">+ Add to Pipeline</button>
+                                            <a href="${escapeHtml(org.portalUrl || 'internships.html')}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; color:var(--text-muted); text-decoration:none;">Website ↗</a>
+                                            <button type="button" class="btn-add-target" onclick="addTargetOrgById('${escapeHtml(org.id)}')" ${inPipeline ? 'style="background:rgba(16,185,129,0.2); border-color:var(--accent-emerald); color:#6ee7b7;"' : ''}>${inPipeline ? '✓ In Pipeline' : '+ Add to Pipeline'}</button>
                                         </div>
                                     </div>
-                                `).join('')}
+                                `}).join('')}
                             </div>
+                            `}
                         </div>
                     `;
 
@@ -2965,13 +3071,13 @@
                             <h3>🧩 Subcultures: Find Your Tribe within ${pw.title}</h3>
                             <p style="margin:0; font-size:0.9rem;">Political Science is not monolithic. Every career path splits into distinct tribes with different working hours, personality profiles, and daily tasks. Which one resonates with you?</p>
                             
-                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
                                 ${pw.subcultures.map((sub, i) => `
                                     <div style="background:rgba(30,41,59,0.35); border:1px solid var(--border-subtle); border-radius:8px; padding:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
                                         <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-purple); font-weight:700;">Tribe Option ${i+1}</span>
-                                        <h4 style="margin:0; font-size:1.1rem; color:#fff;">${sub.name}</h4>
-                                        <p style="margin:0; font-size:0.9rem; color:#cbd5e1; line-height:1.5;">${sub.desc}</p>
-                                        <button class="btn-copy" style="margin-top:auto;" onclick="selectSubculture('${sub.name.replace(/'/g, "\'")}')">Select This Tribe ✓</button>
+                                        <h4 style="margin:0; font-size:1.1rem; color:#fff;">${escapeHtml(sub.name)}</h4>
+                                        <p style="margin:0; font-size:0.9rem; color:#cbd5e1; line-height:1.5;">${escapeHtml(sub.desc)}</p>
+                                        <button type="button" class="btn-copy" style="margin-top:auto;" onclick="selectSubcultureByIdx(${i})">Select This Tribe ✓</button>
                                     </div>
                                 `).join('')}
                             </div>
@@ -3007,9 +3113,9 @@
                                     <div style="background:rgba(30,41,59,0.35); border-left:3px solid var(--accent-emerald); border-radius:0 8px 8px 0; padding:1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
                                         <div>
                                             <strong style="color:#fff; font-size:0.95rem;">Project Model ${i+1}:</strong>
-                                            <p style="margin:0.25rem 0 0 0; font-size:0.88rem; color:#cbd5e1;">${idea}</p>
+                                            <p style="margin:0.25rem 0 0 0; font-size:0.88rem; color:#cbd5e1;">${escapeHtml(idea)}</p>
                                         </div>
-                                        <button class="btn-copy" style="white-space:nowrap;" onclick="selectProofProject('${idea.split(':')[0].replace(/'/g, "\'")}')">Adopt Project ✓</button>
+                                        <button type="button" class="btn-copy" style="white-space:nowrap;" onclick="selectProofProjectByIdx(${i})">Adopt Project ✓</button>
                                     </div>
                                 `).join('')}
                             </div>
@@ -3073,6 +3179,13 @@
             }
         }
 
+        function appendJargonByIdx(idx) {
+            const pw = pathwayMeta[selectedPathway];
+            if (pw && pw.localJargon && pw.localJargon[idx]) {
+                appendJargon(pw.localJargon[idx]);
+            }
+        }
+
         function adoptHeadline() {
             const headline = document.getElementById('generatedHeadlineText').innerText;
             studentData.headline = headline;
@@ -3130,8 +3243,7 @@ Phone: [My Number]`;
             studentData.subcultureNiche = name;
             const input = document.getElementById('hwInput_5');
             if (input) {
-                input.value = `Selected Tribe: ${name}
-Why: This methodology aligns with my analytical strengths and career priorities.`;
+                input.value = `Selected Tribe: ${name}\nWhy: This methodology aligns with my analytical strengths and career priorities.`;
                 studentData.homeworkAnswers[5] = input.value;
             }
             saveState();
@@ -3139,17 +3251,30 @@ Why: This methodology aligns with my analytical strengths and career priorities.
             showToast(`Selected ${name}!`);
         }
 
+        function selectSubcultureByIdx(idx) {
+            const pw = pathwayMeta[selectedPathway];
+            if (pw && pw.subcultures && pw.subcultures[idx]) {
+                selectSubculture(pw.subcultures[idx].name);
+            }
+        }
+
         function selectProofProject(title) {
             studentData.proofOfWork = title;
             const input = document.getElementById('hwInput_7');
             if (input) {
-                input.value = `Project: ${title}
-Abstract: A 2-page brief analyzing local policy data and stakeholder arguments to demonstrate immediate value to regional employers.`;
+                input.value = `Project: ${title}\nAbstract: A 2-page brief analyzing local policy data and stakeholder arguments to demonstrate immediate value to regional employers.`;
                 studentData.homeworkAnswers[7] = input.value;
             }
             saveState();
             updateSidebar();
             showToast(`Adopted ${title}!`);
+        }
+
+        function selectProofProjectByIdx(idx) {
+            const pw = pathwayMeta[selectedPathway];
+            if (pw && pw.proofIdeas && pw.proofIdeas[idx]) {
+                selectProofProject(pw.proofIdeas[idx].split(':')[0]);
+            }
         }
 
         // Save Homework Text
@@ -3168,6 +3293,7 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
             }
 
             saveState();
+            syncStepperUI();
             updateSidebar();
             showToast(`Module ${step} marked complete!`);
 
@@ -3179,6 +3305,13 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
         }
 
         // Target Organizations Management
+        function addTargetOrgById(id) {
+            const org = directoryData.find(o => o.id === id);
+            if (org) {
+                addTargetOrg(org.id, org.title);
+            }
+        }
+
         function addTargetOrg(id, title) {
             const exists = studentData.targetOrgs.some(o => o.id === id);
             if (exists) {
@@ -3194,6 +3327,7 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
 
             saveState();
             updateSidebar();
+            if (currentStep === 2) renderModule(2);
             showToast(`Added "${title}" to Pipeline!`);
         }
 
@@ -3201,6 +3335,7 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
             studentData.targetOrgs = studentData.targetOrgs.filter(o => o.id !== id);
             saveState();
             updateSidebar();
+            if (currentStep === 2) renderModule(2);
             showToast('Organization removed from Pipeline.');
         }
 
@@ -3218,20 +3353,37 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
             document.getElementById('completedStepCount').innerText = `${studentData.completedSteps.length}/7 Complete`;
             document.getElementById('targetCount').innerText = studentData.targetOrgs.length;
 
+            const bpHeadline = document.getElementById('bpHeadline');
             if (studentData.headline) {
-                document.getElementById('bpHeadline').innerText = studentData.headline;
-                document.getElementById('bpHeadline').style.fontStyle = 'normal';
-                document.getElementById('bpHeadline').style.color = '#fff';
+                bpHeadline.innerText = studentData.headline;
+                bpHeadline.style.fontStyle = 'normal';
+                bpHeadline.style.color = '#fff';
+            } else {
+                bpHeadline.innerText = 'Not formulated yet';
+                bpHeadline.style.fontStyle = 'italic';
+                bpHeadline.style.color = 'var(--text-muted)';
             }
+
+            const bpOutreach = document.getElementById('bpOutreach');
             if (studentData.outreachDraft) {
-                document.getElementById('bpOutreach').innerText = 'Draft saved (Ready to send)';
-                document.getElementById('bpOutreach').style.fontStyle = 'normal';
-                document.getElementById('bpOutreach').style.color = '#34d399';
+                bpOutreach.innerText = 'Draft saved (Ready to send)';
+                bpOutreach.style.fontStyle = 'normal';
+                bpOutreach.style.color = '#34d399';
+            } else {
+                bpOutreach.innerText = 'Pending draft';
+                bpOutreach.style.fontStyle = 'italic';
+                bpOutreach.style.color = 'var(--text-muted)';
             }
+
+            const bpProof = document.getElementById('bpProof');
             if (studentData.proofOfWork) {
-                document.getElementById('bpProof').innerText = studentData.proofOfWork;
-                document.getElementById('bpProof').style.fontStyle = 'normal';
-                document.getElementById('bpProof').style.color = '#fff';
+                bpProof.innerText = studentData.proofOfWork;
+                bpProof.style.fontStyle = 'normal';
+                bpProof.style.color = '#fff';
+            } else {
+                bpProof.innerText = 'Pending project concept';
+                bpProof.style.fontStyle = 'italic';
+                bpProof.style.color = 'var(--text-muted)';
             }
 
             // Render Target List
@@ -3241,16 +3393,16 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
             } else {
                 list.innerHTML = studentData.targetOrgs.map(org => `
                     <li class="target-item">
-                        <span class="target-title">${org.title}</span>
+                        <span class="target-title">${escapeHtml(org.title)}</span>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.2rem;">
-                            <select class="target-status-select" onchange="updateTargetStatus('${org.id}', this.value)">
+                            <select class="target-status-select" onchange="updateTargetStatus('${escapeHtml(org.id)}', this.value)">
                                 <option value="Identified" ${org.status === 'Identified' ? 'selected' : ''}>1. Identified</option>
                                 <option value="Outreached" ${org.status === 'Outreached' ? 'selected' : ''}>2. Outreached</option>
                                 <option value="Interviewed" ${org.status === 'Interviewed' ? 'selected' : ''}>3. Interview Completed</option>
                                 <option value="Followed Up" ${org.status === 'Followed Up' ? 'selected' : ''}>4. Follow-Up Sent</option>
                                 <option value="Offer Secured" ${org.status === 'Offer Secured' ? 'selected' : ''}>5. Opportunity Secured 🎉</option>
                             </select>
-                            <button class="btn-remove-target" onclick="removeTargetOrg('${org.id}')">✕</button>
+                            <button type="button" class="btn-remove-target" onclick="removeTargetOrg('${escapeHtml(org.id)}')" aria-label="Remove organization">✕</button>
                         </div>
                     </li>
                 `).join('');
@@ -3284,47 +3436,76 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
             }
         }
 
+        function formatHtmlDualField(primaryLabel, primaryVal, hwLabel, hwVal, fallback, exactAdoptPrefix = '') {
+            const p = (primaryVal || '').trim();
+            const h = (hwVal || '').trim();
+            const isIdentical = !h || h === p || (exactAdoptPrefix && h === `${exactAdoptPrefix}${p}`);
+            if (p && h && !isIdentical) {
+                return `<div style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0; display:flex; flex-direction:column; gap:0.5rem;">
+                    <div><strong>${escapeHtml(primaryLabel)}:</strong> ${escapeHtml(p)}</div>
+                    <div style="white-space:pre-wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.5rem;"><strong>${escapeHtml(hwLabel)}:</strong>\n${escapeHtml(h)}</div>
+                </div>`;
+            }
+            return `<p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0; white-space:pre-wrap;">${escapeHtml(p || h || fallback)}</p>`;
+        }
+
+        function formatMdDualField(primaryLabel, primaryVal, hwLabel, hwVal, fallback, exactAdoptPrefix = '') {
+            const p = (primaryVal || '').trim();
+            const h = (hwVal || '').trim();
+            const isIdentical = !h || h === p || (exactAdoptPrefix && h === `${exactAdoptPrefix}${p}`);
+            if (p && h && !isIdentical) {
+                return `**${primaryLabel}:** ${p}\n\n**${hwLabel}:**\n${h}`;
+            }
+            return p || h || fallback;
+        }
+
         // Export Modal Helpers
         function openExportModal() {
             const pw = pathwayMeta[selectedPathway];
             const locText = document.getElementById('locationSelect').options[document.getElementById('locationSelect').selectedIndex].text;
-            
+            const hw2 = (studentData.homeworkAnswers[2] || '').trim();
+            const hw3 = (studentData.homeworkAnswers[3] || '').trim();
+            const outreachDraft = (studentData.outreachDraft || '').trim();
+            const showHw3Extra = outreachDraft && hw3 && hw3 !== outreachDraft;
+
             const reportHtml = `
                 <div style="border-bottom: 2px solid var(--accent-cyan); padding-bottom: 1rem; margin-bottom: 1.5rem;">
-                    <h2 style="margin:0 0 0.25rem 0; color:#fff;">California Lutheran University — Political Science & Pre-Law</h2>
-                    <h3 style="margin:0; color:var(--accent-cyan); font-size:1.2rem;">"Acting Like a Local" Career & Networking Blueprint</h3>
-                    <p style="margin:0.5rem 0 0 0; font-size:0.85rem; color:var(--text-muted);">Advising Record for Dr. José Marichal's Office Hours • Generated: ${new Date().toLocaleDateString()}</p>
+                    <h2 style="margin:0 0 0.25rem 0; color:#fff;">California Lutheran University — Political Science &amp; Pre-Law</h2>
+                    <h3 style="margin:0; color:var(--accent-cyan); font-size:1.2rem;">"Acting Like a Local" Career &amp; Networking Blueprint</h3>
+                    <p style="margin:0.5rem 0 0 0; font-size:0.85rem; color:var(--text-muted);">Advising Record for Dr. José Marichal's Office Hours • Generated: ${escapeHtml(new Date().toLocaleDateString())}</p>
                 </div>
 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem; background:rgba(0,0,0,0.3); padding:1rem; border-radius:8px;">
-                    <div><strong>Career Pathway:</strong> ${pw.icon} ${pw.title}</div>
-                    <div><strong>Geographic Focus:</strong> ${locText}</div>
+                    <div><strong>Career Pathway:</strong> ${escapeHtml(pw.icon)} ${escapeHtml(pw.title)}</div>
+                    <div><strong>Geographic Focus:</strong> ${escapeHtml(locText)}</div>
                     <div><strong>Modules Completed:</strong> ${studentData.completedSteps.length} of 7 Modules</div>
                     <div><strong>Active Pipeline Orgs:</strong> ${studentData.targetOrgs.length} Organizations</div>
                 </div>
 
-                <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">1. Professional Presence & Signal (LinkedIn)</h4>
-                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0;">${studentData.headline || studentData.homeworkAnswers[1] || 'Pending formulation'}</p>
+                <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">1. Professional Presence &amp; Signal (LinkedIn)</h4>
+                ${formatHtmlDualField('Adopted Headline', studentData.headline, 'Homework 1 Notes', studentData.homeworkAnswers[1], 'Pending formulation', 'Adopted Headline: ')}
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">2. Target Pipeline Organizations</h4>
-                <ul style="padding-left:1.25rem; margin:0;">
-                    ${studentData.targetOrgs.length > 0 ? studentData.targetOrgs.map(o => `<li><strong>${o.title}</strong> — <em>Status: ${o.status}</em></li>`).join('') : '<li>None selected yet.</li>'}
+                <ul style="padding-left:1.25rem; margin:0 0 0.75rem 0;">
+                    ${studentData.targetOrgs.length > 0 ? studentData.targetOrgs.map(o => `<li><strong>${escapeHtml(o.title)}</strong> — <em>Status: ${escapeHtml(o.status)}</em></li>`).join('') : '<li>None selected yet.</li>'}
                 </ul>
+                ${hw2 ? `<p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0; white-space:pre-wrap;"><strong>Homework 2 Notes (Orgs &amp; Staff):</strong>\n${escapeHtml(hw2)}</p>` : ''}
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">3. Mutual Reciprocity Outreach Note</h4>
-                <pre style="background:rgba(0,0,0,0.4); padding:0.75rem; border-radius:6px; font-size:0.8rem; white-space:pre-wrap; font-family:var(--font-mono); margin:0;">${studentData.outreachDraft || studentData.homeworkAnswers[3] || 'Pending draft'}</pre>
+                <pre style="background:rgba(0,0,0,0.4); padding:0.75rem; border-radius:6px; font-size:0.8rem; white-space:pre-wrap; font-family:var(--font-mono); margin:0;">${escapeHtml(outreachDraft || hw3 || 'Pending draft')}</pre>
+                ${showHw3Extra ? `<p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0.5rem 0 0 0; white-space:pre-wrap;"><strong>Homework 3 Revised Note:</strong>\n${escapeHtml(hw3)}</p>` : ''}
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">4. Local Watercooler Presence</h4>
-                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0;">${studentData.homeworkAnswers[4] || 'Pending event selection'}</p>
+                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0; white-space:pre-wrap;">${escapeHtml(studentData.homeworkAnswers[4] || 'Pending event selection')}</p>
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">5. Subculture Tribe Alignment</h4>
-                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0;">${studentData.subcultureNiche || studentData.homeworkAnswers[5] || 'Pending tribe selection'}</p>
+                ${formatHtmlDualField('Selected Tribe', studentData.subcultureNiche, 'Homework 5 Reflection', studentData.homeworkAnswers[5], 'Pending tribe selection', 'Selected Tribe: ')}
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">6. Ambient Media Diet</h4>
-                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0;">${studentData.homeworkAnswers[6] || 'Pending subscriptions'}</p>
+                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0; white-space:pre-wrap;">${escapeHtml(studentData.homeworkAnswers[6] || 'Pending subscriptions')}</p>
 
                 <h4 style="color:var(--accent-cyan); margin:1.25rem 0 0.5rem 0; text-transform:uppercase; font-size:0.85rem; font-family:var(--font-mono);">7. Proof of Work Deliverable</h4>
-                <p style="background:rgba(255,255,255,0.03); padding:0.75rem; border-radius:6px; margin:0;">${studentData.proofOfWork || studentData.homeworkAnswers[7] || 'Pending project abstract'}</p>
+                ${formatHtmlDualField('Adopted Project', studentData.proofOfWork, 'Homework 7 Abstract', studentData.homeworkAnswers[7], 'Pending project abstract', 'Project: ')}
             `;
 
             document.getElementById('exportContent').innerHTML = reportHtml;
@@ -3338,7 +3519,11 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
         function copyBlueprintMarkdown() {
             const pw = pathwayMeta[selectedPathway];
             const locText = document.getElementById('locationSelect').options[document.getElementById('locationSelect').selectedIndex].text;
-            
+            const hw2 = (studentData.homeworkAnswers[2] || '').trim();
+            const hw3 = (studentData.homeworkAnswers[3] || '').trim();
+            const outreachDraft = (studentData.outreachDraft || '').trim();
+            const showHw3Extra = outreachDraft && hw3 && hw3 !== outreachDraft;
+
             const md = `# "Acting Like a Local" Career & Networking Blueprint
 **Student Advising File** | Political Science & Pre-Law, California Lutheran University
 **Faculty Mentor:** Dr. José Marichal
@@ -3349,32 +3534,59 @@ Abstract: A 2-page brief analyzing local policy data and stakeholder arguments t
 ---
 
 ### Module 1: Presence (LinkedIn & Signal)
-${studentData.headline || studentData.homeworkAnswers[1] || 'Pending'}
+${formatMdDualField('Adopted Headline', studentData.headline, 'Homework 1 Notes', studentData.homeworkAnswers[1], 'Pending', 'Adopted Headline: ')}
 
 ### Module 2: Target Organizations Pipeline
-${studentData.targetOrgs.map(o => `- **${o.title}** (Status: ${o.status})`).join('\n') || 'None selected'}
+${studentData.targetOrgs.map(o => `- **${o.title}** (Status: ${o.status})`).join('\n') || 'None selected'}${hw2 ? `\n\n**Homework 2 Notes (Orgs & Staff):**\n${hw2}` : ''}
 
 ### Module 3: Mutual Reciprocity Outreach Draft
 \`\`\`
-${studentData.outreachDraft || studentData.homeworkAnswers[3] || 'Pending'}
-\`\`\`
+${outreachDraft || hw3 || 'Pending'}
+\`\`\`${showHw3Extra ? `\n\n**Homework 3 Revised Note:**\n\`\`\`\n${hw3}\n\`\`\`` : ''}
 
 ### Module 4: Local Watercooler Event
 ${studentData.homeworkAnswers[4] || 'Pending'}
 
 ### Module 5: Subculture Tribe
-${studentData.subcultureNiche || studentData.homeworkAnswers[5] || 'Pending'}
+${formatMdDualField('Selected Tribe', studentData.subcultureNiche, 'Homework 5 Reflection', studentData.homeworkAnswers[5], 'Pending', 'Selected Tribe: ')}
 
 ### Module 6: Ambient Daily Intelligence Diet
 ${studentData.homeworkAnswers[6] || 'Pending'}
 
 ### Module 7: Proof of Work Project
-${studentData.proofOfWork || studentData.homeworkAnswers[7] || 'Pending'}
+${formatMdDualField('Adopted Project', studentData.proofOfWork, 'Homework 7 Abstract', studentData.homeworkAnswers[7], 'Pending', 'Project: ')}
 `;
 
-            navigator.clipboard.writeText(md).then(() => {
-                showToast('Markdown copied to clipboard!');
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(md).then(() => {
+                    showToast('Markdown copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopyText(md);
+                });
+            } else {
+                fallbackCopyText(md);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) {
+                    showToast('Markdown copied to clipboard!');
+                } else {
+                    showToast('Copy failed — please use Print / Save PDF or select text in the modal.');
+                }
+            } catch (err) {
+                showToast('Clipboard access unavailable — please copy from the modal.');
+            }
         }
 
         // Toast Helper
@@ -3390,6 +3602,14 @@ ${studentData.proofOfWork || studentData.homeworkAnswers[7] || 'Pending'}
         // Start
         document.addEventListener('DOMContentLoaded', () => {
             initApp();
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('exportModal');
+                    if (modal && modal.classList.contains('active')) {
+                        closeExportModal();
+                    }
+                }
+            });
         });
     </script>
 </body>

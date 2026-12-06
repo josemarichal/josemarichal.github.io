@@ -28,6 +28,29 @@
             justify-content: center;
         }
         .page { width: 100%; max-width: 600px; }
+        .back-link {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--bone-dim);
+            text-decoration: none;
+            margin-bottom: 14px;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .back-link:hover {
+            color: var(--moss);
+            border-bottom-color: var(--moss);
+        }
+        a:focus-visible,
+        button:focus-visible,
+        label.btn:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--moss);
+            outline-offset: 2px;
+        }
         .eyebrow {
             font-family: 'IBM Plex Mono', monospace;
             font-size: 11px;
@@ -82,14 +105,45 @@
             cursor: pointer;
             text-align: left;
             transition: border-color 0.15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
         .lib-btn:hover { border-color: var(--moss); }
+        .lib-btn:disabled { opacity: 0.6; cursor: wait; }
         .lib-title { font-family: 'Fraunces', serif; font-size: 18px; margin-bottom: 4px; }
         .lib-author { font-size: 13px; color: var(--bone-dim); font-style: italic; }
-        input[type="file"] {
-            display: none;
+        .lib-progress {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--moss);
+            white-space: nowrap;
+            border: 1px solid var(--hairline);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .library-status {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--bone-dim);
+            margin-bottom: 16px;
+            min-height: 18px;
+        }
+        .library-status.error { color: #fca5a5; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
         .btn {
+            display: inline-block;
             background: transparent;
             border: 0.5px solid var(--hairline);
             color: var(--bone);
@@ -102,18 +156,42 @@
             cursor: pointer;
             transition: border-color 0.15s, color 0.15s;
         }
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             border-color: var(--moss);
             color: var(--moss);
         }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
         /* Reading View */
+        .reading-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .reading-book-title {
+            font-family: 'Fraunces', serif;
+            font-size: 16px;
+            color: var(--bone);
+        }
+        .reading-passage-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--moss);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
         .progress-bar {
             width: 100%;
             height: 4px;
             background: var(--panel);
             border-radius: 2px;
-            margin-bottom: 32px;
+            margin-bottom: 8px;
             overflow: hidden;
         }
         .progress-fill {
@@ -127,7 +205,7 @@
             font-size: 10px;
             color: var(--bone-dim);
             text-align: right;
-            margin-top: 8px;
+            margin-bottom: 24px;
         }
 
         .context-btn {
@@ -163,12 +241,15 @@
         }
         .paragraph.context {
             color: var(--bone-dim);
+            opacity: 0.78;
         }
 
         .action-row {
             margin-top: 48px;
             display: flex;
             justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         
         .footer-note {
@@ -195,10 +276,10 @@
         }
 
     </style>
-    <script src="library.js"></script>
 </head>
 <body>
     <div class="page">
+        <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
         <div class="eyebrow">Anthropotechnics companion</div>
         <h1 id="page-title">Non-Linear Reader</h1>
 
@@ -208,20 +289,25 @@
                 <div class="upload-title">The Library</div>
                 <div class="upload-sub">Select a philosophical work to begin your practice.</div>
                 
+                <div class="library-status" id="library-status" aria-live="polite">Loading library...</div>
                 <div class="library-list" id="library-list">
                     <!-- Library items injected here -->
                 </div>
 
                 <div style="margin-top: 32px; border-top: 1px dashed var(--hairline); padding-top: 32px;">
                     <div class="upload-sub" style="margin-bottom: 16px;">Or upload your own custom .txt file:</div>
-                    <label for="book-upload" class="btn">Select .txt file</label>
-                    <input type="file" id="book-upload" accept=".txt">
+                    <label for="book-upload" class="btn" tabindex="0">Select .txt file</label>
+                    <input type="file" id="book-upload" accept=".txt" class="sr-only">
                 </div>
             </div>
         </div>
 
         <!-- Reading View -->
         <div class="view" id="view-reading">
+            <div class="reading-meta">
+                <span class="reading-book-title" id="reading-book-title"></span>
+                <span class="reading-passage-num" id="reading-passage-num"></span>
+            </div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
@@ -236,6 +322,8 @@
             <button class="context-btn" id="btn-next">Show next paragraph</button>
 
             <div class="action-row">
+                <button class="btn" id="btn-undo" disabled>Undo</button>
+                <button class="btn" id="btn-skip">Skip</button>
                 <button class="btn" id="btn-mark-read">Mark as read</button>
             </div>
 
@@ -248,7 +336,8 @@
         <div class="view" id="view-completion">
             <div class="completion-text">You have finished the book.</div>
             <div class="action-row">
-                <button class="btn" id="btn-restart">Upload another</button>
+                <button class="btn" id="btn-reset-progress">Reset progress</button>
+                <button class="btn" id="btn-restart">Choose another book</button>
             </div>
         </div>
 
@@ -258,20 +347,32 @@
         let paragraphs = [];
         let unreadIndices = [];
         let currentFilename = "";
-        
+        let currentBookTitle = "";
+        let manifestBooks = [];
+        const bookCache = {};
+
+        let anchorIndex = -1;
         let topVisibleIndex = -1;
         let bottomVisibleIndex = -1;
+        let undoStack = [];
 
         const elLibraryView = document.getElementById('view-library');
         const elReadingView = document.getElementById('view-reading');
         const elCompletionView = document.getElementById('view-completion');
         const elUploadInput = document.getElementById('book-upload');
+        const elLibraryList = document.getElementById('library-list');
+        const elLibraryStatus = document.getElementById('library-status');
         const elParagraphContainer = document.getElementById('paragraph-container');
         const elBtnPrev = document.getElementById('btn-prev');
         const elBtnNext = document.getElementById('btn-next');
         const elBtnMarkRead = document.getElementById('btn-mark-read');
+        const elBtnSkip = document.getElementById('btn-skip');
+        const elBtnUndo = document.getElementById('btn-undo');
+        const elBtnResetProgress = document.getElementById('btn-reset-progress');
         const elProgressFill = document.getElementById('progress-fill');
         const elProgressText = document.getElementById('progress-text');
+        const elReadingBookTitle = document.getElementById('reading-book-title');
+        const elReadingPassageNum = document.getElementById('reading-passage-num');
 
         function switchView(viewEl) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -280,10 +381,11 @@
 
         function loadState(filename) {
             const saved = localStorage.getItem('reader-state-' + filename);
-            const savedCount = localStorage.getItem('reader-count-' + filename);
-            if (saved && savedCount == paragraphs.length) {
+            const savedCount = parseInt(localStorage.getItem('reader-count-' + filename), 10);
+            if (saved && savedCount === paragraphs.length) {
                 try {
                     unreadIndices = JSON.parse(saved);
+                    updateProgress();
                     return true;
                 } catch (e) { console.error(e); }
             }
@@ -304,23 +406,37 @@
             elProgressText.textContent = `${readCount} / ${paragraphs.length} paragraphs read (${Math.round(percent)}%)`;
         }
 
+        function getSavedBookProgressLabel(book) {
+            const saved = localStorage.getItem('reader-state-' + book.id);
+            const savedCount = parseInt(localStorage.getItem('reader-count-' + book.id), 10);
+            if (saved && savedCount > 0) {
+                try {
+                    const unread = JSON.parse(saved);
+                    if (Array.isArray(unread)) {
+                        const pct = Math.max(0, Math.min(100, Math.round(((savedCount - unread.length) / savedCount) * 100)));
+                        return `${pct}% read`;
+                    }
+                } catch (e) {}
+            }
+            return book.paragraphs ? `${book.paragraphs.toLocaleString()} passages` : '0% read';
+        }
+
         function chunkParagraphs(text) {
             const rawParagraphs = text.split(/\r?\n\s*\r?\n/)
                                      .map(p => p.trim())
                                      .filter(p => p.length > 0);
             const maxWords = 200;
             const finalParagraphs = [];
-            
+
             rawParagraphs.forEach(p => {
                 const words = p.split(/\s+/);
                 if (words.length <= maxWords) {
                     finalParagraphs.push(p);
                 } else {
-                    // Try to split cleanly at sentence boundaries
                     const sentences = p.split(/(?<=[.?!])\s+/);
                     let currentChunk = [];
                     let currentWordCount = 0;
-                    
+
                     for (const sentence of sentences) {
                         const sentenceWords = sentence.split(/\s+/).length;
                         if (currentWordCount + sentenceWords > maxWords && currentChunk.length > 0) {
@@ -340,16 +456,20 @@
             return finalParagraphs;
         }
 
-        function processFileText(text) {
+        function processFileText(text, title = "") {
             paragraphs = chunkParagraphs(text);
-            
+            undoStack = [];
+            currentBookTitle = title || currentFilename;
+            if (elReadingBookTitle) {
+                elReadingBookTitle.textContent = currentBookTitle;
+            }
+
             if (paragraphs.length === 0) {
                 alert("No readable paragraphs found in the file.");
                 return;
             }
 
             if (!loadState(currentFilename)) {
-                // Initialize unread indices if no state found
                 unreadIndices = Array.from({ length: paragraphs.length }, (_, i) => i);
                 saveState();
             }
@@ -362,18 +482,81 @@
             }
         }
 
-        // Initialize Library
-        const elLibraryList = document.getElementById('library-list');
-        if (typeof LIBRARY !== 'undefined') {
-            LIBRARY.forEach(book => {
+        function renderLibraryList() {
+            elLibraryList.innerHTML = '';
+            manifestBooks.forEach(book => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'lib-btn';
-                btn.innerHTML = `<div class="lib-title">${book.title}</div><div class="lib-author">${book.author}</div>`;
-                btn.addEventListener('click', () => {
-                    currentFilename = book.id;
-                    processFileText(book.text);
-                });
+
+                const info = document.createElement('div');
+                const titleEl = document.createElement('div');
+                titleEl.className = 'lib-title';
+                titleEl.textContent = book.title;
+                const authorEl = document.createElement('div');
+                authorEl.className = 'lib-author';
+                authorEl.textContent = book.author;
+                info.appendChild(titleEl);
+                info.appendChild(authorEl);
+
+                const progEl = document.createElement('span');
+                progEl.className = 'lib-progress';
+                progEl.textContent = getSavedBookProgressLabel(book);
+
+                btn.appendChild(info);
+                btn.appendChild(progEl);
+                btn.addEventListener('click', () => openManifestBook(book));
                 elLibraryList.appendChild(btn);
+            });
+        }
+
+        async function openManifestBook(book) {
+            const buttons = elLibraryList.querySelectorAll('.lib-btn');
+            buttons.forEach(b => { b.disabled = true; });
+            elLibraryStatus.classList.remove('error');
+            elLibraryStatus.textContent = `Loading "${book.title}"...`;
+
+            try {
+                let text = bookCache[book.id];
+                if (!text) {
+                    const res = await fetch(book.file);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    text = await res.text();
+                    bookCache[book.id] = text;
+                }
+                currentFilename = book.id;
+                elLibraryStatus.textContent = '';
+                processFileText(text, book.title);
+            } catch (err) {
+                console.error(err);
+                elLibraryStatus.classList.add('error');
+                elLibraryStatus.textContent = `Could not load "${book.title}". If viewing locally via file://, serve over HTTP or upload a custom .txt file below.`;
+            } finally {
+                buttons.forEach(b => { b.disabled = false; });
+            }
+        }
+
+        async function initLibrary() {
+            try {
+                const res = await fetch('reader_texts/manifest.json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                manifestBooks = await res.json();
+                elLibraryStatus.textContent = '';
+                renderLibraryList();
+            } catch (err) {
+                console.error(err);
+                elLibraryStatus.classList.add('error');
+                elLibraryStatus.textContent = 'Could not load library manifest. Use HTTP server or upload a custom .txt file below.';
+            }
+        }
+
+        const uploadLabel = document.querySelector('label[for="book-upload"]');
+        if (uploadLabel) {
+            uploadLabel.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    elUploadInput.click();
+                }
             });
         }
 
@@ -383,7 +566,7 @@
             currentFilename = file.name;
             const reader = new FileReader();
             reader.onload = (evt) => {
-                processFileText(evt.target.result);
+                processFileText(evt.target.result, file.name);
             };
             reader.readAsText(file);
         });
@@ -392,14 +575,19 @@
             elParagraphContainer.innerHTML = '';
             for (let i = topVisibleIndex; i <= bottomVisibleIndex; i++) {
                 const p = document.createElement('div');
-                p.className = 'paragraph';
-                // If it's not the first one we picked (not unread context), or just visually treat everything shown as context except maybe the middle one? 
-                // Let's just make all of them look normal to encourage reading.
+                p.className = (i !== anchorIndex) ? 'paragraph context' : 'paragraph';
                 p.textContent = paragraphs[i];
                 elParagraphContainer.appendChild(p);
             }
 
-            // Update buttons
+            if (elReadingPassageNum && anchorIndex >= 0) {
+                elReadingPassageNum.textContent = `Passage #${anchorIndex + 1} of ${paragraphs.length}`;
+            }
+
+            if (elBtnUndo) {
+                elBtnUndo.disabled = undoStack.length === 0;
+            }
+
             if (topVisibleIndex <= 0) {
                 elBtnPrev.classList.add('hidden');
             } else {
@@ -413,18 +601,24 @@
             }
         }
 
-        function pickRandom() {
+        function pickRandom(excludeIndex = null) {
             if (unreadIndices.length === 0) {
                 switchView(elCompletionView);
                 return;
             }
 
-            const rIndex = Math.floor(Math.random() * unreadIndices.length);
-            const chosenIndex = unreadIndices[rIndex];
-            
+            let pool = unreadIndices;
+            if (excludeIndex !== null && unreadIndices.length > 1) {
+                pool = unreadIndices.filter(idx => idx !== excludeIndex);
+            }
+
+            const rIndex = Math.floor(Math.random() * pool.length);
+            const chosenIndex = pool[rIndex];
+
+            anchorIndex = chosenIndex;
             topVisibleIndex = chosenIndex;
             bottomVisibleIndex = chosenIndex;
-            
+
             renderParagraphs();
             window.scrollTo(0, 0);
         }
@@ -443,27 +637,65 @@
             }
         });
 
+        elBtnSkip.addEventListener('click', () => {
+            pickRandom(anchorIndex);
+        });
+
+        elBtnUndo.addEventListener('click', () => {
+            if (undoStack.length === 0) return;
+            const last = undoStack.pop();
+            last.restoredIndices.forEach(idx => {
+                if (!unreadIndices.includes(idx)) {
+                    unreadIndices.push(idx);
+                }
+            });
+            unreadIndices.sort((a, b) => a - b);
+            anchorIndex = last.anchorIndex;
+            topVisibleIndex = last.anchorIndex;
+            bottomVisibleIndex = last.anchorIndex;
+            saveState();
+            switchView(elReadingView);
+            renderParagraphs();
+        });
+
         elBtnMarkRead.addEventListener('click', () => {
-            // Remove all visible indices from unread pool
+            const restoredIndices = [];
             for (let i = topVisibleIndex; i <= bottomVisibleIndex; i++) {
                 const idx = unreadIndices.indexOf(i);
                 if (idx !== -1) {
                     unreadIndices.splice(idx, 1);
+                    restoredIndices.push(i);
                 }
+            }
+            if (restoredIndices.length > 0) {
+                undoStack.push({ restoredIndices, anchorIndex });
             }
             saveState();
             pickRandom();
         });
 
+        elBtnResetProgress.addEventListener('click', () => {
+            if (!paragraphs.length) return;
+            unreadIndices = Array.from({ length: paragraphs.length }, (_, i) => i);
+            undoStack = [];
+            saveState();
+            switchView(elReadingView);
+            pickRandom();
+        });
+
         document.getElementById('btn-change-book').addEventListener('click', () => {
             elUploadInput.value = '';
+            renderLibraryList();
             switchView(elLibraryView);
         });
 
         document.getElementById('btn-restart').addEventListener('click', () => {
             elUploadInput.value = '';
+            renderLibraryList();
             switchView(elLibraryView);
         });
+
+        initLibrary();
     </script>
 </body>
 </html>

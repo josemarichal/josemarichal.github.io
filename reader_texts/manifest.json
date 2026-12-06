@@ -1,0 +1,44 @@
+[
+  {
+    "id": "aquinas_summa",
+    "title": "Summa Theologica",
+    "author": "Thomas Aquinas (Christian)",
+    "file": "reader_texts/aquinas_summa.txt",
+    "paragraphs": 6193
+  },
+  {
+    "id": "pirkei_avot",
+    "title": "Pirkei Avot (Sayings of the Jewish Fathers)",
+    "author": "Joseph I. Gorfinkle Trans. (Jewish)",
+    "file": "reader_texts/pirkei_avot.txt",
+    "paragraphs": 97
+  },
+  {
+    "id": "maimonides_perplexed",
+    "title": "The Guide for the Perplexed",
+    "author": "Moses Maimonides (Jewish)",
+    "file": "reader_texts/maimonides_perplexed.txt",
+    "paragraphs": 1120
+  },
+  {
+    "id": "bhagavad_gita",
+    "title": "The Bhagavad Gita",
+    "author": "Edwin Arnold Trans. · Hindu Scripture",
+    "file": "reader_texts/bhagavad_gita.txt",
+    "paragraphs": 255
+  },
+  {
+    "id": "essence_of_buddhism",
+    "title": "The Essence of Buddhism",
+    "author": "E. M. Bowden (Ed., 1922 · Buddhist)",
+    "file": "reader_texts/essence_of_buddhism.txt",
+    "paragraphs": 387
+  },
+  {
+    "id": "bible_kjv",
+    "title": "The Holy Bible (King James Version)",
+    "author": "King James Version (Christian)",
+    "file": "reader_texts/bible_kjv.txt",
+    "paragraphs": 23903
+  }
+]

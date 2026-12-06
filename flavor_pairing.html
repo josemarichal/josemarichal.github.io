@@ -514,12 +514,36 @@
                 padding: 0.75rem 1rem;
             }
         }
+
+        .back-link {
+            display: inline-block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-light);
+            border-bottom-color: var(--primary-light);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--primary-light);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 
 <body>
 
     <header>
+        <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
         <h1>Flavor Network</h1>
         <p class="subtitle">The Culinary Fingerprints of World Cuisines</p>
 
@@ -617,7 +641,7 @@
             "Tomato paste": [11, 15, 16, 43], "Yellow Pepper": [17, 33, 34],
             "Shrimp Paste": [44, 45, 46], "Fish Sauce": [44, 45, 46],
             "Bay Leaves": [31, 32, 47], "Bacon": [8, 9, 48, 50], "Cilantro": [15, 49],
-            "White-pepper": [33, 51]
+            "White-pepper": [33, 51], "Beans": [2, 6, 39, 41], "Olive Oil": [50]
         };
 
         const proteins = {
@@ -630,7 +654,7 @@
 
         const rawBases = [
             { id: "sa", name: "Arabic Kushnah", region: "🇸🇦", items: ["Onion", "Garlic", "Tomatoes"] },
-            { id: "br", name: "Brazilan", region: "🇧🇷", items: ["Onion", "Garlic", "Cumin", "Oil"] },
+            { id: "br", name: "Brazilian", region: "🇧🇷", items: ["Onion", "Garlic", "Cumin", "Oil"] },
             { id: "us_cajun", name: "Cajun Holy Trinity", region: "⚜️", items: ["Onion", "Garlic", "Celery", "Bell pepper", "Oil"] },
             { id: "cn", name: "Chinese", region: "🇨🇳", items: ["Garlic", "Ginger", "Scallion", "Oil"] },
             { id: "co", name: "Colombian Hogao", region: "🇨🇴", items: ["Scallion", "Garlic", "Tomatoes"] },
@@ -639,14 +663,14 @@
             { id: "eg", name: "Egyptian Tasbikah", region: "🇪🇬", items: ["Onion", "Garlic", "Tomatoes", "Ghee"] },
             { id: "fr", name: "French Mirepoix", region: "🇫🇷", items: ["Onion", "Celery", "Carrot", "Butter"] },
             { id: "de", name: "German Suppengrün", region: "🇩🇪", items: ["Leeks", "Celeriac", "Carrot", "Oil"] },
-            { id: "hu", name: "Hungarion", region: "🇭🇺", items: ["Onion", "Garlic", "Paprika", "Caraway", "Herbs"] },
+            { id: "hu", name: "Hungarian", region: "🇭🇺", items: ["Onion", "Garlic", "Paprika", "Caraway", "Herbs"] },
             { id: "in", name: "Indian Masala", region: "🇮🇳", items: ["Onion", "Garlic", "Ginger", "Oil"] },
-            { id: "id", name: "Indonesian bumbu dasar", region: "🇲🇨", items: ["Onion", "Garlic", "Chilli"] },
+            { id: "id", name: "Indonesian bumbu dasar", region: "🇮🇩", items: ["Onion", "Garlic", "Chilli"] },
             { id: "ir", name: "Iran", region: "🇮🇷", items: ["Onion", "Turmeric", "Saffron"] },
-            { id: "it", name: "Italian Sofrito", region: "🇮🇹", items: ["Onion", "Celery", "Carrot", "Butter"] },
+            { id: "it", name: "Italian Sofrito", region: "🇮🇹", items: ["Onion", "Celery", "Carrot", "Olive Oil"] },
             { id: "jm", name: "Jamaican", region: "🇯🇲", items: ["Thyme", "Scallion", "Onion", "Oil"] },
             { id: "mx", name: "Mexican Bandera", region: "🇲🇽", items: ["Onion", "Chilli", "Tomatoes", "Oil"] },
-            { id: "na", name: "Indigenous Three Sisters", region: "▫️", items: ["Corn", "Beans", "Squash", "Onion", "Bell pepper", "Lard"] },
+            { id: "na", name: "Indigenous Three Sisters", region: "🌽", items: ["Corn", "Beans", "Squash", "Onion", "Bell pepper", "Lard"] },
             { id: "ng", name: "Nigerian", region: "🇳🇬", items: ["Onion", "Tomato paste", "Chilli"] },
             { id: "pk", name: "Pakistani", region: "🇵🇰", items: ["Garlic", "Ginger", "Turmeric", "Ghee"] },
             { id: "pe", name: "Peru", region: "🇵🇪", items: ["Onion", "Garlic", "Yellow Pepper"] },
@@ -1008,6 +1032,10 @@
 
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => {
+            if (selectEl) {
+                selectEl.value = "beef";
+                selectEl.dispatchEvent(new Event("change"));
+            }
             renderRegions();
             renderSpiceBlends();
         });

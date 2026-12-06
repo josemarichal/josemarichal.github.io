@@ -51,6 +51,10 @@
 
         /* Top App Header */
         .app-header {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            width: 100% !important;
             background-color: var(--sidebar-bg);
             border-bottom: 1px solid var(--border-color);
             padding: 0.75rem 1.5rem;
@@ -60,6 +64,20 @@
             z-index: 20;
             flex-wrap: wrap;
             gap: 0.75rem;
+        }
+
+        .app-header .header-nav {
+            width: auto !important;
+            overflow-x: visible !important;
+            flex-wrap: wrap;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        .custom-checkbox:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
         }
 
         .header-left {
@@ -659,7 +677,7 @@
 
         .tasks-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
             gap: 1.5rem;
             margin-bottom: 3rem;
         }
@@ -1030,15 +1048,53 @@
             }
         }
 
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            z-index: 25;
+        }
+
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-heading);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
         @media (max-width: 860px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
             .app-container {
                 position: relative;
+                overflow: visible;
+            }
+            .main-content {
+                overflow-y: visible;
+                padding: 1.15rem;
             }
             .sidebar {
-                position: absolute;
+                position: fixed;
                 top: 0;
                 bottom: 0;
                 left: 0;
+                width: min(320px, 86vw);
                 z-index: 30;
                 transform: translateX(-100%);
                 box-shadow: 10px 0 30px rgba(0,0,0,0.5);
@@ -1046,18 +1102,20 @@
             .sidebar.open {
                 transform: translateX(0);
             }
+            .sidebar-close-btn {
+                display: inline-flex;
+            }
             .menu-toggle-btn {
                 display: block;
-            }
-            .main-content {
-                padding: 1.5rem;
             }
             .controls-bar {
                 flex-direction: column;
                 align-items: stretch;
+                padding: 0.75rem 1rem;
             }
             .progress-indicator {
                 width: 100%;
+                min-width: 0;
             }
             .search-box-wrapper {
                 max-width: 100%;
@@ -1070,7 +1128,7 @@
     <!-- Top Header -->
     <header class="app-header">
         <div class="header-left">
-            <button class="menu-toggle-btn" id="menu-toggle-btn" title="Toggle Sections Sidebar">
+            <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Sections Sidebar" aria-expanded="false" title="Toggle Sections Sidebar">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <h1 class="app-title">
@@ -1079,7 +1137,7 @@
                 <span class="badge">40-30-30 Master Companion</span>
             </h1>
         </div>
-        <nav class="header-nav">
+        <nav class="header-nav" aria-label="App navigation">
             <a href="index.html" class="header-link"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
             <a href="just_for_fun.html" class="header-link"><i class="fa-solid fa-shapes"></i> Just for Fun</a>
             <a href="guitar_trainer/index.html" class="header-link"><i class="fa-solid fa-guitar"></i> Guitar Trainer</a>
@@ -1099,8 +1157,8 @@
 
         <div class="search-box-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="search-input" class="search-input" placeholder="Search 292 tasks, tools, techniques...">
-            <button id="search-clear-btn" class="search-clear-btn" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+            <input type="text" id="search-input" class="search-input" aria-label="Search 292 DIY tasks, tools, and techniques" placeholder="Search 292 tasks, tools, techniques...">
+            <button id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div class="filter-group">
@@ -1119,11 +1177,17 @@
 
     <!-- App Main Container -->
     <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
         <!-- Sidebar Navigation -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <h3>Curriculum Sections</h3>
-                <span style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">17 Domains</span>
+                <div>
+                    <h3>Curriculum Sections</h3>
+                    <span style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">17 Domains</span>
+                </div>
+                <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sections sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <ul class="nav-list" id="nav-list">
                 <!-- Javascript will populate sidebar items -->
@@ -1139,11 +1203,11 @@
     </div>
 
     <!-- Random Skill / Project Generator Modal -->
-    <div class="modal-overlay" id="generator-modal">
+    <div class="modal-overlay" id="generator-modal" role="dialog" aria-modal="true" aria-labelledby="generator-modal-title">
         <div class="generator-modal">
             <div class="modal-header">
-                <h3><i class="fa-solid fa-bolt"></i> Daily DIY Workshop Routine</h3>
-                <button class="modal-close-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="generator-modal-title"><i class="fa-solid fa-bolt"></i> Daily DIY Workshop Routine</h3>
+                <button class="modal-close-btn" id="close-modal-btn" aria-label="Close Daily Routine modal"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body" id="routine-modal-body">
                 <!-- Routine items generated dynamically -->
@@ -1181,6 +1245,13 @@
             database.sections.forEach(sec => totalTasksCount += sec.tasks.length);
             document.getElementById('total-count').textContent = totalTasksCount;
 
+            const escapeHtml = (str) => String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
             // DOM Elements
             const navList = document.getElementById('nav-list');
             const contentWrapper = document.getElementById('content-wrapper');
@@ -1189,6 +1260,14 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
             const menuToggleBtn = document.getElementById('menu-toggle-btn');
             const sidebar = document.getElementById('sidebar');
+            const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+            const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+
+            function setSidebarOpen(open) {
+                sidebar.classList.toggle('open', open);
+                if (sidebarBackdrop) sidebarBackdrop.classList.toggle('open', open);
+                if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', String(open));
+            }
 
             // Generator Elements
             const openGeneratorBtn = document.getElementById('open-generator-btn');
@@ -1232,9 +1311,13 @@
                         searchQuery = '';
                         searchInput.value = '';
                         searchClearBtn.style.display = 'none';
+                        if (activeFilter === 'completed' || activeFilter === 'bookmarked') {
+                            activeFilter = 'all';
+                            filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
+                        }
                         loadSection(sec.id);
                         if (window.innerWidth <= 860) {
-                            sidebar.classList.remove('open');
+                            setSidebarOpen(false);
                         }
                     });
 
@@ -1273,6 +1356,13 @@
             // Load Section
             function loadSection(id) {
                 currentSectionId = id;
+
+                if (activeFilter === 'completed' || activeFilter === 'bookmarked') {
+                    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                    renderGlobalFilterView(activeFilter);
+                    document.getElementById('main-content').scrollTop = 0;
+                    return;
+                }
 
                 // Update sidebar active classes
                 document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -1446,7 +1536,7 @@
                     <div class="tasks-header-row">
                         <h3>
                             <i class="fa-solid fa-magnifying-glass" style="color: var(--accent-color);"></i>
-                            Search Results for "${query}"
+                            Search Results for "${escapeHtml(query)}"
                             <span class="tasks-count-tag">${matches.length} matches found</span>
                         </h3>
                     </div>
@@ -1466,8 +1556,52 @@
                 attachTaskCardListeners();
             }
 
+            // Render Global Saved / Mastered View across all 17 sections
+            function renderGlobalFilterView(filterType) {
+                const isSaved = filterType === 'bookmarked';
+                const targetSet = isSaved ? bookmarkedTasks : completedTasks;
+                const matches = [];
+
+                database.sections.forEach(sec => {
+                    sec.tasks.forEach(task => {
+                        if (targetSet.has(task.id)) {
+                            matches.push({ ...task, secTitle: sec.title, secId: sec.id });
+                        }
+                    });
+                });
+
+                const label = isSaved ? 'Saved Bookmarks Across All 17 Domains' : 'Mastered Skills Across All 17 Domains';
+                const iconClass = isSaved ? 'fa-star' : 'fa-check';
+                const emptyText = isSaved
+                    ? 'Star any skill card across any of the 17 sections to bookmark it here.'
+                    : 'Check off skills across any of the 17 sections to track your mastered tasks here.';
+
+                contentWrapper.innerHTML = `
+                    <div class="tasks-header-row">
+                        <h3>
+                            <i class="fa-solid ${iconClass}" style="color: ${isSaved ? 'var(--star-gold)' : 'var(--accent-color)'};"></i>
+                            ${label}
+                            <span class="tasks-count-tag">${matches.length} ${matches.length === 1 ? 'Task' : 'Tasks'}</span>
+                        </h3>
+                    </div>
+                    ${matches.length === 0 ? `
+                        <div class="empty-results">
+                            <i class="fa-solid ${iconClass}"></i>
+                            <h3>No ${isSaved ? 'saved' : 'mastered'} skills yet</h3>
+                            <p>${emptyText}</p>
+                        </div>
+                    ` : `
+                        <div class="tasks-grid">
+                            ${renderTasksHTML(matches, true)}
+                        </div>
+                    `}
+                `;
+
+                attachTaskCardListeners();
+            }
+
             // Generate HTML for Tasks
-            function renderTasksHTML(tasks, isSearch = false) {
+            function renderTasksHTML(tasks, isGlobal = false) {
                 if (tasks.length === 0) {
                     return `
                         <div class="empty-results" style="grid-column: 1 / -1;">
@@ -1487,18 +1621,24 @@
                     return `
                         <div class="task-card ${isDone ? 'completed' : ''} ${isBookmarked ? 'bookmarked' : ''}" id="card-${task.id}">
                             <div class="task-card-header">
-                                <div class="custom-checkbox ${isDone ? 'checked' : ''}" data-task-id="${task.id}" title="Toggle Mastered">
+                                <div class="custom-checkbox ${isDone ? 'checked' : ''}"
+                                     role="checkbox"
+                                     tabindex="0"
+                                     aria-checked="${isDone}"
+                                     aria-label="Mark ${escapeHtml(task.title)} as mastered"
+                                     data-task-id="${task.id}"
+                                     title="Toggle Mastered">
                                     ${isDone ? '<i class="fa-solid fa-check"></i>' : ''}
                                 </div>
                                 <div class="task-title-group">
-                                    ${isSearch ? `<div style="font-size: 0.75rem; color: var(--accent-color); font-family: 'JetBrains Mono', monospace; margin-bottom: 2px;">Section ${task.secId}</div>` : ''}
+                                    ${isGlobal ? `<div style="font-size: 0.75rem; color: var(--accent-color); font-family: 'JetBrains Mono', monospace; margin-bottom: 2px;">Section ${task.secId} &middot; ${escapeHtml((task.secTitle || '').split(':')[0])}</div>` : ''}
                                     <h4 class="task-title">${task.title}</h4>
                                     <div class="task-meta-row">
                                         <span class="difficulty-badge ${diffClass}">${task.difficulty}</span>
                                         <span class="time-badge"><i class="fa-regular fa-clock"></i> ${task.timeEst}</span>
                                     </div>
                                 </div>
-                                <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" data-bookmark-id="${task.id}" title="Bookmark this skill">
+                                <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" data-bookmark-id="${task.id}" aria-label="Bookmark ${escapeHtml(task.title)}" aria-pressed="${isBookmarked}" title="Bookmark this skill">
                                     <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-star"></i>
                                 </button>
                             </div>
@@ -1523,7 +1663,7 @@
                                 ${task.proTip}
                             </div>
 
-                            <a href="${task.ytQuery}" target="_blank" class="yt-button">
+                            <a href="${task.ytQuery}" target="_blank" rel="noopener noreferrer" class="yt-button">
                                 <i class="fa-brands fa-youtube"></i> Watch Video Guides
                             </a>
                         </div>
@@ -1533,47 +1673,69 @@
 
             // Attach Checkbox and Bookmark Listeners
             function attachTaskCardListeners() {
-                // Checkboxes
+                const toggleCompletedBox = (box) => {
+                    const taskId = box.getAttribute('data-task-id');
+                    const card = document.getElementById(`card-${taskId}`);
+
+                    if (completedTasks.has(taskId)) {
+                        completedTasks.delete(taskId);
+                        box.classList.remove('checked');
+                        box.setAttribute('aria-checked', 'false');
+                        box.innerHTML = '';
+                        if (card) card.classList.remove('completed');
+                    } else {
+                        completedTasks.add(taskId);
+                        box.classList.add('checked');
+                        box.setAttribute('aria-checked', 'true');
+                        box.innerHTML = '<i class="fa-solid fa-check"></i>';
+                        if (card) card.classList.add('completed');
+                    }
+
+                    updateGlobalProgress();
+
+                    if (activeFilter === 'completed') {
+                        if (searchQuery) renderSearchResults(searchQuery);
+                        else renderGlobalFilterView('completed');
+                    }
+                };
+
+                // Checkboxes (Click + Keyboard Space/Enter)
                 document.querySelectorAll('.custom-checkbox').forEach(box => {
-                    box.addEventListener('click', (e) => {
-                        const taskId = box.getAttribute('data-task-id');
-                        const card = document.getElementById(`card-${taskId}`);
-
-                        if (completedTasks.has(taskId)) {
-                            completedTasks.delete(taskId);
-                            box.classList.remove('checked');
-                            box.innerHTML = '';
-                            if (card) card.classList.remove('completed');
-                        } else {
-                            completedTasks.add(taskId);
-                            box.classList.add('checked');
-                            box.innerHTML = '<i class="fa-solid fa-check"></i>';
-                            if (card) card.classList.add('completed');
+                    box.addEventListener('click', () => toggleCompletedBox(box));
+                    box.addEventListener('keydown', (e) => {
+                        if (e.key === ' ' || e.key === 'Enter') {
+                            e.preventDefault();
+                            toggleCompletedBox(box);
                         }
-
-                        updateGlobalProgress();
                     });
                 });
 
                 // Bookmarks
                 document.querySelectorAll('.bookmark-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
+                    btn.addEventListener('click', () => {
                         const taskId = btn.getAttribute('data-bookmark-id');
                         const card = document.getElementById(`card-${taskId}`);
 
                         if (bookmarkedTasks.has(taskId)) {
                             bookmarkedTasks.delete(taskId);
                             btn.classList.remove('active');
+                            btn.setAttribute('aria-pressed', 'false');
                             btn.innerHTML = '<i class="fa-regular fa-star"></i>';
                             if (card) card.classList.remove('bookmarked');
                         } else {
                             bookmarkedTasks.add(taskId);
                             btn.classList.add('active');
+                            btn.setAttribute('aria-pressed', 'true');
                             btn.innerHTML = '<i class="fa-solid fa-star"></i>';
                             if (card) card.classList.add('bookmarked');
                         }
 
                         localStorage.setItem('diy_skills_bookmarked', JSON.stringify([...bookmarkedTasks]));
+
+                        if (activeFilter === 'bookmarked') {
+                            if (searchQuery) renderSearchResults(searchQuery);
+                            else renderGlobalFilterView('bookmarked');
+                        }
                     });
                 });
             }
@@ -1615,10 +1777,16 @@
                     });
                 });
 
-                // Mobile Menu Toggle
+                // Mobile Menu Toggle & Drawer Close
                 menuToggleBtn.addEventListener('click', () => {
-                    sidebar.classList.toggle('open');
+                    setSidebarOpen(!sidebar.classList.contains('open'));
                 });
+                if (sidebarBackdrop) {
+                    sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+                }
+                if (sidebarCloseBtn) {
+                    sidebarCloseBtn.addEventListener('click', () => setSidebarOpen(false));
+                }
 
                 // Generator Modal
                 openGeneratorBtn.addEventListener('click', generateDailyRoutine);
@@ -1627,6 +1795,22 @@
                 generatorModal.addEventListener('click', (e) => {
                     if (e.target === generatorModal) generatorModal.classList.remove('show');
                 });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (generatorModal.classList.contains('show')) {
+                            generatorModal.classList.remove('show');
+                        } else if (sidebar.classList.contains('open')) {
+                            setSidebarOpen(false);
+                        }
+                    }
+                });
+            }
+
+            // Pick helper preferring unmastered skills when available
+            function pickPreferredTask(pool) {
+                const unmastered = pool.filter(t => !completedTasks.has(t.id));
+                const source = unmastered.length > 0 ? unmastered : pool;
+                return source[Math.floor(Math.random() * source.length)];
             }
 
             // Generate Daily 3-Part Workshop Routine
@@ -1638,9 +1822,9 @@
                     if (s) toolTasks.push(...s.tasks.map(t => ({ ...t, secTitle: s.title })));
                 });
 
-                // Category 2: Home Repairs (Sections 4, 5, 6, 7, 8, 9, 10, 14, 15)
+                // Category 2: Home Repairs (Sections 4, 5, 6, 7, 8, 9, 10, 13, 14, 15)
                 const repairTasks = [];
-                [4, 5, 6, 7, 8, 9, 10, 14, 15].forEach(id => {
+                [4, 5, 6, 7, 8, 9, 10, 13, 14, 15].forEach(id => {
                     const s = database.sections.find(sec => sec.id === id);
                     if (s) repairTasks.push(...s.tasks.map(t => ({ ...t, secTitle: s.title })));
                 });
@@ -1652,9 +1836,9 @@
                     if (s) projectTasks.push(...s.tasks.map(t => ({ ...t, secTitle: s.title })));
                 });
 
-                const pick1 = toolTasks[Math.floor(Math.random() * toolTasks.length)];
-                const pick2 = repairTasks[Math.floor(Math.random() * repairTasks.length)];
-                const pick3 = projectTasks[Math.floor(Math.random() * projectTasks.length)];
+                const pick1 = pickPreferredTask(toolTasks);
+                const pick2 = pickPreferredTask(repairTasks);
+                const pick3 = pickPreferredTask(projectTasks);
 
                 routineBody.innerHTML = `
                     <div class="routine-card">
@@ -1664,7 +1848,7 @@
                         <div style="margin-bottom: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
                             <strong>Tools:</strong> ${pick1.tools}
                         </div>
-                        <a href="${pick1.ytQuery}" target="_blank" class="yt-button" style="display: inline-flex;">
+                        <a href="${pick1.ytQuery}" target="_blank" rel="noopener noreferrer" class="yt-button" style="display: inline-flex;">
                             <i class="fa-brands fa-youtube"></i> Watch ${pick1.title} Guide
                         </a>
                     </div>
@@ -1676,7 +1860,7 @@
                         <div style="margin-bottom: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
                             <strong>Technique:</strong> ${pick2.technique}
                         </div>
-                        <a href="${pick2.ytQuery}" target="_blank" class="yt-button" style="display: inline-flex;">
+                        <a href="${pick2.ytQuery}" target="_blank" rel="noopener noreferrer" class="yt-button" style="display: inline-flex;">
                             <i class="fa-brands fa-youtube"></i> Watch ${pick2.title} Guide
                         </a>
                     </div>
@@ -1688,7 +1872,7 @@
                         <div style="margin-bottom: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
                             <strong>Trade Secret:</strong> ${pick3.proTip}
                         </div>
-                        <a href="${pick3.ytQuery}" target="_blank" class="yt-button" style="display: inline-flex;">
+                        <a href="${pick3.ytQuery}" target="_blank" rel="noopener noreferrer" class="yt-button" style="display: inline-flex;">
                             <i class="fa-brands fa-youtube"></i> Watch ${pick3.title} Guide
                         </a>
                     </div>

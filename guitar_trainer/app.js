@@ -49,22 +49,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const regenerateBtn = document.getElementById('regenerate-btn');
     const routineOutput = document.getElementById('routine-output');
 
+    const shuffleArray = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
+    const practiceConcepts = concepts.filter(
+        c => c.title !== 'Gear Philosophy' && c.title !== 'The 4-Block Practice Habit'
+    );
+
     const generateRoutine = () => {
-        // Pick 2 random exercises and 1 random concept
-        const shuffledExercises = [...exercises].sort(() => 0.5 - Math.random());
-        const shuffledConcepts = [...concepts].sort(() => 0.5 - Math.random());
-        
-        const selectedExercises = shuffledExercises.slice(0, 2);
-        const selectedConcept = shuffledConcepts[0];
+        // Pick 2 random exercises and 1 random actionable concept
+        const selectedExercises = shuffleArray(exercises).slice(0, 2);
+        const selectedConcept = shuffleArray(practiceConcepts)[0];
 
         let html = '';
-        
+
         // Render Exercises
         selectedExercises.forEach((ex, index) => {
             html += `
                 <div class="routine-item">
                     <h4><i class="fa-solid fa-guitar"></i> Drill ${index + 1}: ${ex.title}</h4>
-                    <p>Category: ${ex.category} | <a href="${ex.yt}" target="_blank" style="color:#ff4444;text-decoration:none;"><i class="fa-brands fa-youtube"></i> Search</a></p>
+                    <p>Category: ${ex.category} | <a href="${ex.yt}" target="_blank" rel="noopener noreferrer" style="color:#ff4444;text-decoration:none;"><i class="fa-brands fa-youtube"></i> Search</a></p>
                 </div>
             `;
         });
@@ -73,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         html += `
             <div class="routine-item concept-item">
                 <h4><i class="fa-solid fa-lightbulb"></i> Focus Concept: ${selectedConcept.title}</h4>
-                <p>Category: ${selectedConcept.category} | <a href="${selectedConcept.yt}" target="_blank" style="color:#ff4444;text-decoration:none;"><i class="fa-brands fa-youtube"></i> Search</a></p>
+                <p>Category: ${selectedConcept.category} | <a href="${selectedConcept.yt}" target="_blank" rel="noopener noreferrer" style="color:#ff4444;text-decoration:none;"><i class="fa-brands fa-youtube"></i> Search</a></p>
             </div>
         `;
 
@@ -88,9 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.classList.remove('show');
     });
 
-    // Close modal on outside click
+    // Close modal on outside click or Escape key
     window.addEventListener('click', (e) => {
         if (e.target === modal) {
+            modal.classList.remove('show');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
             modal.classList.remove('show');
         }
     });

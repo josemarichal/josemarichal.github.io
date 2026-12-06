@@ -71,6 +71,7 @@
 
         <!-- Right Header Actions -->
         <div class="header-actions">
+          <a href="../just_for_fun.html" class="back-fun-link" title="Back to Just for Fun">&larr; Just for Fun</a>
           <div class="monastic-hour-pill" id="header-hour-pill" title="Current Daily Hour">
             <div class="hour-dot"></div>
             <span>Lauds (07:00)</span>
@@ -106,109 +107,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Traditions Filter Chips -->
-        <div class="traditions-filter-bar">
-          <div class="filter-label-sub">Traditions & Systems of Practice:</div>
-          <div class="traditions-chips" id="traditions-chips-wrap">
-            <button class="tradition-chip-btn active" data-tradition="all">
-              <i data-lucide="globe"></i>
-              <span>All Traditions</span>
-              <span class="count-badge" id="count-trad-all">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="greco-roman">
-              <i data-lucide="compass"></i>
-              <span>Greco-Roman Askesis</span>
-              <span class="count-badge" id="count-trad-greco-roman">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="liberation">
-              <i data-lucide="flame"></i>
-              <span>Liberation Theology</span>
-              <span class="count-badge" id="count-trad-liberation">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="christian">
-              <i data-lucide="landmark"></i>
-              <span>Christian Monasticism</span>
-              <span class="count-badge" id="count-trad-christian">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="judaism">
-              <i data-lucide="scroll"></i>
-              <span>Jewish Halakha</span>
-              <span class="count-badge" id="count-trad-judaism">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="islam">
-              <i data-lucide="moon"></i>
-              <span>Islamic Fiqh & Sunnah</span>
-              <span class="count-badge" id="count-trad-islam">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="confucianism">
-              <i data-lucide="book-marked"></i>
-              <span>Confucian Li</span>
-              <span class="count-badge" id="count-trad-confucianism">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="hinduism">
-              <i data-lucide="sun"></i>
-              <span>Hindu Sanātana Dharma</span>
-              <span class="count-badge" id="count-trad-hinduism">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="jainism">
-              <i data-lucide="shield-alert"></i>
-              <span>Jain Kriya</span>
-              <span class="count-badge" id="count-trad-jainism">0</span>
-            </button>
-            <button class="tradition-chip-btn" data-tradition="buddhism">
-              <i data-lucide="circle-dot"></i>
-              <span>Buddhist Sīla & Zen</span>
-              <span class="count-badge" id="count-trad-buddhism">0</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Search and Categories -->
-        <div class="search-filter-bar">
-          <div class="search-input-wrap">
-            <i data-lucide="search"></i>
-            <input type="text" id="catalog-search" class="search-input" placeholder="Search disciplines, Greek/Hebrew/Latin/Arabic terms, habit benefits..." aria-label="Search disciplines">
-          </div>
-
-          <div class="category-chips" id="category-chips-wrap">
-            <button class="chip-btn active" data-category="all">
-              <i data-lucide="sparkles"></i>
-              <span>All Categories</span>
-              <span class="count-badge" id="count-all">0</span>
-            </button>
-            <button class="chip-btn" data-category="philosophical-audit">
-              <i data-lucide="brain"></i>
-              <span>Care of Self & Mental Vigilance</span>
-              <span class="count-badge" id="count-philosophical-audit">0</span>
-            </button>
-            <button class="chip-btn" data-category="embodied-ascetic">
-              <i data-lucide="activity"></i>
-              <span>Embodied Asceticism & Bodily Regimens</span>
-              <span class="count-badge" id="count-embodied-ascetic">0</span>
-            </button>
-            <button class="chip-btn" data-category="ethical-social">
-              <i data-lucide="users"></i>
-              <span>Social Justice & Liberation</span>
-              <span class="count-badge" id="count-ethical-social">0</span>
-            </button>
-            <button class="chip-btn" data-category="foundational-practices">
-              <i data-lucide="landmark"></i>
-              <span>Foundational Rites</span>
-              <span class="count-badge" id="count-foundational-practices">0</span>
-            </button>
-            <button class="chip-btn" data-category="foundational-disciplines">
-              <i data-lucide="shield"></i>
-              <span>Core Disciplines</span>
-              <span class="count-badge" id="count-foundational-disciplines">0</span>
-            </button>
-            <button class="chip-btn" data-category="spiritual-practices">
-              <i data-lucide="flame"></i>
-              <span>Contemplative & Prayer</span>
-              <span class="count-badge" id="count-spiritual-practices">0</span>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -217,6 +115,111 @@
 
       <!-- TAB 1: CATALOG GRID -->
       <section class="tab-view active" id="tab-catalog">
+        <div class="catalog-filters" style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.5rem;">
+          <!-- Traditions Filter Chips -->
+          <div class="traditions-filter-bar">
+            <div class="filter-label-sub">Traditions & Systems of Practice:</div>
+            <div class="traditions-chips" id="traditions-chips-wrap">
+              <button class="tradition-chip-btn active" data-tradition="all">
+                <i data-lucide="globe"></i>
+                <span>All Traditions</span>
+                <span class="count-badge" id="count-trad-all">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="greco-roman">
+                <i data-lucide="compass"></i>
+                <span>Greco-Roman Askesis</span>
+                <span class="count-badge" id="count-trad-greco-roman">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="liberation">
+                <i data-lucide="flame"></i>
+                <span>Liberation Theology</span>
+                <span class="count-badge" id="count-trad-liberation">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="christian">
+                <i data-lucide="landmark"></i>
+                <span>Christian Monasticism</span>
+                <span class="count-badge" id="count-trad-christian">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="judaism">
+                <i data-lucide="scroll"></i>
+                <span>Jewish Halakha</span>
+                <span class="count-badge" id="count-trad-judaism">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="islam">
+                <i data-lucide="moon"></i>
+                <span>Islamic Fiqh & Sunnah</span>
+                <span class="count-badge" id="count-trad-islam">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="confucianism">
+                <i data-lucide="book-marked"></i>
+                <span>Confucian Li</span>
+                <span class="count-badge" id="count-trad-confucianism">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="hinduism">
+                <i data-lucide="sun"></i>
+                <span>Hindu Sanātana Dharma</span>
+                <span class="count-badge" id="count-trad-hinduism">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="jainism">
+                <i data-lucide="shield-alert"></i>
+                <span>Jain Kriya</span>
+                <span class="count-badge" id="count-trad-jainism">0</span>
+              </button>
+              <button class="tradition-chip-btn" data-tradition="buddhism">
+                <i data-lucide="circle-dot"></i>
+                <span>Buddhist Sīla & Zen</span>
+                <span class="count-badge" id="count-trad-buddhism">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search and Categories -->
+          <div class="search-filter-bar">
+            <div class="search-input-wrap">
+              <i data-lucide="search"></i>
+              <input type="text" id="catalog-search" class="search-input" placeholder="Search disciplines, Greek/Hebrew/Latin/Arabic terms, habit benefits..." aria-label="Search disciplines">
+            </div>
+
+            <div class="category-chips" id="category-chips-wrap">
+              <button class="chip-btn active" data-category="all">
+                <i data-lucide="sparkles"></i>
+                <span>All Categories</span>
+                <span class="count-badge" id="count-all">0</span>
+              </button>
+              <button class="chip-btn" data-category="philosophical-audit">
+                <i data-lucide="brain"></i>
+                <span>Care of Self & Mental Vigilance</span>
+                <span class="count-badge" id="count-philosophical-audit">0</span>
+              </button>
+              <button class="chip-btn" data-category="embodied-ascetic">
+                <i data-lucide="activity"></i>
+                <span>Embodied Asceticism & Bodily Regimens</span>
+                <span class="count-badge" id="count-embodied-ascetic">0</span>
+              </button>
+              <button class="chip-btn" data-category="ethical-social">
+                <i data-lucide="users"></i>
+                <span>Social Justice & Liberation</span>
+                <span class="count-badge" id="count-ethical-social">0</span>
+              </button>
+              <button class="chip-btn" data-category="foundational-practices">
+                <i data-lucide="landmark"></i>
+                <span>Foundational Rites</span>
+                <span class="count-badge" id="count-foundational-practices">0</span>
+              </button>
+              <button class="chip-btn" data-category="foundational-disciplines">
+                <i data-lucide="shield"></i>
+                <span>Core Disciplines</span>
+                <span class="count-badge" id="count-foundational-disciplines">0</span>
+              </button>
+              <button class="chip-btn" data-category="spiritual-practices">
+                <i data-lucide="flame"></i>
+                <span>Contemplative & Prayer</span>
+                <span class="count-badge" id="count-spiritual-practices">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="catalog-header-meta">
           <div>
             <h2 class="section-title">
@@ -439,7 +442,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
             <a href="#" target="_blank" rel="noopener noreferrer" id="detail-modal-ref-link" class="btn-secondary" style="font-size: 0.85rem;">
               <i data-lucide="external-link"></i>
-              Reference Source
+              Read Reference Source
             </a>
             <button class="btn-primary" id="detail-modal-start-practice">
               <i data-lucide="play"></i>
@@ -686,22 +689,35 @@
           </p>
 
           <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
-            <button class="btn-primary" id="btn-export-json" onclick="
+            <button type="button" class="btn-primary" id="btn-export-json" onclick="
               const data = window.storage ? window.storage.exportAllData() : {};
               const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url;
-              a.download = `orthopraxis-backup-${new Date().toISOString().split('T')[0]}.json`;
+              const dateTag = window.storage ? window.storage.getTodayStr() : new Date().toISOString().split('T')[0];
+              a.download = `orthopraxis-backup-${dateTag}.json`;
               a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
             " style="justify-content: center;">
               <i data-lucide="download"></i>
               Export Backup (JSON)
             </button>
 
-            <button class="btn-secondary" onclick="window.print();" style="justify-content: center;">
+            <button type="button" class="btn-secondary" id="btn-import-json" style="justify-content: center;">
+              <i data-lucide="upload"></i>
+              Import Backup (JSON)
+            </button>
+            <input type="file" id="import-json-input" accept=".json" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+
+            <button type="button" class="btn-secondary" onclick="window.app && window.app.printRule();" style="justify-content: center;">
               <i data-lucide="printer"></i>
-              Print Rule of Life & Daily Rhythm
+              Print Rule of Life &amp; Daily Rhythm
+            </button>
+
+            <button type="button" class="btn-secondary" id="btn-clear-data" style="justify-content: center; border-color: rgba(244,63,94,0.45); color: var(--accent-rose);">
+              <i data-lucide="trash-2"></i>
+              Clear All Local Data
             </button>
           </div>
         </div>

@@ -26,9 +26,38 @@ body {
 header {
     background-color: var(--primary-color);
     color: white;
-    padding: 3rem 1rem;
+    padding: 2.5rem 1rem 3rem;
     text-align: center;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.back-link:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
 }
 
 header h1 {
@@ -52,12 +81,31 @@ header p {
 .controls-section {
     margin: 2rem 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
     background: var(--surface-color);
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.reset-btn {
+    margin-left: auto;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: #f1f5f9;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.reset-btn:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
 }
 
 .controls-section label {
@@ -167,10 +215,31 @@ header p {
 }
 
 .stat-box.balance-box.deficit {
-    background-color: var(--mandated-color);
+    background-color: #b91c1c;
 }
 .stat-box.balance-box.surplus {
-    background-color: #10b981;
+    background-color: #047857;
+}
+
+.stat-box.balance-box.deficit h3,
+.stat-box.balance-box.deficit p,
+.stat-box.balance-box.deficit small,
+.stat-box.balance-box.surplus h3,
+.stat-box.balance-box.surplus p,
+.stat-box.balance-box.surplus small {
+    color: #ffffff;
+}
+
+.slider-value-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.slider-delta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
 }
 
 .text-locked {

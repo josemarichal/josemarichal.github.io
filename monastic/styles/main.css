@@ -79,7 +79,7 @@ body.theme-parchment {
 
   --text-primary: #2C1E18;
   --text-secondary: #5A473E;
-  --text-muted: #8A756C;
+  --text-muted: #5C4A42;
   --text-sacred: #8B263E;
 
   --accent-gold: #8B263E;
@@ -2183,5 +2183,88 @@ body.theme-parchment .step-num-badge {
   }
   .traditions-matrix-grid, .liberation-grid, .greco-grid {
     grid-template-columns: 1fr;
+  }
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.back-fun-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.back-fun-link:hover {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: var(--bg-surface-raised);
+}
+
+body.theme-parchment .tradition-chip-btn.active,
+body.theme-parchment .chip-btn.active {
+  color: #6B1A2D;
+}
+
+body.theme-parchment .action-icon-btn,
+body.theme-parchment .back-fun-link {
+  color: var(--text-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+@media print {
+  body,
+  .app-wrapper,
+  .main-content,
+  .horarium-container {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .site-header,
+  .hero-section,
+  .catalog-filters,
+  .modal-overlay,
+  .toast-container,
+  .hour-actions,
+  .tab-view:not(#tab-horarium) {
+    display: none !important;
+  }
+  #tab-horarium.tab-view {
+    display: block !important;
+  }
+  .horarium-banner,
+  .hour-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #999999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .hour-name,
+  .hour-latin,
+  .hour-desc,
+  .hour-badge-circle,
+  .section-title,
+  .section-title-sub {
+    color: #000000 !important;
+    background: transparent !important;
   }
 }

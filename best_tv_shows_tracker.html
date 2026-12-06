@@ -315,6 +315,12 @@
             background: var(--accent-red-light);
         }
 
+        .btn-want.active:hover {
+            background: var(--accent-red);
+            color: #ffffff;
+            filter: brightness(0.95);
+        }
+
         .deck-nav-bar {
             display: flex;
             justify-content: space-between;
@@ -533,11 +539,60 @@
             border-color: var(--text-primary);
             color: var(--text-primary);
         }
+
+        .back-link {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding-bottom: 0 !important;
+            }
+            .back-link,
+            .mode-switch,
+            #deckView,
+            .checklist-controls,
+            .footer-tools {
+                display: none !important;
+            }
+            #listView {
+                display: block !important;
+            }
+            .stats-bar,
+            .show-column {
+                background: #ffffff !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                border-color: #cccccc !important;
+            }
+        }
     </style>
 </head>
 <body>
 
     <header class="masthead">
+        <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
         <div class="nyt-logo">The New York Times</div>
         <h1 class="main-headline">The 100 Best TV Shows of the 21<sup>st</sup> Century</h1>
         <p class="headline-sub">An interactive checklist to review what you've seen, track watchlists, and discover modern classics.</p>
@@ -775,14 +830,30 @@
             activeFilter: 'remaining'
         };
 
+        let skippedOrder = {};
+        let skipCounter = 0;
+        try {
+            skippedOrder = JSON.parse(localStorage.getItem('nyt_tv_skipped') || '{}');
+            const seqs = Object.values(skippedOrder).filter(n => typeof n === 'number');
+            skipCounter = seqs.length ? Math.max(...seqs) : 0;
+        } catch (e) {}
+
         function saveState() {
             localStorage.setItem('nyt_tv_seen', JSON.stringify(state.seen));
             localStorage.setItem('nyt_tv_want', JSON.stringify(state.want));
+            localStorage.setItem('nyt_tv_skipped', JSON.stringify(skippedOrder));
             updateMetrics();
         }
 
         function getUnseenList() {
-            return SHOWS_DATA.filter(s => !state.seen[s.rank]);
+            return SHOWS_DATA
+                .filter(s => !state.seen[s.rank])
+                .sort((a, b) => {
+                    const sa = skippedOrder[a.rank] || 0;
+                    const sb = skippedOrder[b.rank] || 0;
+                    if (sa !== sb) return sa - sb;
+                    return a.rank - b.rank;
+                });
         }
 
         function updateMetrics() {
@@ -867,7 +938,16 @@
         }
 
         function skipCard() {
-            nextCard();
+            const unseen = getUnseenList();
+            if (unseen.length <= 1) return;
+            const current = unseen[state.deckIndex];
+            skippedOrder[current.rank] = ++skipCounter;
+            saveState();
+            const nextUnseen = getUnseenList();
+            if (state.deckIndex >= nextUnseen.length || nextUnseen[state.deckIndex].rank === current.rank) {
+                state.deckIndex = 0;
+            }
+            renderDeck();
         }
 
         function nextCard() {
@@ -952,6 +1032,11 @@
             col1.innerHTML = firstHalf.map(createRowHtml).join('');
             col2.innerHTML = secondHalf.map(createRowHtml).join('');
 
+            const col2Wrap = document.getElementById('col2Container');
+            if (col2Wrap) {
+                col2Wrap.style.display = secondHalf.length > 0 ? '' : 'none';
+            }
+
             if (filtered.length === 0) {
                 col1.innerHTML = `<p style="padding: 1rem; color: var(--text-muted); font-style: italic;">No matching shows found.</p>`;
             }
@@ -993,6 +1078,8 @@
                 state.seen = {};
                 state.want = {};
                 state.deckIndex = 0;
+                skippedOrder = {};
+                skipCounter = 0;
                 saveState();
                 renderDeck();
                 renderList();
@@ -1000,7 +1087,8 @@
         }
 
         function checkAllSeen() {
-            SHOWS_DATA.forEach(s => state.seen[s.rank] = true);
+            if (!confirm("Mark all 100 TV shows as seen?")) return;
+            SHOWS_DATA.forEach(s => { state.seen[s.rank] = true; });
             saveState();
             renderDeck();
             renderList();

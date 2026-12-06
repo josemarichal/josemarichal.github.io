@@ -1,4 +1,4 @@
-﻿// DIY Skills Builder Master Database
+// DIY Skills Builder Master Database
 // All 17 Sections and Complete Curated DIY Tasks with YouTube Links & Narratives
 
 // DIY Skills Builder - Sections 1 to 4 Data
@@ -176,7 +176,7 @@ window.diyData_part1 = [
         timeEst: "1-2 Hours",
         tools: "Bench chisel set (1/4\", 1/2\", 3/4\", 1\"), carving gouge, wooden striking mallet, clamp",
         overview: "Chisels pare joinery, chop deep mortises, and recess door hinges. A sharp chisel is safer and more predictable than a dull one.",
-        technique: "Never strike a wooden chisel handle with a metal hammerâ€”always use a wooden or urethane mallet. For paring, face the flat back against your reference surface and push with hand pressure while keeping both hands behind the cutting edge.",
+        technique: "Never strike a wooden chisel handle with a metal hammer—always use a wooden or urethane mallet. For paring, face the flat back against your reference surface and push with hand pressure while keeping both hands behind the cutting edge.",
         proTip: "The back of a chisel must be flattened to a mirror polish just like the bevel; if the back is wavy, the edge can never become truly razor sharp.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+use+wood+chisels+woodworking+for+mere+mortals"
       },
@@ -209,7 +209,7 @@ window.diyData_part1 = [
         timeEst: "1-2 Hours",
         tools: "40W-60W temperature-controlled soldering iron, rosin-core solder (60/40 or lead-free), damp sponge, wire stripper, heat-shrink tubing",
         overview: "Electrical soldering forms durable, low-resistance metallic bonds between wires, terminals, and circuit boards.",
-        technique: "Heat the iron to 350Â°C-370Â°C and tin the tip with fresh solder. Clean wire ends thoroughly and twist tightly. Heat the copper wire joint with the flat of the iron for 2-3 seconds, then touch solder to the heated wireâ€”never directly to the iron tipâ€”allowing molten solder to wick naturally through strands.",
+        technique: "Heat the iron to 350°C-370°C and tin the tip with fresh solder. Clean wire ends thoroughly and twist tightly. Heat the copper wire joint with the flat of the iron for 2-3 seconds, then touch solder to the heated wire—never directly to the iron tip—allowing molten solder to wick naturally through strands.",
         proTip: "A shiny, concave solder fillet indicates a perfect joint; a dull, grainy ball indicates a cold solder joint that will fail under vibration.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+solder+properly+for+beginners+electronics"
       },
@@ -231,7 +231,7 @@ window.diyData_part1 = [
         timeEst: "1-2 Hours",
         tools: "Cork or rubber sanding block, aluminum oxide sandpaper sheets (80, 120, 150, 220 grit), tack cloth, dust mask",
         overview: "Proper sanding removes mill marks, planer tearout, and prepares wood fibers to receive stain and clear coats evenly.",
-        technique: "Always sand strictly parallel with the direction of the wood grainâ€”cross-grain sanding leaves unsightly scratches visible under finishes. Progress sequentially through grits without skipping more than one grit step (e.g., 80 -> 120 -> 180 -> 220). Wipe with tack cloth between grits.",
+        technique: "Always sand strictly parallel with the direction of the wood grain—cross-grain sanding leaves unsightly scratches visible under finishes. Progress sequentially through grits without skipping more than one grit step (e.g., 80 -> 120 -> 180 -> 220). Wipe with tack cloth between grits.",
         proTip: "Wipe unfinished wood with a damp cloth (raising the grain), allow it to dry thoroughly, and sand lightly with 220 grit before applying water-based stains to prevent rough swelling.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+sand+wood+like+a+pro+tips+tricks"
       }
@@ -279,7 +279,7 @@ window.diyData_part1 = [
         tools: "7-1/4 inch circular saw, carbide-tipped framing/finishing blade, speed square, clamp-on straightedge guide, push sticks",
         overview: "A handheld circular saw breaks down large sheet goods and cuts framing dimensional lumber with blazing speed and clean accuracy.",
         technique: "Set blade depth so teeth extend only 1/8 to 1/4-inch below the bottom of the workpiece. Support the cutoff piece loosely or support both sides with sacrificial 2x4 foam insulation so the kerf does not pinch the blade and trigger kickback. Guide the saw base along a clamped straightedge.",
-        proTip: "Keep the saw base flat against the stock throughout the entire stroke. If the saw binds, release the trigger immediatelyâ€”never try to back out while the blade is spinning.",
+        proTip: "Keep the saw base flat against the stock throughout the entire stroke. If the saw binds, release the trigger immediately—never try to back out while the blade is spinning.",
         ytQuery: "https://www.youtube.com/results?search_query=circular+saw+tips+how+to+cut+straight+this+old+house"
       },
       {
@@ -432,7 +432,7 @@ window.diyData_part1 = [
         timeEst: "1 Hour",
         tools: "Benchtop or floor drill press, keyed/keyless chuck, Forstner bits, twist bits, drill press vise, clamping hold-down",
         overview: "The drill press delivers perpendicular 90-degree holes bored to exact mechanical depths with high torque and zero wobble.",
-        technique: "Adjust pulley belt speeds: use high RPM for small bits in softwood, and slow RPM (under 500 RPM) for large Forstner bits or drilling metal. Always clamp workpieces or vices securely to the cast iron tableâ€”never hold small metal parts by hand.",
+        technique: "Adjust pulley belt speeds: use high RPM for small bits in softwood, and slow RPM (under 500 RPM) for large Forstner bits or drilling metal. Always clamp workpieces or vices securely to the cast iron table—never hold small metal parts by hand.",
         proTip: "Clamp a scrap wood fence to the left side of the table against your work; if the drill bit bites and jams, the fence prevents the workpiece from spinning into a dangerous propeller.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+use+a+drill+press+tips+and+tricks"
       }
@@ -657,7 +657,7 @@ window.diyData_part1 = [
         difficulty: "Beginner",
         timeEst: "2-3 Hours",
         tools: "Flashlight, humidity monitor, screwdrivers, silicone spray, safety glasses",
-        overview: "A regular interior maintenance walkthrough identifies small issuesâ€”like sticking hinges, slow drains, and hairline cracksâ€”before they become costly disasters.",
+        overview: "A regular interior maintenance walkthrough identifies small issues—like sticking hinges, slow drains, and hairline cracks—before they become costly disasters.",
         technique: "Establish a seasonal inspection checklist: test smoke/CO alarms, lubricate door hinges with dry PTFE spray, inspect under sinks for pipe seepage, and verify exhaust fans vent outdoors freely.",
         proTip: "Keep an interior maintenance binder or logbook noting air filter sizes, paint color codes by room, and replacement dates for major appliances.",
         ytQuery: "https://www.youtube.com/results?search_query=seasonal+home+interior+maintenance+checklist"
@@ -930,7 +930,7 @@ window.diyData_part2 = [
     intro: "The exterior building envelope protects your home from wind, rain, snow, UV solar degradation, and temperature swings. Regular exterior upkeep prevents devastating water leaks and preserves structural framing.",
     prep40: [
       "Ladder safety audit: Use a 4:1 slope ratio for extension ladders; tie off top rungs and level feet on firm, solid ground.",
-      "Weather window planning: Schedule roofing, siding, and blacktop work during dry weather with temperatures above 50Â°F (10Â°C) for proper sealant cure.",
+      "Weather window planning: Schedule roofing, siding, and blacktop work during dry weather with temperatures above 50°F (10°C) for proper sealant cure.",
       "Fall protection PPE: Wear a secure roofing safety harness with rope-grab tether when working on roofs steeper than 4/12 pitch.",
       "Root cause drainage check: Inspect roof runoff, gutter slopes, and soil grade before attempting foundation repairs."
     ],
@@ -1230,7 +1230,7 @@ window.diyData_part2 = [
         timeEst: "1 Hour",
         tools: "Upholstery cleaner, microfiber cloths, vacuum with brush attachment, enzyme spray",
         overview: "Proper fabric maintenance removes ground-in body oils and dirt before soil fibers degrade upholstery weaving.",
-        technique: "Check the upholstery cleaning code label under cushions (W = water-based cleaner, S = solvent-only cleaner, WS = either, X = vacuum only). Always test solvent cleaners on an inconspicuous skirt corner. Blot stains gently from outside toward the centerâ€”never rub vigorously.",
+        technique: "Check the upholstery cleaning code label under cushions (W = water-based cleaner, S = solvent-only cleaner, WS = either, X = vacuum only). Always test solvent cleaners on an inconspicuous skirt corner. Blot stains gently from outside toward the center—never rub vigorously.",
         proTip: "Never scrub fabric aggressively when treating spots; rubbing distorts the pile and frays fabric yarns, creating a permanent fuzzy halo even after the stain is removed.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+clean+upholstery+cleaning+codes+diy"
       },
@@ -1486,7 +1486,7 @@ window.diyData_part2 = [
         timeEst: "2 Hours",
         tools: "Hair dryer or heat gun, open-flame heat shield, SharkBite push-fit coupling, pipe cutter, buckets, towels",
         overview: "Freezing temperatures expand water inside pipes until metal fractures. Controlled thawing and rapid push-fit repairs stop water devastation.",
-        technique: "Shut the main water valve immediately. Open the faucet connected to the frozen line so melting steam can escape. Thaw the frozen section gently starting from the open faucet toward the freeze using a hair dryer or heating padâ€”never use an open torch inside walls.",
+        technique: "Shut the main water valve immediately. Open the faucet connected to the frozen line so melting steam can escape. Thaw the frozen section gently starting from the open faucet toward the freeze using a hair dryer or heating pad—never use an open torch inside walls.",
         proTip: "Keep a 1/2-inch and 3/4-inch push-to-connect (SharkBite) coupling and a handheld pipe cutter in your emergency toolbox; they let you splice and seal a burst copper pipe in 60 seconds with no soldering.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+thaw+frozen+pipes+and+repair+burst"
       },
@@ -1541,8 +1541,8 @@ window.diyData_part2 = [
         timeEst: "2 Hours",
         tools: "Tubing cutter, reamer, emery cloth / wire fitting brush, lead-free flux, lead-free solder, propane/MAPP torch",
         overview: "Soldering ('sweating') rigid Type M or L copper pipe creates permanent, durable water lines capable of lasting 50+ years.",
-        technique: "Cut tubing square and ream inside burrs. Polish the pipe end and fitting socket until bright and shiny. Brush a thin layer of flux on both parts and push together. Heat the fitting socket evenly with torch flame; touch solder wire to the opposite side of the jointâ€”when hot enough, solder wicks around the seam by capillary action.",
-        proTip: "A single drop of water inside a copper pipe will prevent solder from reaching the required 450Â°F melt point; stuff a wad of white bread into the pipe upstream to temporarily block drips while soldering (the bread dissolves when water is restored).",
+        technique: "Cut tubing square and ream inside burrs. Polish the pipe end and fitting socket until bright and shiny. Brush a thin layer of flux on both parts and push together. Heat the fitting socket evenly with torch flame; touch solder wire to the opposite side of the joint—when hot enough, solder wicks around the seam by capillary action.",
+        proTip: "A single drop of water inside a copper pipe will prevent solder from reaching the required 450°F melt point; stuff a wad of white bread into the pipe upstream to temporarily block drips while soldering (the bread dissolves when water is restored).",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+solder+copper+pipe+sweating+this+old+house"
       },
       {
@@ -1742,7 +1742,7 @@ window.diyData_part2 = [
         timeEst: "45 Mins",
         tools: "Digital multimeter, non-contact voltage tester",
         overview: "Understanding the relationship between Volts (pressure), Amps (current flow), Ohms (resistance), and Watts (power consumption) is foundational.",
-        technique: "Remember Ohm's Law and the Power Formula: Watts = Volts Ã— Amps. On a standard 120V household branch, a 15-amp circuit can supply a maximum total load of 1,800 Watts (recommended continuous load limit is 80% or 1,440 Watts).",
+        technique: "Remember Ohm's Law and the Power Formula: Watts = Volts × Amps. On a standard 120V household branch, a 15-amp circuit can supply a maximum total load of 1,800 Watts (recommended continuous load limit is 80% or 1,440 Watts).",
         proTip: "Use the water pipe analogy to visualize electricity: Voltage is water pressure in the pipe; Amperage is the flow volume of water; Ohms is pipe friction; Watts is total work done.",
         ytQuery: "https://www.youtube.com/results?search_query=understanding+electricity+volts+amps+watts+explained"
       },
@@ -2014,7 +2014,7 @@ window.diyData_part3 = [
         timeEst: "1 Hour",
         tools: "Infrared thermometer, HVAC filter, smart thermostat, flashlight",
         overview: "A well-maintained HVAC system provides consistent temperature, proper humidity, and lower seasonal utility bills while extending equipment lifespan.",
-        technique: "Check temperature split: measure the air temperature entering return grilles vs emerging from supply registers (a healthy AC system shows a 15Â°F to 20Â°F differential). Keep the outdoor condenser clear of leaves and vegetation by at least 24 inches.",
+        technique: "Check temperature split: measure the air temperature entering return grilles vs emerging from supply registers (a healthy AC system shows a 15°F to 20°F differential). Keep the outdoor condenser clear of leaves and vegetation by at least 24 inches.",
         proTip: "Never set your thermostat lower than your target temperature to 'cool the house faster'; HVAC systems run at one fixed cooling speed regardless of thermostat setting.",
         ytQuery: "https://www.youtube.com/results?search_query=how+hvac+systems+work+heating+and+cooling"
       },
@@ -2058,7 +2058,7 @@ window.diyData_part3 = [
         timeEst: "2 Hours",
         tools: "Infrared thermometer, PEX manifold flow meters, flush hose",
         overview: "In-floor radiant hydronic heating circulates warm water through PEX loops embedded in concrete slabs or under subfloors, warming people via gentle radiation.",
-        technique: "Balance zone manifold circuit loops by adjusting the transparent sight glass flow meters until each loop achieves its calculated GPM (gallons per minute). Keep water supply temperatures between 85Â°F and 120Â°F to prevent damaging hardwood flooring.",
+        technique: "Balance zone manifold circuit loops by adjusting the transparent sight glass flow meters until each loop achieves its calculated GPM (gallons per minute). Keep water supply temperatures between 85°F and 120°F to prevent damaging hardwood flooring.",
         proTip: "Use an infrared thermal camera to scan floor radiant heating loops; you can see the warm water grid through tile and hardwood, instantly finding cold air-locked loops.",
         ytQuery: "https://www.youtube.com/results?search_query=how+in+floor+radiant+heat+works+maintenance"
       },
@@ -2091,7 +2091,7 @@ window.diyData_part3 = [
         timeEst: "1 Hour",
         tools: "Anemometer or tissue paper, aluminum foil tape (mastic tape), screwdriver",
         overview: "Balancing supply registers and sealing leaky ductwork ensures rooms furthest from the furnace receive adequate heating and cooling.",
-        technique: "Locate seasonal damper levers inside trunk duct lines: open upstairs dampers in summer (cool air sinks) and close downstairs slightly; reverse in winter. Seal metal duct seams with UL 181-rated aluminum foil tape or mastic pasteâ€”never use standard vinyl duct tape.",
+        technique: "Locate seasonal damper levers inside trunk duct lines: open upstairs dampers in summer (cool air sinks) and close downstairs slightly; reverse in winter. Seal metal duct seams with UL 181-rated aluminum foil tape or mastic paste—never use standard vinyl duct tape.",
         proTip: "Standard grey vinyl 'duct tape' rots, dries up, and falls off heating ducts within 2 years; always use true UL 181 aluminum foil tape or brush-on mastic.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+balance+hvac+air+ducts+dampers"
       },
@@ -2168,7 +2168,7 @@ window.diyData_part3 = [
         timeEst: "1-2 Hours",
         tools: "Chimney brush, extension rods, drop cloth, ash shovel, metal bucket, HEPA ash vacuum",
         overview: "Open woodburning masonry fireplaces require clean flues, functioning dampers, and sound firebrick to prevent chimney fires.",
-        technique: "Open the metal throat damper fully before lighting a fire. Prime the chimney draft by holding a torch of rolled newspaper up near the damper to reverse cold air downdrafts. Clean ashes only when cold using a covered metal bucketâ€”never a standard household vacuum.",
+        technique: "Open the metal throat damper fully before lighting a fire. Prime the chimney draft by holding a torch of rolled newspaper up near the damper to reverse cold air downdrafts. Clean ashes only when cold using a covered metal bucket—never a standard household vacuum.",
         proTip: "Never store warm fireplace ashes in a cardboard box, paper bag, or plastic trash can; hidden embers can smolder silently for up to 72 hours before igniting a fire.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+safely+clean+and+maintain+a+fireplace"
       },
@@ -2311,7 +2311,7 @@ window.diyData_part3 = [
         timeEst: "2 Hours",
         tools: "Bathroom exhaust fan (CFM rated), foil tape, insulated ductwork, roof/soffit vent cap",
         overview: "Mechanical ventilation exhausts shower moisture and cooking grease out of the home envelope, preventing mold and attic rot.",
-        technique: "Always vent bathroom and kitchen exhaust fans completely to the exterior through an insulated duct and exterior wall/roof capâ€”never vent into the attic. Choose a fan sized to move at least 1 CFM per square foot of bathroom floor area.",
+        technique: "Always vent bathroom and kitchen exhaust fans completely to the exterior through an insulated duct and exterior wall/roof cap—never vent into the attic. Choose a fan sized to move at least 1 CFM per square foot of bathroom floor area.",
         proTip: "Never exhaust a bathroom fan directly into an open attic space; doing so pumps gallons of warm moisture into attic wood, causing hidden wood rot and toxic mold.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+install+bathroom+exhaust+fan+venting"
       },
@@ -2457,7 +2457,7 @@ window.diyData_part3 = [
         timeEst: "1-2 Hours",
         tools: "Stain-blocking shellac primer (BIN), scraper, sandpaper, moisture meter",
         overview: "Troubleshooting paint failures like blistering, peeling, alligatoring, surfactant leaching, and water stain bleed-through restores durable coatings.",
-        technique: "Never paint over water stains or smoke damage with standard latex primerâ€”stains will bleed right through. Seal tannin and water stains with an alcohol-based pigmented shellac primer (Zinsser B-I-N). For blistering paint, scrape to bare substrate, sand edges flush, and let dry thoroughly.",
+        technique: "Never paint over water stains or smoke damage with standard latex primer—stains will bleed right through. Seal tannin and water stains with an alcohol-based pigmented shellac primer (Zinsser B-I-N). For blistering paint, scrape to bare substrate, sand edges flush, and let dry thoroughly.",
         proTip: "Shellac-based primer is the only primer that permanently blocks bleed-through from knots in pine lumber, water stains, and severe smoke soot.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+fix+peeling+blistering+paint+problems"
       },
@@ -2581,7 +2581,7 @@ window.diyData_part3 = [
         timeEst: "1 Hour",
         tools: "Tape measure, lumber calculator, cut list",
         overview: "Lumber is sold in nominal sizes (a 2x4 is actually 1-1/2\" x 3-1/2\") and hardwoods are sold by the 'board foot' (BF = 144 cubic inches).",
-        technique: "Calculate board footage: (Thickness in inches Ã— Width in inches Ã— Length in inches) Ã· 144. Buy rough lumber as 4/4 (1\" thick rough, mills to 3/4\"), 6/4, or 8/4. Add a 15-20% waste factor to account for knots, checks, and sapwood defects.",
+        technique: "Calculate board footage: (Thickness in inches × Width in inches × Length in inches) ÷ 144. Buy rough lumber as 4/4 (1\" thick rough, mills to 3/4\"), 6/4, or 8/4. Add a 15-20% waste factor to account for knots, checks, and sapwood defects.",
         proTip: "Sight down the length of every board at the lumberyard like an arrow; inspect for bow, cup, crook, and twist before loading it into your cart.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+buy+lumber+board+feet+explained"
       },
@@ -2857,7 +2857,7 @@ window.diyData_part3 = [
         tools: "Oil-based or waterborne polyurethane, natural bristle brush, 320-grit sandpaper, tack cloth",
         overview: "Clear protective topcoats (polyurethane, lacquer, varnish) shield wood from water rings, scratches, and household chemicals.",
         technique: "Apply 3 coats of polyurethane. Lightly scuff-sand between cured coats using 320-grit sandpaper to knock down airborne dust nibs, and wipe with a tack cloth before recoating. Never shake a can of polyurethane (which introduces bubbles); stir gently with a stick.",
-        proTip: "Stir polyurethane gently with a paddleâ€”NEVER shake the can; shaking whips millions of microscopic air bubbles into the finish that cure into permanent cloudy blemishes.",
+        proTip: "Stir polyurethane gently with a paddle—NEVER shake the can; shaking whips millions of microscopic air bubbles into the finish that cure into permanent cloudy blemishes.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+apply+polyurethane+without+bubbles"
       },
       {
@@ -2958,7 +2958,7 @@ window.diyData_part3 = [
         timeEst: "2 Hours",
         tools: "MAPP gas or propane torch, bucket of oil or water, emery cloth, magnet",
         overview: "Cold chisels and center punches dull over time. Heating steel to cherry red, quenching, and tempering restores hardened cutting edges without brittleness.",
-        technique: "Heat the tool tip with a torch until cherry red (non-magnetic, ~1500Â°F). Quench the first 1/2-inch in oil or water. Quickly polish the bevel with emery cloth and watch heat colors run from the shank into the tip; when straw-yellow or bronze reaches the tip, quench completely to freeze the temper.",
+        technique: "Heat the tool tip with a torch until cherry red (non-magnetic, ~1500°F). Quench the first 1/2-inch in oil or water. Quickly polish the bevel with emery cloth and watch heat colors run from the shank into the tip; when straw-yellow or bronze reaches the tip, quench completely to freeze the temper.",
         proTip: "Aim for a straw-yellow color at the cutting edge when tempering cold chisels; straw provides razor hardness while leaving the tool shank ductile to absorb hammer blows.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+harden+and+temper+steel+tools"
       },
@@ -3153,7 +3153,7 @@ window.diyData_part4 = [
         timeEst: "1 Hour",
         tools: "Glass thickness gauge, tape measure, glass suction cups",
         overview: "Understanding safety glass types (tempered, laminated, wired, insulated double-pane) ensures building code compliance in bathrooms and doors.",
-        technique: "Building codes require tempered safety glass in all doors, shower enclosures, and windows within 24 inches of a door or within 18 inches of the floor. Remember that tempered glass CANNOT be cut after manufacturingâ€”it must be ordered pre-cut to exact custom dimensions.",
+        technique: "Building codes require tempered safety glass in all doors, shower enclosures, and windows within 24 inches of a door or within 18 inches of the floor. Remember that tempered glass CANNOT be cut after manufacturing—it must be ordered pre-cut to exact custom dimensions.",
         proTip: "Look for the tiny etched acid bug/stamp in the corner of a glass pane; the stamp certifies whether the glass is tempered safety glass.",
         ytQuery: "https://www.youtube.com/results?search_query=tempered+vs+laminated+vs+annealed+glass+explained"
       }
@@ -3169,7 +3169,7 @@ window.diyData_part4 = [
       "Mortar compatibility check: Never use hard modern Type S portland mortar on soft historic brick (pre-1930); the hard mortar will spall and destroy historic bricks during freeze-thaw cycles (use softer Type N or lime mortar).",
       "Brick pre-wetting: Wet porous bricks before laying with a hose; dry porous bricks suck water out of fresh mortar, starving it of the water needed for hydration.",
       "Level and stringline setup: Set corner lead pyramids first and stretch a taut mason's stringline to guide the face and elevation of every course.",
-      "Clean tooling timing: Tool mortar joints when the mortar is 'thumbprint hard'â€”firm enough that your thumb leaves an impression without sticking."
+      "Clean tooling timing: Tool mortar joints when the mortar is 'thumbprint hard'—firm enough that your thumb leaves an impression without sticking."
     ],
     tech30: {
       beginner: "Mixing Type N mortar to peanut butter consistency; buttering brick ends; striking concave joints with a mason's jointer.",
@@ -3320,8 +3320,8 @@ window.diyData_part4 = [
         difficulty: "Intermediate",
         timeEst: "2 Hours",
         tools: "Refractory mortar (pre-mixed hydraulic cement), firebrick, margin trowel, wire brush",
-        overview: "Standard masonry mortar deteriorates under extreme 1000Â°F+ wood fire temperatures. Relining firebox joints requires specialized refractory mortar.",
-        technique: "Rake out cracked joints inside the firebox. Use premixed refractory mortar (rated for 2000Â°F+). Keep joints paper-thin (1/8-inch or less) between firebricks. Allow refractory mortar to cure for 72 hours before building the first small curing fire.",
+        overview: "Standard masonry mortar deteriorates under extreme 1000°F+ wood fire temperatures. Relining firebox joints requires specialized refractory mortar.",
+        technique: "Rake out cracked joints inside the firebox. Use premixed refractory mortar (rated for 2000°F+). Keep joints paper-thin (1/8-inch or less) between firebricks. Allow refractory mortar to cure for 72 hours before building the first small curing fire.",
         proTip: "Never use standard Portland-based mortar inside a fireplace firebox; standard mortar explodes and crumbles when subjected to intense direct wood fire heat.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+repair+firebox+mortar+refractory+cement"
       },
@@ -3343,7 +3343,7 @@ window.diyData_part4 = [
     title: "Working with Concrete",
     subtitle: "Hydraulic Chemistry, Formwork, Slabs, and Masonry Blocks",
     icon: "fa-trowel-bricks",
-    intro: "Concrete does not 'dry'â€”it hardens through an exothermic chemical crystallization called hydration. Building rigid forms, pouring proper water-cement ratios, and proper curing ensures 4000+ PSI strength.",
+    intro: "Concrete does not 'dry'—it hardens through an exothermic chemical crystallization called hydration. Building rigid forms, pouring proper water-cement ratios, and proper curing ensures 4000+ PSI strength.",
     prep40: [
       "Subbase compaction: Slabs crack because of unstable dirt underneath; excavate organic topsoil, lay 4 inches of crushed gravel, and compact thoroughly.",
       "Formwork rigidity: Wet concrete weighs 150 lbs per cubic foot; stake form boards every 2 to 3 feet and nail securely to prevent catastrophic blowouts.",
@@ -3390,7 +3390,7 @@ window.diyData_part4 = [
         timeEst: "30 Mins",
         tools: "Tape measure, volume calculator",
         overview: "Concrete is ordered by the cubic yard (27 cubic feet). Calculating volume accurately prevents having short pours or wasting expensive concrete.",
-        technique: "Formula: (Length in feet Ã— Width in feet Ã— Thickness in feet) Ã· 27 = Cubic Yards. For example, a 10ft Ã— 10ft patio at 4 inches (0.33 ft) thick: (10 Ã— 10 Ã— 0.33) Ã· 27 = 1.22 cubic yards. Always add 10% for spillage and subbase irregularities.",
+        technique: "Formula: (Length in feet × Width in feet × Thickness in feet) ÷ 27 = Cubic Yards. For example, a 10ft × 10ft patio at 4 inches (0.33 ft) thick: (10 × 10 × 0.33) ÷ 27 = 1.22 cubic yards. Always add 10% for spillage and subbase irregularities.",
         proTip: "One 80-pound bag of pre-mixed concrete yields approximately 0.60 cubic feet; it takes 45 eighty-pound bags to equal one full cubic yard.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+calculate+concrete+cubic+yards+and+bags"
       },
@@ -3401,7 +3401,7 @@ window.diyData_part4 = [
         timeEst: "2-4 Hours",
         tools: "Concrete mixer or heavy wheelbarrow, hoe, rubber boots, rubber gloves",
         overview: "Placing and working concrete requires rapid teamwork because the chemical hydration clock begins ticking the second water touches the mix.",
-        technique: "Pour concrete starting at the furthest corner of the forms and work backward toward the mixer. Spread concrete with a concrete come-along or square shovelâ€”never use a garden rake, which segregates coarse gravel from fine cement paste.",
+        technique: "Pour concrete starting at the furthest corner of the forms and work backward toward the mixer. Spread concrete with a concrete come-along or square shovel—never use a garden rake, which segregates coarse gravel from fine cement paste.",
         proTip: "Never add extra water to the mixer just to make concrete easier to dump and rake; every gallon of excess water cuts the slab's final compressive strength drastically.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+mix+and+pour+concrete+wheelbarrow+mixer"
       },
@@ -3434,7 +3434,7 @@ window.diyData_part4 = [
         timeEst: "1-2 Days",
         tools: "Transit / optical level, reinforcing welded wire mesh or #4 rebar, rebar chairs, tamper",
         overview: "Pouring slabs on sloping ground or soft clay soil requires stepped formwork, thickened edge footings, and structural steel reinforcement.",
-        technique: "Dig a thickened perimeter grade beam (12 inches deep Ã— 12 inches wide) around slab edges on problem sites. Support #4 rebar on plastic 'chairs' so steel sits suspended in the middle third of the slab rather than lying flat on the gravel subbase.",
+        technique: "Dig a thickened perimeter grade beam (12 inches deep × 12 inches wide) around slab edges on problem sites. Support #4 rebar on plastic 'chairs' so steel sits suspended in the middle third of the slab rather than lying flat on the gravel subbase.",
         proTip: "Wire mesh or rebar lying flat on the dirt underneath concrete does ZERO structural good; rebar must be elevated on chairs so it cures fully encased in concrete.",
         ytQuery: "https://www.youtube.com/results?search_query=how+to+form+and+pour+a+concrete+slab+on+slope"
       },

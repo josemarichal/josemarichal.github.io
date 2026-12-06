@@ -16,10 +16,7 @@
         .directory-header h1 {
             font-size: 3.2rem;
             margin-bottom: 1rem;
-            color: var(--text-heading);
-            background: linear-gradient(135deg, #ffffff 30%, var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-heading, #0a0a0a);
             line-height: 1.15;
         }
 
@@ -71,10 +68,10 @@
             width: 100%;
             padding: 1rem 1.25rem;
             padding-left: 3rem;
-            background: rgba(255, 255, 255, 0.04);
+            background: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 50px;
-            color: #fff;
+            color: var(--text-main, #0a0a0a);
             font-family: var(--font-body);
             font-size: 1.05rem;
             outline: none;
@@ -83,7 +80,7 @@
 
         .search-input:focus {
             border-color: var(--accent-color);
-            background: rgba(255, 255, 255, 0.08);
+            background: #ffffff;
             box-shadow: var(--glow-orange);
         }
 
