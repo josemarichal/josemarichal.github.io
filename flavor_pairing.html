@@ -408,39 +408,187 @@
             letter-spacing: 0.06em;
         }
 
+        .goal-selector-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0 0.35rem;
+        }
+
         .spectrum-wrap {
             position: relative;
-            margin: 1rem 0 0.6rem;
-            padding-top: 1.4rem;
-            padding-bottom: 1.8rem;
+            margin: 0.5rem 0 0.5rem;
+            padding-top: 1.65rem;
+            padding-bottom: 0.35rem;
         }
 
         .spectrum-bar {
-            height: 12px;
+            height: 14px;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--asian-color) 0%, #94a3b8 45%, var(--western-color) 100%);
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.32) 0%, rgba(148, 163, 184, 0.24) 45%, rgba(251, 191, 36, 0.34) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             position: relative;
+        }
+
+        .spectrum-sparse-zone {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 10%;
+            border-radius: 999px 0 0 999px;
+            background: repeating-linear-gradient(45deg, rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.28) 4px, rgba(15, 23, 42, 0.55) 4px, rgba(15, 23, 42, 0.55) 8px);
+            border-right: 1px dashed rgba(226, 232, 240, 0.45);
+        }
+
+        .spectrum-target-band {
+            position: absolute;
+            top: -3px;
+            bottom: -3px;
+            border-radius: 6px;
+            background: rgba(52, 211, 153, 0.22);
+            border: 1.5px solid rgba(52, 211, 153, 0.85);
+            transition: left 0.25s ease, width 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            pointer-events: none;
+        }
+
+        .spectrum-target-tick {
+            position: absolute;
+            top: -9px;
+            bottom: -7px;
+            width: 2px;
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+            transform: translateX(-50%);
+            transition: left 0.25s ease;
+            pointer-events: none;
+        }
+
+        .spectrum-target-label {
+            position: absolute;
+            top: -1.45rem;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: left 0.25s ease;
+            pointer-events: none;
+        }
+
+        .spectrum-ghost-marker {
+            position: absolute;
+            top: 50%;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.25);
+            border: 2px dashed #fb923c;
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease;
+            pointer-events: none;
+            z-index: 2;
         }
 
         .spectrum-marker {
             position: absolute;
             top: 50%;
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
             border-radius: 50%;
             background: #ffffff;
             border: 3px solid var(--primary);
             transform: translate(-50%, -50%);
             box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
             transition: left 0.3s ease;
+            z-index: 3;
         }
 
         .spectrum-anchors {
             display: flex;
             justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            gap: 0.35rem;
+        }
+
+        .readiness-banner {
+            margin-top: 0.85rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.62);
+            border: 1px solid var(--glass-border);
+            border-left: 3px solid var(--emerald);
+            font-size: 0.83rem;
+            line-height: 1.45;
+            color: #f1f5f9;
+        }
+
+        .submeters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .submeters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .submeter-card {
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.65rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .submeter-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.35rem;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .submeter-val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .submeter-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            overflow: hidden;
+        }
+
+        .submeter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .submeter-note {
             font-size: 0.73rem;
             color: var(--text-muted);
-            margin-top: 0.45rem;
+            line-height: 1.35;
         }
 
         .driver-callout {
@@ -1253,19 +1401,71 @@
                         <strong>What Nₛ(R) measures:</strong> For every pair of ingredients in your bowl, this counts how many aroma compounds they share, then takes the average. Higher scores signal chemically overlapping, blended flavors; lower scores signal contrasting, separate flavor notes.
                     </div>
 
+                    <div class="goal-selector-row" id="goalTargetBar">
+                        <span class="ns-label">Target Style:</span>
+                        <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                            <button type="button" class="btn-pill" id="btnGoalContrast" onclick="setTargetStyle('contrast')">Contrast (2.8–8.0)</button>
+                            <button type="button" class="btn-pill active" id="btnGoalBalanced" onclick="setTargetStyle('balanced')">Balanced (4.9–12.7)</button>
+                            <button type="button" class="btn-pill" id="btnGoalConvergent" onclick="setTargetStyle('convergent')">Convergent (5.6–15.0)</button>
+                        </div>
+                    </div>
+
                     <div class="spectrum-wrap">
                         <div class="spectrum-bar">
-                            <div class="spectrum-marker" id="spectrumMarker" style="left:50%;" title="Your Dish Position"></div>
+                            <div class="spectrum-sparse-zone" title="Sparse Chemistry Zone (Nₛ < 2.0): typical of mild structural staples with few documented aroma molecules"></div>
+                            <div class="spectrum-target-band" id="spectrumTargetBand"></div>
+                            <div class="spectrum-target-tick" id="spectrumTargetTick"></div>
+                            <div class="spectrum-target-label" id="spectrumTargetLabel">Median 8.3</div>
+                            <div class="spectrum-ghost-marker" id="spectrumMaillardMarker" hidden title="Estimated shift from high-heat roasting/searing (Maillard browning)"></div>
+                            <div class="spectrum-marker" id="spectrumMarker" style="left:50%;" title="Your Dish Raw Nₛ(R)"></div>
                         </div>
                         <div class="spectrum-anchors">
-                            <span>Contrast (East Asian ~6.2)</span>
-                            <span>Med / Latin (~9.6–9.8)</span>
-                            <span>Convergence (N. American ~11.6+)</span>
+                            <span>0 (Sparse &lt;2)</span>
+                            <span>5.1 East Asian</span>
+                            <span>8.3–9.3 Med / Western</span>
+                            <span>15–20+ High Blend</span>
                         </div>
                     </div>
 
                     <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">
-                        Note from Ahn et al. (2011): <strong>Southern European</strong> (Z = -2.56) and <strong>East Asian</strong> (Z = -3.12) cuisines both avoid high compound sharing, whereas North American (Z = +41.56) and Western European (Z = +7.45) converge.
+                        Shaded zone marks where the middle 50% of real recipes in your target style sit (vertical tick = empirical median across 56,498 recipes). The bar measures culinary style, not quality.
+                    </div>
+
+                    <div class="readiness-banner" id="readinessDiagnosis" aria-live="polite">Add 2 or more ingredients to evaluate chemistry fit, balance, and recipe precedent.</div>
+
+                    <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0.55rem; line-height:1.4;">Because shared aroma chemistry alone doesn't make a complete dish, we track chemistry fit, culinary balance, and real-world recipe precedent side by side.</p>
+
+                    <div class="submeters-grid">
+                        <div class="submeter-card">
+                            <div class="submeter-head">
+                                <span>Style Fit</span>
+                                <span class="submeter-val" id="meterStyleVal">—</span>
+                            </div>
+                            <div class="submeter-track">
+                                <div class="submeter-fill" id="meterStyleBar" style="width:0%; background:var(--emerald);"></div>
+                            </div>
+                            <div class="submeter-note" id="meterStyleNote">Add 2+ ingredients</div>
+                        </div>
+                        <div class="submeter-card">
+                            <div class="submeter-head">
+                                <span>Kitchen Balance</span>
+                                <span class="submeter-val" id="meterBalanceVal">0%</span>
+                            </div>
+                            <div class="submeter-track">
+                                <div class="submeter-fill" id="meterBalanceBar" style="width:0%; background:var(--western-color);"></div>
+                            </div>
+                            <div class="submeter-note" id="meterBalanceNote">Core role coverage</div>
+                        </div>
+                        <div class="submeter-card">
+                            <div class="submeter-head">
+                                <span>Recipe Precedent</span>
+                                <span class="submeter-val" id="meterPrecedentVal">—</span>
+                            </div>
+                            <div class="submeter-track">
+                                <div class="submeter-fill" id="meterPrecedentBar" style="width:0%; background:var(--asian-color);"></div>
+                            </div>
+                            <div class="submeter-note" id="meterPrecedentNote">56,498-recipe pairs</div>
+                        </div>
                     </div>
 
                     <div class="driver-callout" id="driverCallout">
@@ -1821,12 +2021,20 @@
             African: 'African'
         };
 
+        const TARGET_STYLES = {
+            contrast: { label: 'Contrast (East Asian)', low: 2.8, median: 5.1, high: 8.0, color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.2)' },
+            balanced: { label: 'Balanced (Med / Latin)', low: 4.9, median: 8.3, high: 12.7, color: '#34d399', bg: 'rgba(52, 211, 153, 0.2)' },
+            convergent: { label: 'Convergent (Western / N. American)', low: 5.6, median: 9.3, high: 15.0, color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.2)' }
+        };
+
         let AHN = null;
         let ingrBySlug = {};
         let compSets = [];
+        let coocLookup = [];
         let dishBowl = [];
         let searchScope = 'pantry';
         let prepMethod = 'saute';
+        let targetStyle = 'balanced';
         let recMode = 'harmonize';
         let surprisingOnly = true;
         let pivotTarget = 'EastAsian';
@@ -2154,6 +2362,19 @@
             renderKitchen();
         }
 
+        function nsToPct(val) {
+            return Math.max(1, Math.min(99, (val / 20) * 100));
+        }
+
+        function setTargetStyle(style) {
+            if (!TARGET_STYLES[style]) return;
+            targetStyle = style;
+            document.getElementById('btnGoalContrast').classList.toggle('active', style === 'contrast');
+            document.getElementById('btnGoalBalanced').classList.toggle('active', style === 'balanced');
+            document.getElementById('btnGoalConvergent').classList.toggle('active', style === 'convergent');
+            renderKitchen();
+        }
+
         function setPrepMethod(method) {
             prepMethod = method;
             ['raw', 'saute', 'roast', 'braise'].forEach(m => {
@@ -2161,6 +2382,36 @@
                 document.getElementById(`prep${cap}`).classList.toggle('active', m === method);
             });
             document.getElementById('prepNoteBox').innerHTML = PREP_NOTES[method];
+            if (AHN) renderKitchen();
+        }
+
+        function computeBowlDiagnostics(idxs) {
+            const sparseCount = idxs.filter(i => AHN.ingredients[i].compIds.length <= 5).length;
+            const isSparse = idxs.length >= 2 && (sparseCount / idxs.length) >= 0.5;
+
+            const covered = new Set();
+            idxs.forEach(idx => (AHN.ingredients[idx].roles || []).forEach(r => covered.add(r)));
+            const coreRoles = ['aromatic', 'fat', 'acid', 'umami'];
+            const structRoles = ['protein', 'base', 'heat', 'herb_spice'];
+            const missingCore = coreRoles.filter(r => !covered.has(r));
+            const coreCov = coreRoles.length - missingCore.length;
+            const structCov = Math.min(2, structRoles.filter(r => covered.has(r)).length);
+            const balancePct = idxs.length > 0 ? Math.round((coreCov * 20) + (structCov * 10)) : 0;
+
+            let pairs = 0;
+            let provenPairs = 0;
+            for (let i = 0; i < idxs.length; i++) {
+                for (let j = i + 1; j < idxs.length; j++) {
+                    pairs++;
+                    const e1 = coocLookup[idxs[i]] ? coocLookup[idxs[i]].get(idxs[j]) : null;
+                    const e2 = coocLookup[idxs[j]] ? coocLookup[idxs[j]].get(idxs[i]) : null;
+                    const bestCnt = Math.max(e1 ? e1.cnt : 0, e2 ? e2.cnt : 0);
+                    if (bestCnt >= 10) provenPairs++;
+                }
+            }
+            const precedentPct = pairs > 0 ? Math.round((provenPairs / pairs) * 100) : 0;
+
+            return { sparseCount, isSparse, covered, missingCore, balancePct, provenPairs, totalPairs: pairs, precedentPct };
         }
 
         function renderKitchen() {
@@ -2182,30 +2433,154 @@
                 }).join('');
             }
 
-            // Live Ns(R) Score
+            // Live Ns(R) Score, Target Zone, & 2C Diagnostics
             const ns = computeBowlNs(dishBowl);
+            const diag = computeBowlDiagnostics(dishBowl);
+            const t = TARGET_STYLES[targetStyle] || TARGET_STYLES.balanced;
+
             document.getElementById('dishNsValue').textContent = dishBowl.length >= 2 ? ns.toFixed(1) : '—';
+
+            // Target band + tick + label
+            const bandLowPct = nsToPct(t.low);
+            const bandHighPct = nsToPct(t.high);
+            const bandMedPct = nsToPct(t.median);
+            const targetBand = document.getElementById('spectrumTargetBand');
+            targetBand.style.left = `${bandLowPct.toFixed(1)}%`;
+            targetBand.style.width = `${Math.max(2, bandHighPct - bandLowPct).toFixed(1)}%`;
+            targetBand.style.borderColor = t.color;
+            targetBand.style.background = t.bg;
+            document.getElementById('spectrumTargetTick').style.left = `${bandMedPct.toFixed(1)}%`;
+            const targetLabel = document.getElementById('spectrumTargetLabel');
+            targetLabel.style.left = `${bandMedPct.toFixed(1)}%`;
+            targetLabel.textContent = `Median ${t.median}`;
 
             const badge = document.getElementById('dishRegimeBadge');
             const marker = document.getElementById('spectrumMarker');
+            const maillardMarker = document.getElementById('spectrumMaillardMarker');
+
             if (dishBowl.length < 2) {
                 badge.textContent = 'Add 2+ items';
                 badge.style.color = 'var(--text-muted)';
                 marker.style.left = '50%';
+                maillardMarker.hidden = true;
             } else {
-                // Map Ns 2..20 smoothly to 5..95%
-                const pct = Math.max(4, Math.min(96, ((ns - 2) / 16) * 90 + 5));
-                marker.style.left = `${pct}%`;
-                if (ns < 7.5) {
-                    badge.textContent = 'High Contrast (East Asian Pattern)';
+                marker.style.left = `${nsToPct(ns).toFixed(1)}%`;
+                if (prepMethod === 'roast' && !diag.isSparse) {
+                    maillardMarker.hidden = false;
+                    maillardMarker.style.left = `${nsToPct(ns + 2.5).toFixed(1)}%`;
+                } else {
+                    maillardMarker.hidden = true;
+                }
+
+                if (diag.isSparse) {
+                    badge.textContent = 'Mild / Structural Base (Sparse Data)';
+                    badge.style.color = '#f59e0b';
+                } else if (ns < 2.0) {
+                    badge.textContent = 'Ultra-Low Overlap (< 2.0)';
+                    badge.style.color = 'var(--asian-color)';
+                } else if (ns < 7.5) {
+                    badge.textContent = 'Contrast Zone (East Asian Pattern)';
                     badge.style.color = 'var(--asian-color)';
                 } else if (ns < 10.5) {
-                    badge.textContent = 'Balanced / Mediterranean Zone';
+                    badge.textContent = 'Balanced Zone (Med / Latin)';
                     badge.style.color = 'var(--emerald)';
                 } else {
-                    badge.textContent = 'High Convergence (Western Pattern)';
+                    badge.textContent = 'Convergent Zone (Western Pattern)';
                     badge.style.color = 'var(--western-color)';
                 }
+            }
+
+            // Sub-Meter 1: Style Fit
+            const styleVal = document.getElementById('meterStyleVal');
+            const styleBar = document.getElementById('meterStyleBar');
+            const styleNote = document.getElementById('meterStyleNote');
+            if (dishBowl.length < 2) {
+                styleVal.textContent = '—';
+                styleBar.style.width = '0%';
+                styleNote.textContent = 'Add 2+ ingredients';
+            } else if (diag.isSparse) {
+                styleVal.textContent = 'Low Data';
+                styleBar.style.width = '20%';
+                styleBar.style.background = '#f59e0b';
+                styleNote.textContent = `${diag.sparseCount}/${dishBowl.length} items have ≤5 documented compounds in Ahn et al.`;
+            } else {
+                const roastSuffix = prepMethod === 'roast' ? ' · Roast/sear adds Maillard overlap' : '';
+                if (ns >= t.low && ns <= t.high) {
+                    styleVal.textContent = 'In Band';
+                    styleBar.style.width = '100%';
+                    styleBar.style.background = '#34d399';
+                    styleNote.textContent = `Within ${t.low}–${t.high} (median ${t.median})${roastSuffix}`;
+                } else if (ns < t.low) {
+                    styleVal.textContent = 'Below';
+                    styleBar.style.width = `${Math.max(15, Math.round((ns / t.low) * 75))}%`;
+                    styleBar.style.background = '#38bdf8';
+                    styleNote.textContent = `${(t.low - ns).toFixed(1)} below ${t.low}–${t.high} band${roastSuffix}`;
+                } else {
+                    styleVal.textContent = 'Above';
+                    styleBar.style.width = `${Math.max(25, Math.round(Math.max(0.25, 1 - (ns - t.high) / 20) * 85))}%`;
+                    styleBar.style.background = '#fbbf24';
+                    styleNote.textContent = `${(ns - t.high).toFixed(1)} above ${t.low}–${t.high} band${roastSuffix}`;
+                }
+            }
+
+            // Sub-Meter 2: Kitchen Balance
+            const balVal = document.getElementById('meterBalanceVal');
+            const balBar = document.getElementById('meterBalanceBar');
+            const balNote = document.getElementById('meterBalanceNote');
+            balVal.textContent = `${diag.balancePct}%`;
+            balBar.style.width = `${diag.balancePct}%`;
+            balBar.style.background = diag.balancePct >= 70 ? '#34d399' : (diag.balancePct >= 40 ? '#f59e0b' : '#f43f5e');
+            if (dishBowl.length === 0) {
+                balNote.textContent = 'Core role coverage';
+            } else if (diag.missingCore.length === 0) {
+                balNote.textContent = 'Covers aromatic, fat, acid, and umami';
+            } else {
+                balNote.textContent = `Missing: ${diag.missingCore.slice(0, 2).map(r => ROLE_LABELS[r].split(' / ')[0]).join(', ')}`;
+            }
+
+            // Sub-Meter 3: Recipe Precedent
+            const precVal = document.getElementById('meterPrecedentVal');
+            const precBar = document.getElementById('meterPrecedentBar');
+            const precNote = document.getElementById('meterPrecedentNote');
+            if (dishBowl.length < 2) {
+                precVal.textContent = '—';
+                precBar.style.width = '0%';
+                precNote.textContent = '56,498-recipe pairs';
+            } else {
+                precVal.textContent = `${diag.precedentPct}%`;
+                precBar.style.width = `${Math.max(8, diag.precedentPct)}%`;
+                precBar.style.background = diag.precedentPct >= 65 ? '#34d399' : (diag.precedentPct >= 30 ? '#38bdf8' : '#bb86fc');
+                precNote.textContent = `${diag.provenPairs}/${diag.totalPairs} proven pairs${diag.precedentPct < 30 ? ' (experimental / novel)' : ''}`;
+            }
+
+            // Hybrid Readiness Diagnosis Banner
+            const diagBanner = document.getElementById('readinessDiagnosis');
+            if (dishBowl.length < 2) {
+                diagBanner.textContent = 'Add 2 or more ingredients to evaluate chemistry fit, balance, and recipe precedent.';
+                diagBanner.style.borderLeftColor = 'var(--glass-border)';
+            } else {
+                const parts = [];
+                if (diag.isSparse) {
+                    parts.push('Sparse chemistry data: most of these staples have ≤5 documented aroma compounds, so the low Nₛ score understates their culinary fit.');
+                } else if (ns >= t.low && ns <= t.high) {
+                    parts.push(`In the ${t.label} sweet spot.`);
+                } else if (ns < t.low) {
+                    parts.push(`Below your ${t.label} band (${t.low}–${t.high}); try higher-overlap aromas or roast/sear browning.`);
+                } else {
+                    parts.push(`Above your ${t.label} band (${t.low}–${t.high}); add bright, low-overlap ingredients to open contrast.`);
+                }
+
+                if (diag.missingCore.length > 0) {
+                    parts.push(`Missing ${diag.missingCore.slice(0, 2).map(r => ROLE_LABELS[r].split(' / ')[0].toLowerCase()).join(' & ')}.`);
+                }
+                if (diag.precedentPct < 30) {
+                    parts.push('Rare combination across the 56,498-recipe corpus (novel pairing).');
+                } else if (!diag.isSparse && diag.missingCore.length === 0) {
+                    parts.push('Strong kitchen balance and solid recipe precedent.');
+                }
+
+                diagBanner.textContent = parts.join(' ');
+                diagBanner.style.borderLeftColor = (diag.isSparse || diag.missingCore.length >= 2) ? '#f59e0b' : ((ns >= t.low && ns <= t.high && diag.missingCore.length <= 1) ? '#34d399' : '#38bdf8');
             }
 
             // Biggest Chemistry Driver Callout
@@ -2962,6 +3337,11 @@
                 compSets = AHN.ingredients.map(ing => {
                     ingrBySlug[ing.id] = ing;
                     return new Set(ing.compIds);
+                });
+                coocLookup = AHN.ingredients.map(ing => {
+                    const m = new Map();
+                    for (const [pIdx, cnt, lift] of (ing.cooc || [])) m.set(pIdx, { cnt, lift });
+                    return m;
                 });
 
                 banner.hidden = true;
