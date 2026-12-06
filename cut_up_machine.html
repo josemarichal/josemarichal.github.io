@@ -186,6 +186,203 @@
       gap: 1.35rem;
     }
 
+    /* --- Narrative Creativity Guide --- */
+    .creative-guide {
+      background: rgba(33, 31, 27, 0.96);
+      border: 1px solid var(--desk-panel-border);
+      border-left: 4px solid var(--ochre);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .creative-guide-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.85rem 1.15rem;
+      background: #1a1815;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.14s ease;
+    }
+
+    .creative-guide[open] .creative-guide-summary {
+      border-bottom-color: var(--desk-panel-border);
+    }
+
+    .creative-guide-summary:hover {
+      background: #23201b;
+    }
+
+    .creative-guide-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-summary-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.03em;
+      color: var(--paper-cream);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .guide-summary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(212, 162, 83, 0.15);
+      color: var(--ochre);
+      border: 1px solid rgba(212, 162, 83, 0.45);
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .guide-toggle-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .creative-guide[open] .guide-toggle-hint::before {
+      content: "▾ Collapse Guide";
+    }
+
+    .creative-guide:not([open]) .guide-toggle-hint::before {
+      content: "▸ Open Narrative Guide";
+    }
+
+    .creative-guide-body {
+      padding: 1.15rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .guide-prose {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      line-height: 1.62;
+      color: #e8e1d1;
+      max-width: 960px;
+      margin: 0;
+    }
+
+    .guide-prose strong {
+      color: var(--paper-cream);
+    }
+
+    .guide-golden-rule {
+      background: rgba(184, 41, 36, 0.1);
+      border-left: 3px solid var(--crimson);
+      border-top: 1px solid rgba(184, 41, 36, 0.25);
+      border-right: 1px solid rgba(184, 41, 36, 0.25);
+      border-bottom: 1px solid rgba(184, 41, 36, 0.25);
+      padding: 0.85rem 1.05rem;
+      border-radius: 3px;
+      font-family: var(--font-serif);
+      font-size: 0.99rem;
+      line-height: 1.58;
+      color: #efe8d8;
+      max-width: 960px;
+    }
+
+    .guide-golden-rule strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f08a85;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .rituals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .ritual-card {
+      background: #191714;
+      border: 1px solid var(--desk-panel-border);
+      border-radius: 3px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .ritual-card:hover {
+      border-color: rgba(212, 162, 83, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .ritual-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ochre);
+      margin-bottom: 0.3rem;
+    }
+
+    .ritual-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--paper-cream);
+      margin: 0 0 0.45rem;
+      line-height: 1.25;
+    }
+
+    .ritual-copy {
+      font-family: var(--font-serif);
+      font-size: 0.93rem;
+      line-height: 1.52;
+      color: #c8c0af;
+      margin: 0;
+    }
+
+    .ritual-copy strong {
+      color: #efeadd;
+    }
+
+    .ritual-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #322d25;
+    }
+
+    .ritual-btn {
+      background: #2b261f;
+      color: var(--ochre);
+      border: 1px solid rgba(212, 162, 83, 0.45);
+      border-radius: 3px;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ritual-btn:hover {
+      background: var(--ochre);
+      color: #171512;
+      border-color: var(--ochre);
+    }
+
     /* --- Classic Collisions Strip --- */
     .collisions-bar {
       background: rgba(33, 31, 27, 0.92);
@@ -1046,6 +1243,7 @@
       }
 
       .topbar,
+      .creative-guide,
       .collisions-bar,
       .sources-grid,
       .rig-panel,
@@ -1121,6 +1319,84 @@
   </header>
 
   <main class="studio-shell">
+    <!-- Narrative Creativity Guide -->
+    <details class="creative-guide" open>
+      <summary class="creative-guide-summary">
+        <span class="guide-summary-title">
+          <span>How to Cut Into the Present &mdash; A Narrative Guide to Sparking Creativity</span>
+          <span class="guide-summary-badge">Creative Practice</span>
+        </span>
+        <span class="guide-toggle-hint" aria-hidden="true"></span>
+      </summary>
+      <div class="creative-guide-body">
+        <p class="guide-prose">
+          Linear writing keeps us trapped on pre-recorded rails. When you sit down to draft an essay, poem, song, or scene from scratch, your internal editor reaches for the same worn grammar, predictable transitions, and safe habits. William S. Burroughs and Brion Gysin developed the cut-up not to replace the writer with a slot machine, but to <strong>derail the internal censor</strong>: when you slice two incompatible texts together, your mind instinctively leaps across the cut seam to build a bridge neither source contained on its own. That electric third connection is what they called <em>The Third Mind</em>.
+        </p>
+
+        <div class="guide-golden-rule">
+          <strong>The Golden Rule: Pan for Gold, Don't Expect a Finished Page</strong>
+          Burroughs, Gysin, David Bowie, and Thom Yorke never treated raw cut-up output as finished prose. Instead, read quickly down the scrambled slips like a prospector scanning gravel in a pan. Ninety percent of a cut will read like static&mdash;let it pass. Wait for the <em>one startling verb-noun collision</em>, <em>one uncanny metaphor</em>, or <em>one sideways rhythm</em> to jump off the desk. Pin that strip (<strong>&#128204;</strong>) or star it (<strong>&#9733;</strong>), sweep the rest aside, and write around the sparks.
+        </div>
+
+        <div class="rituals-grid">
+          <article class="ritual-card">
+            <div>
+              <div class="ritual-num">01 &middot; Break Writer's Block</div>
+              <h3 class="ritual-title">Draft &times; Stranger Fold-In</h3>
+              <p class="ritual-copy">Paste a paragraph you're stuck on into <strong>Source A</strong> and load a completely unrelated voice (a 1922 poem, a control memo, a noir dispatch) into <strong>Source B</strong>. Switch to <strong>Fold-In</strong> and drag the <strong>Fold Position</strong> slider slowly across <code>35%&ndash;65%</code> until a stalled sentence snaps sideways into a surprise turn.</p>
+            </div>
+            <div class="ritual-foot">
+              <button type="button" class="ritual-btn" data-ritual="foldin">Try Fold-In Setup &rarr;</button>
+            </div>
+          </article>
+
+          <article class="ritual-card">
+            <div>
+              <div class="ritual-num">02 &middot; Sculpt by Subtraction</div>
+              <h3 class="ritual-title">Pin &amp; Re-Cut</h3>
+              <p class="ritual-copy">Set <strong>Phrase Scissors</strong> to <em>Burroughsian (3&ndash;7 words)</em> and press <code>Ctrl+Enter</code> three or four times in a row. Whenever a single slip catches your ear, tap <strong>&#128204;</strong> to lock it down with masking tape; every subsequent cut reshuffles only the unlocked scraps around your anchors until a scene or poem emerges.</p>
+            </div>
+            <div class="ritual-foot">
+              <button type="button" class="ritual-btn" data-ritual="phrase">Try Pin &amp; Re-Cut &rarr;</button>
+            </div>
+          </article>
+
+          <article class="ritual-card">
+            <div>
+              <div class="ritual-num">03 &middot; Disrupt Analytical Prose</div>
+              <h3 class="ritual-title">Radio Interference</h3>
+              <p class="ritual-copy">Drop your own lecture notes, essay draft, or research argument into <strong>Source A</strong> and pair it with poetry or pulp fiction in <strong>Source B</strong>. Run <strong>Tape Splice-In</strong> at <code>25%&ndash;35%</code> density so your backbone holds steady while alien imagery breaks through like shortwave static, exposing metaphors linear outlining hides.</p>
+            </div>
+            <div class="ritual-foot">
+              <button type="button" class="ritual-btn" data-ritual="tape">Try Tape Intrusion &rarr;</button>
+            </div>
+          </article>
+
+          <article class="ritual-card">
+            <div>
+              <div class="ritual-num">04 &middot; The Songwriter's Harvest</div>
+              <h3 class="ritual-title">Hat &rarr; Manuscript Rewrite</h3>
+              <p class="ritual-copy">Following Tristan Tzara, Bowie's <em>Diamond Dogs</em> notebooks, and Radiohead's <em>Kid A</em> hat draws: run <strong>Dadaist Hat</strong>, star (<strong>&#9733;</strong>) five or six vivid fragments into the Scrapbook, or switch straight to <strong>Manuscript View</strong> and rewrite aggressively by hand&mdash;keeping the accidental sparks while restoring cadence.</p>
+            </div>
+            <div class="ritual-foot">
+              <button type="button" class="ritual-btn" data-ritual="dada">Try Dadaist Harvest &rarr;</button>
+            </div>
+          </article>
+
+          <article class="ritual-card">
+            <div>
+              <div class="ritual-num">05 &middot; The Second-Generation Echo</div>
+              <h3 class="ritual-title">Recursive Cut-Up</h3>
+              <p class="ritual-copy">First-generation cuts still sound faintly like their parent sentences. When a rough assembly starts humming, click <strong>Save to Scrapbook</strong>, open your drawer, and hit <strong>Load &rarr; Source A</strong> to slice your own cut-up a second time against a brand-new <strong>Source B</strong>. That recursive fold is where genuinely strange imagery surfaces.</p>
+            </div>
+            <div class="ritual-foot">
+              <button type="button" class="ritual-btn" data-ritual="scrapbook">Open Scrapbook &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </details>
+
     <!-- Classic Collisions Presets & Source Count -->
     <section class="collisions-bar" aria-label="Classic paired presets">
       <div class="collisions-left">
@@ -1259,6 +1535,14 @@
 
       <h3>4. Dadaist Hat (Tristan Tzara, 1920) &amp; Recursive Generation</h3>
       <p>Tzara's newspaper-and-bag word lottery breaks syntax down to individual words drawn without replacement. Once you find strong mutations, save them to the <strong>Scrapbook</strong> and click <strong>Load &rarr; Source A</strong> to run second- and third-generation recursive cut-ups.</p>
+
+      <h3>Four Studio Habits for Reading a Cut-Up</h3>
+      <ol>
+        <li><strong>Read aloud for cadence:</strong> Your ear catches accidental music, rhythm, and slant rhyme faster than your silent critical eye.</li>
+        <li><strong>Follow the surprise, not the grammar:</strong> One startled juxtaposition is worth fifty coherent clichés; let static fall away.</li>
+        <li><strong>Edit ruthlessly in Manuscript view:</strong> Chance is your collaborator, not your boss&mdash;trim, rearrange, bridge, and rewrite freely.</li>
+        <li><strong>Feed strong accidents back into Source A:</strong> Treat the Scrapbook as a seed bank for multi-generation mutations.</li>
+      </ol>
 
       <p style="font-family: var(--font-mono); font-size: 0.78rem; margin-top: 1rem;">Shortcuts: <strong>Ctrl + Enter</strong> or <strong>Alt + C</strong> triggers a fresh cut.</p>
     </div>
@@ -2719,6 +3003,59 @@ To fracture the predictive loop, one must interrupt the habitual syntax of the s
       /* =========================================================
          EVENT WIRING
          ========================================================= */
+      function activateMode(modeName, runCut) {
+        state.mode = modeName;
+        els.modeTabs.forEach(t => {
+          const active = t.dataset.mode === state.mode;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderModeControls();
+        if (runCut) executeCut(false);
+      }
+
+      const RITUAL_CONFIG = {
+        foldin: {
+          mode: 'foldin',
+          apply: () => { state.settings.foldPos = 45; },
+          msg: 'Fold-In loaded at 45% crease — try sliding Fold Position as you scan'
+        },
+        phrase: {
+          mode: 'phrase',
+          apply: () => { state.settings.phraseRhythm = 'burroughs'; },
+          msg: 'Phrase Scissors ready — tap 📌 to lock strong lines, then press Ctrl+Enter'
+        },
+        tape: {
+          mode: 'tape',
+          apply: () => { state.settings.tapeDensity = 30; },
+          msg: 'Tape Splice-In active at 30% intrusion — Source A backbone preserved'
+        },
+        dada: {
+          mode: 'dada',
+          apply: () => { state.settings.dadaFormat = 'lines'; },
+          msg: 'Dadaist Hat drawn — star ★ strange sparks, then polish in Manuscript'
+        }
+      };
+
+      document.querySelectorAll('.ritual-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.ritual;
+          if (key === 'scrapbook') {
+            toggleScrapbookDrawer(true);
+            return;
+          }
+          const cfg = RITUAL_CONFIG[key];
+          if (!cfg) return;
+          cfg.apply();
+          activateMode(cfg.mode, true);
+          const rig = document.querySelector('.rig-panel');
+          if (rig && rig.scrollIntoView) {
+            rig.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          showToast(cfg.msg);
+        });
+      });
+
       document.querySelectorAll('.collision-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           const map = {
@@ -2734,15 +3071,8 @@ To fracture the predictive loop, one must interrupt the habitual syntax of the s
           if (pA && pB) {
             state.sources.A = { presetId: pA.id, text: pA.text };
             state.sources.B = { presetId: pB.id, text: pB.text };
-            state.mode = pick[2];
-            els.modeTabs.forEach(t => {
-              const active = t.dataset.mode === state.mode;
-              t.classList.toggle('active', active);
-              t.setAttribute('aria-selected', String(active));
-            });
             renderSources();
-            renderModeControls();
-            executeCut(false);
+            activateMode(pick[2], true);
             showToast('Loaded ' + btn.textContent.trim());
           }
         });
@@ -2763,16 +3093,7 @@ To fracture the predictive loop, one must interrupt the habitual syntax of the s
       });
 
       els.modeTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          state.mode = tab.dataset.mode;
-          els.modeTabs.forEach(t => {
-            const active = t === tab;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          renderModeControls();
-          executeCut(false);
-        });
+        tab.addEventListener('click', () => activateMode(tab.dataset.mode, true));
       });
 
       els.btnCut.addEventListener('click', () => executeCut(false));
