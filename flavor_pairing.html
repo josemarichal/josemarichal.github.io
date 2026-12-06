@@ -4,524 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flavor Network | Cooking Base Pairing</title>
-    <!-- Google Fonts for modern typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
+    <title>Flavor Network Studio | Culinary Science &amp; Food Pairing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #9b51e0;
             --primary-light: #bb86fc;
             --bg-color: #0f172a;
-            --glass-bg: rgba(30, 41, 59, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(30, 41, 59, 0.72);
+            --glass-raised: rgba(15, 23, 42, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.12);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --western-color: #fbbf24;
             --asian-color: #38bdf8;
+            --emerald: #34d399;
+            --violet: #a78bfa;
+            --rose: #fb7185;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--primary-light);
+            outline-offset: 2px;
         }
 
         body {
             background-color: var(--bg-color);
             background-image:
-                radial-gradient(at 0% 0%, rgba(155, 81, 224, 0.2) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(155, 81, 224, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.14) 0px, transparent 50%);
             background-size: cover;
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem;
-            line-height: 1.6;
+            padding: 1.5rem 1.25rem 4rem;
+            line-height: 1.55;
+        }
+
+        .studio-shell {
+            max-width: 1180px;
+            margin: 0 auto;
         }
 
         header {
             text-align: center;
-            max-width: 800px;
-            margin-bottom: 3rem;
-            animation: fadeInDown 1s ease-out;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--primary-light), #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .info-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 1.5rem;
-            font-size: 0.95rem;
-            text-align: left;
-            color: var(--text-muted);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .info-card strong {
-            color: var(--text-main);
-        }
-
-        .app-container {
-            width: 100%;
-            max-width: 1000px;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            animation: fadeIn 1s ease-out 0.3s both;
-        }
-
-        .input-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .input-section label {
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        .custom-select {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        select {
-            appearance: none;
-            width: 100%;
-            padding: 1rem 1.5rem;
-            font-size: 1.1rem;
-            color: var(--text-main);
-            background: var(--glass-bg);
-            border: 2px solid var(--primary);
-            border-radius: 50px;
-            cursor: pointer;
-            outline: none;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(155, 81, 224, 0.2);
-        }
-
-        select:hover,
-        select:focus {
-            box-shadow: 0 6px 20px rgba(155, 81, 224, 0.4);
-            border-color: var(--primary-light);
-        }
-
-        select option {
-            background-color: var(--bg-color);
-            color: white;
-        }
-
-        .custom-select::after {
-            content: '\f107';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            top: 50%;
-            right: 1.5rem;
-            transform: translateY(-50%);
-            color: var(--primary-light);
-            pointer-events: none;
-        }
-
-        .results-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.5s ease;
-        }
-
-        .results-container.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .pairing-column {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pairing-column::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-        }
-
-        .western-col::before {
-            background: linear-gradient(90deg, var(--western-color), #fcd34d);
-        }
-
-        .asian-col::before {
-            background: linear-gradient(90deg, var(--asian-color), #7dd3fc);
-        }
-
-        .col-header {
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .col-header h3 {
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .western-title {
-            color: var(--western-color);
-        }
-
-        .asian-title {
-            color: var(--asian-color);
-        }
-
-        .col-header p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-        }
-
-        .ingredient-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .ingredient-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 1rem;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ingredient-item:hover {
-            transform: translateX(5px);
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .ingredient-icon {
-            font-size: 2rem;
-            line-height: 1;
-            margin-right: 0.5rem;
-        }
-
-        .ingredient-details {
-            flex: 1;
-        }
-
-        .ingredient-name {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .base-composition {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 0.3rem;
-            line-height: 1.2;
-        }
-
-        .shared-compounds {
-            font-size: 0.75rem;
-            color: var(--text-main);
-            opacity: 0.8;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .pill {
-            display: inline-block;
-            font-size: 0.7rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            margin-left: auto;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        /* Visualization Section Styles */
-        .section-divider {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            margin: 4rem 0;
-        }
-
-        .secondary-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .secondary-header h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #fff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .regions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-        }
-
-        .region-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .region-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .region-card-header {
-            padding: 1.5rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* --- Spice Blends Styles --- */
-        .spice-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-            margin-top: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .spice-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .spice-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .spice-card-header {
-            padding: 1.25rem;
-            background: rgba(0, 0, 0, 0.2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .spice-flag {
-            font-size: 2rem;
-            line-height: 1;
-        }
-
-        .spice-title-wrapper {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .spice-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .spice-region {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.6);
-            margin-top: 0.2rem;
-        }
-
-        .spice-ingredients {
-            padding: 1.25rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .spice-ingredient-tag {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            padding: 0.35rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: background 0.2s ease;
-        }
-
-        .spice-ingredient-tag:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
-        }
-
-        .cuisine-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .cuisine-table th {
-            text-align: left;
-            padding: 0.75rem 1.5rem;
-            background: rgba(0, 0, 0, 0.3);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.6);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .cuisine-table td {
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            vertical-align: top;
-            font-size: 0.9rem;
-            color: var(--text-main);
-        }
-
-        .cuisine-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .cuisine-name {
-            font-weight: 600;
-            width: 35%;
-        }
-
-        .cuisine-column-data {
-            font-weight: 300;
-        }
-
-        .cuisine-column-data strong {
-            font-weight: 600;
-            color: #fff;
-        }
-
-        .cuisine-cheat {
-            font-style: italic;
-            opacity: 0.8;
-            font-size: 0.85rem;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .results-container {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .cuisine-table td,
-            .cuisine-table th {
-                padding: 0.75rem 1rem;
-            }
+            margin-bottom: 1.75rem;
         }
 
         .back-link {
             display: inline-block;
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             border-bottom: 1px solid transparent;
             transition: color 0.15s, border-color 0.15s;
         }
@@ -531,515 +82,2466 @@
             border-bottom-color: var(--primary-light);
         }
 
-        a:focus-visible,
-        button:focus-visible,
-        select:focus-visible {
-            outline: 2px solid var(--primary-light);
-            outline-offset: 2px;
+        h1 {
+            font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            background: linear-gradient(135deg, var(--primary-light), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0 auto 1rem;
+        }
+
+        .meta-banner {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.65rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 0.42rem 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .meta-banner strong {
+            color: var(--text-main);
+        }
+
+        .load-banner {
+            margin: 0.85rem auto 0;
+            max-width: 780px;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            font-size: 0.86rem;
+        }
+
+        .load-banner.error {
+            background: rgba(251, 113, 133, 0.12);
+            border-color: rgba(251, 113, 133, 0.4);
+            color: #fecdd3;
+        }
+
+        /* 3-Tab Switcher */
+        .main-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 0.45rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .main-tab-btn {
+            flex: 1;
+            min-width: 190px;
+            padding: 0.78rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .main-tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .main-tab-btn.active {
+            background: linear-gradient(135deg, rgba(155, 81, 224, 0.28), rgba(56, 189, 248, 0.2));
+            border-color: rgba(187, 134, 252, 0.45);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        /* Shared Glass Panels */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.1rem;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel-sub {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-pill:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .btn-pill.active {
+            background: rgba(187, 134, 252, 0.25);
+            border-color: var(--primary-light);
+            color: #ffffff;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            border-color: rgba(187, 134, 252, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-accent:hover {
+            filter: brightness(1.1);
+        }
+
+        /* TAB 1: KITCHEN STUDIO */
+        .kitchen-top-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .kitchen-top-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-add-wrap {
+            position: relative;
+            margin-bottom: 0.9rem;
+        }
+
+        .studio-input {
+            width: 100%;
+            padding: 0.72rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-raised);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #162033;
+            border: 1px solid rgba(187, 134, 252, 0.4);
+            border-radius: 10px;
+            max-height: 260px;
+            overflow-y: auto;
+            z-index: 40;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .autocomplete-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0.55rem 0.9rem;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .autocomplete-item:hover {
+            background: rgba(187, 134, 252, 0.16);
+        }
+
+        .autocomplete-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .bowl-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            min-height: 54px;
+            padding: 0.75rem;
+            border-radius: 12px;
+            background: var(--glass-raised);
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .bowl-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+
+        .cat-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .bowl-chip-name {
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        .bowl-chip-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 0 0.15rem;
+        }
+
+        .bowl-chip-remove:hover {
+            color: var(--rose);
+        }
+
+        /* Live Meter & Balance */
+        .ns-readout-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ns-big {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--western-color);
+            line-height: 1;
+        }
+
+        .ns-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .spectrum-wrap {
+            position: relative;
+            margin: 1rem 0 0.6rem;
+            padding-top: 1.4rem;
+            padding-bottom: 1.8rem;
+        }
+
+        .spectrum-bar {
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--asian-color) 0%, #94a3b8 45%, var(--western-color) 100%);
+            position: relative;
+        }
+
+        .spectrum-marker {
+            position: absolute;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+            transition: left 0.3s ease;
+        }
+
+        .spectrum-anchors {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            margin-top: 0.45rem;
+        }
+
+        .driver-callout {
+            background: rgba(15, 23, 42, 0.55);
+            border-left: 3px solid var(--primary-light);
+            border-radius: 0 8px 8px 0;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.84rem;
+            color: var(--text-main);
+            margin-top: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .role-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.85rem;
+        }
+
+        .role-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.24rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .role-pill.covered {
+            border-color: rgba(52, 211, 153, 0.45);
+            background: rgba(52, 211, 153, 0.14);
+            color: #6ee7b7;
+        }
+
+        .balance-tip {
+            margin-top: 0.65rem;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        .prep-note {
+            margin-top: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            font-size: 0.82rem;
+            color: #bae6fd;
+        }
+
+        /* Recommender Section */
+        .rec-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1rem;
+        }
+
+        .rec-card {
+            background: var(--glass-raised);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .rec-card:hover {
+            border-color: rgba(187, 134, 252, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .rec-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .rec-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .rec-score-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rec-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .rec-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.35rem;
+        }
+
+        /* TAB 2: NETWORK LAB */
+        .lab-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .lab-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bar-chart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .z-bar-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 78px;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .z-track {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .z-zero-line {
+            position: absolute;
+            left: 25%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .z-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            border-radius: 999px;
+        }
+
+        .svg-box {
+            width: 100%;
+            background: var(--glass-raised);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .outlier-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.75rem;
+        }
+
+        .outlier-chip {
+            font-size: 0.74rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .outlier-chip.removed {
+            background: rgba(251, 113, 133, 0.16);
+            border-color: rgba(251, 113, 133, 0.45);
+            color: #fecdd3;
+            text-decoration: line-through;
+        }
+
+        .chi-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        .chi-table th,
+        .chi-table td {
+            text-align: left;
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .chi-table th {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .compound-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 0.5rem;
+            background: var(--glass-raised);
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .comp-pill {
+            font-size: 0.74rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        /* Pyramids */
+        .pyramid-tiers {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pyramid-tier {
+            background: var(--glass-raised);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .pyramid-tier-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        .pyramid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .pyramid-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .bridge-map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .bridge-cluster {
+            background: var(--glass-raised);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        /* TAB 3: ATLAS */
+        .atlas-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .bases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1rem;
+        }
+
+        .base-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .region-card {
+            background: var(--glass-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .region-card-header {
+            padding: 1rem 1.25rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .cuisine-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cuisine-table th {
+            text-align: left;
+            padding: 0.55rem 1rem;
+            background: rgba(0, 0, 0, 0.25);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .cuisine-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+            vertical-align: top;
+        }
+
+        .spice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .spice-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spice-card-header {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .spice-ingredients {
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            flex: 1;
+        }
+
+        .spice-ingredient-tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 18, 0.74);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #131c30;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .venn-counts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .venn-stat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #f8fafc;
+            color: #0f172a;
+            padding: 0.68rem 1.05rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.2s;
+            z-index: 1200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 
 <body>
-
-    <header>
-        <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
-        <h1>Flavor Network</h1>
-        <p class="subtitle">The Culinary Fingerprints of World Cuisines</p>
-
-        <div class="info-card">
-            <p><strong>Ahn et al. (2011)</strong> demonstrated that different culinary traditions use fundamentally
-                different pairing strategies based on the chemical flavor compounds present in ingredients. By
-                evaluating different cultural <strong>Cooking Bases</strong>, we can observe these principles in action:
-                <br><br>
-                <i class="fa-solid fa-earth-americas" style="color:var(--western-color)"></i> <strong>Compound-Sharing
-                    Bases</strong> mirror the <em>Food Pairing Hypothesis</em> favored by Western Cuisines.<br>
-                <i class="fa-solid fa-earth-asia" style="color:var(--asian-color)"></i> <strong>Compound-Avoiding
-                    Bases</strong> mirror the <em>Compound Avoiding Principle</em> typical of East Asian Cuisines.
-            </p>
-        </div>
-    </header>
-
-    <main class="app-container">
-
-        <div class="input-section">
-            <label for="protein-select">Select a Protein to Generate Pairings:</label>
-            <div class="custom-select">
-                <select id="protein-select" aria-label="Select a Protein">
-                    <option value="" disabled selected>-- Choose a Protein --</option>
-                    <option value="beef">Beef</option>
-                    <option value="pork">Pork</option>
-                    <option value="chicken">Chicken</option>
-                    <option value="fish">Fish (Salmon)</option>
-                    <option value="beans">Legumes/Vegetarian</option>
-                </select>
+    <div class="studio-shell">
+        <header>
+            <a href="just_for_fun.html" class="back-link">&larr; Back to Just for Fun</a>
+            <h1>Flavor Network Studio</h1>
+            <p class="subtitle">From Kitchen Alchemy to Network Science: build harmonious or contrasting dishes, stress-test flavor chemistry, and explore 381 culinary ingredients &amp; 1,021 volatile molecules.</p>
+            <div class="meta-banner">
+                <span>Grounded in <strong>Ahn, Ahnert, Bagrow &amp; Barabási (2011)</strong></span>
+                <span>&middot;</span>
+                <span>56,498 Recipes</span>
+                <span>&middot;</span>
+                <a href="https://doi.org/10.1038/srep00196" target="_blank" rel="noopener noreferrer" style="color:var(--asian-color); text-decoration:none;">Scientific Reports 1:196 ↗</a>
             </div>
-        </div>
+            <div class="load-banner" id="loadBanner">Loading Ahn et al. (2011) bipartite dataset...</div>
+        </header>
 
-        <div id="results" class="results-container">
+        <!-- Primary 3-Tab Navigation -->
+        <nav class="main-tabs" role="tablist" aria-label="Flavor Studio Sections">
+            <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="kitchen" onclick="switchTab('kitchen')">
+                🍳 Kitchen Studio
+            </button>
+            <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="network" onclick="switchTab('network')">
+                🧬 Ahn et al. (2011) Network Lab
+            </button>
+            <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="atlas" onclick="switchTab('atlas')">
+                🌍 World Bases &amp; Spices Atlas
+            </button>
+        </nav>
 
-            <div class="pairing-column western-col">
-                <div class="col-header">
-                    <h3 class="western-title"><i class="fa-solid fa-link"></i> Highly Shared Compounds</h3>
-                    <p>Cooking Bases utilizing the <strong>Food Pairing Hypothesis</strong>.</p>
+        <!-- TAB 1: KITCHEN STUDIO -->
+        <section id="tab-kitchen" class="tab-panel active">
+            <div class="kitchen-top-grid">
+                <!-- Left: Dish Bowl Builder -->
+                <div class="glass-panel" style="margin-bottom:0;">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">🍲 Your Dish Bowl</div>
+                            <div class="panel-sub">Combine any 2–10 ingredients from your pantry or the full 381-ingredient network.</div>
+                        </div>
+                        <div style="display:flex; gap:0.4rem;">
+                            <button type="button" class="btn-pill active" id="btnScopePantry" onclick="setSearchScope('pantry')">Pantry (~135)</button>
+                            <button type="button" class="btn-pill" id="btnScopeAll" onclick="setSearchScope('all')">All 381</button>
+                        </div>
+                    </div>
+
+                    <div class="search-add-wrap">
+                        <input type="text" id="ingredientSearch" class="studio-input" placeholder="Add an ingredient (e.g., garlic, butter, soy sauce, coffee, lemon)..." autocomplete="off" aria-label="Search ingredients to add to Dish Bowl">
+                        <div class="autocomplete-list" id="autocompleteList" hidden></div>
+                    </div>
+
+                    <div class="preset-row">
+                        <span style="font-size:0.75rem; color:var(--text-muted); align-self:center; margin-right:0.2rem;">Presets:</span>
+                        <button type="button" class="btn-pill" onclick="loadPreset('mirepoix')">🥩 Classic Beef + Mirepoix</button>
+                        <button type="button" class="btn-pill" onclick="loadPreset('sichuan')">🥟 Sichuan Ginger Pork</button>
+                        <button type="button" class="btn-pill" onclick="loadPreset('med')">🍤 Mediterranean Shrimp</button>
+                        <button type="button" class="btn-pill" onclick="loadPreset('coffee')">☕ Coffee + Beef</button>
+                        <button type="button" class="btn-pill" onclick="loadPreset('choco')">🧀 Cocoa + Blue Cheese</button>
+                    </div>
+
+                    <div class="bowl-chips" id="bowlChips" aria-live="polite"></div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            <button type="button" class="btn-pill" id="prepRaw" onclick="setPrepMethod('raw')">🥗 Raw</button>
+                            <button type="button" class="btn-pill active" id="prepSaute" onclick="setPrepMethod('saute')">🍳 Sauté</button>
+                            <button type="button" class="btn-pill" id="prepRoast" onclick="setPrepMethod('roast')">🔥 Roast / Sear</button>
+                            <button type="button" class="btn-pill" id="prepBraise" onclick="setPrepMethod('braise')">🍲 Braise / Ferment</button>
+                        </div>
+                        <div style="display:flex; gap:0.5rem;">
+                            <button type="button" class="btn-pill" onclick="clearBowl()">Clear</button>
+                            <button type="button" class="btn-pill btn-accent" onclick="copyPrepNote()">📋 Copy Prep Note</button>
+                        </div>
+                    </div>
+
+                    <div class="prep-note" id="prepNoteBox"></div>
                 </div>
-                <ul id="western-list" class="ingredient-list">
-                    <!-- Dynamic content -->
-                </ul>
-            </div>
 
-            <div class="pairing-column asian-col">
-                <div class="col-header">
-                    <h3 class="asian-title"><i class="fa-solid fa-link-slash"></i> Avoided Compounds</h3>
-                    <p>Cooking Bases utilizing the <strong>Compound Avoiding Principle</strong>.</p>
+                <!-- Right: Live Chemistry & Balance Meter -->
+                <div class="glass-panel" style="margin-bottom:0;">
+                    <div class="ns-readout-row">
+                        <div>
+                            <div class="ns-label">Mean Pairwise Shared Compounds Nₛ(R)</div>
+                            <div class="ns-big" id="dishNsValue">0.0</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="ns-label">Pairing Regime</div>
+                            <div id="dishRegimeBadge" style="font-weight:700; font-size:0.98rem; color:var(--emerald);">Neutral</div>
+                        </div>
+                    </div>
+
+                    <div class="spectrum-wrap">
+                        <div class="spectrum-bar">
+                            <div class="spectrum-marker" id="spectrumMarker" style="left:50%;" title="Your Dish Position"></div>
+                        </div>
+                        <div class="spectrum-anchors">
+                            <span>Contrast (East Asian ~6.2)</span>
+                            <span>Med / Latin (~9.6–9.8)</span>
+                            <span>Convergence (N. American ~11.6+)</span>
+                        </div>
+                    </div>
+
+                    <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">
+                        Note from Ahn et al. (2011): <strong>Southern European</strong> (Z = -2.56) and <strong>East Asian</strong> (Z = -3.12) cuisines both avoid high compound sharing, whereas North American (Z = +41.56) and Western European (Z = +7.45) converge.
+                    </div>
+
+                    <div class="driver-callout" id="driverCallout">
+                        <span id="driverCalloutText">Add 2 or more ingredients to inspect chemistry drivers.</span>
+                        <button type="button" class="btn-pill" onclick="switchTab('network')">Inspect in Network Lab &rarr;</button>
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <div class="ns-label">Kitchen Role &amp; Sensory Balance</div>
+                        <div class="role-pills" id="rolePills"></div>
+                        <div class="balance-tip" id="balanceTip"></div>
+                    </div>
                 </div>
-                <ul id="asian-list" class="ingredient-list">
-                    <!-- Dynamic content -->
-                </ul>
             </div>
 
+            <!-- 3-Mode Next Ingredient Recommender -->
+            <div class="glass-panel" style="margin-top:1.5rem;">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">🧭 What to Add Next? Recommender</div>
+                        <div class="panel-sub" id="recSubtitle">Choose a culinary principle from Ahn et al. (2011) to extend your current Dish Bowl.</div>
+                    </div>
+                    <div class="rec-controls" style="margin-bottom:0;">
+                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                            <button type="button" class="btn-pill active" id="recModeHarmonize" onclick="setRecMode('harmonize')">🔗 Harmonize (Western)</button>
+                            <button type="button" class="btn-pill" id="recModeContrast" onclick="setRecMode('contrast')">⚡ Contrast (East Asian / Med)</button>
+                            <button type="button" class="btn-pill" id="recModePivot" onclick="setRecMode('pivot')">🗺️ Cuisine Pivot</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem;" id="recSubControls"></div>
+                <div class="rec-grid" id="recGrid"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: AHN ET AL. (2011) NETWORK LAB -->
+        <section id="tab-network" class="tab-panel">
+            <!-- Panel A: Z-scores & Outlier Removal -->
+            <div class="lab-grid-2">
+                <div class="glass-panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">📊 Fig. 3C–D: Shared Compound Bias (ΔNₛ &amp; Z)</div>
+                            <div class="panel-sub">Observed recipe sharing vs. frequency-matched null model across 5 macro-cuisines.</div>
+                        </div>
+                    </div>
+                    <div class="bar-chart-list" id="zScoreChart"></div>
+                </div>
+
+                <div class="glass-panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">🧪 Fig. 3K–L: Outlier Driver Removal (χᵢ)</div>
+                            <div class="panel-sub">A tiny handful of staples drive the entire regional compound effect.</div>
+                        </div>
+                        <div style="display:flex; gap:0.4rem;">
+                            <button type="button" class="btn-pill active" id="btnOutlierNA" onclick="setOutlierCuisine('NorthAmerican')">North American</button>
+                            <button type="button" class="btn-pill" id="btnOutlierEA" onclick="setOutlierCuisine('EastAsian')">East Asian</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.75rem;">
+                        <label for="outlierSlider" style="font-size:0.84rem; font-weight:600; white-space:nowrap;">Remove top <span id="outlierKVal">0</span>:</label>
+                        <input type="range" id="outlierSlider" min="0" max="15" value="0" style="flex:1; accent-color:var(--primary-light);" oninput="setOutlierK(this.value)">
+                        <span id="outlierZBadge" style="font-size:0.85rem; font-weight:700; min-width:85px; text-align:right;">Z = +41.6</span>
+                    </div>
+
+                    <div class="svg-box" id="removalSvgWrap" style="height:175px;"></div>
+                    <div class="outlier-chips" id="outlierChips"></div>
+                </div>
+            </div>
+
+            <!-- Live Dish Leave-One-Out Table -->
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">⚖️ Live Dish Leave-One-Out Breakdown &amp; Swap Experiments</div>
+                        <div class="panel-sub">Inspect which ingredient in your Tab 1 Dish Bowl pulls Nₛ(R) highest or lowest, or run a 1-click swap.</div>
+                    </div>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                        <button type="button" class="btn-pill" onclick="runSwapExperiment('butter', 'olive_oil')">Swap Butter &rarr; Olive Oil</button>
+                        <button type="button" class="btn-pill" onclick="runSwapExperiment('cream', 'coconut')">Swap Cream &rarr; Coconut</button>
+                        <button type="button" class="btn-pill" onclick="runSwapExperiment('soy_sauce', 'parmesan_cheese')">Swap Soy Sauce &rarr; Parmesan</button>
+                    </div>
+                </div>
+                <table class="chi-table">
+                    <thead>
+                        <tr>
+                            <th>Ingredient in Bowl</th>
+                            <th>Category</th>
+                            <th>Bowl Nₛ Without It</th>
+                            <th>Marginal Pull (ΔNₛ)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bowlChiBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Panel B: 1-Hop Backbone Ego Network & Pairwise Venn -->
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">🕸️ Fig. 1–2: Backbone Ego-Network &amp; Pairwise Molecular Venn</div>
+                        <div class="panel-sub">Click any backbone neighbor to inspect its shared volatile molecules and sensory classes.</div>
+                    </div>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                        <button type="button" class="btn-pill" onclick="setFocusPair('shiitake', 'porcini')">🍄 Mushroom Island</button>
+                        <button type="button" class="btn-pill" onclick="setFocusPair('coffee', 'beef')">☕ Coffee ↔ Beef (102)</button>
+                        <button type="button" class="btn-pill" onclick="setFocusPair('cocoa', 'blue_cheese')">🧀 Cocoa ↔ Blue Cheese (73)</button>
+                        <button type="button" class="btn-pill" onclick="setFocusPair('shrimp', 'lemon')">🍤 Shrimp ↔ Lemon (9)</button>
+                        <button type="button" class="btn-pill" onclick="setFocusPair('black_tea', 'orange')">🫖 Black Tea Bridge</button>
+                    </div>
+                </div>
+
+                <div class="lab-grid-2">
+                    <div>
+                        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; align-items:center;">
+                            <label for="egoCenterSelect" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Center Node:</label>
+                            <select id="egoCenterSelect" class="studio-input" style="padding:0.45rem 0.75rem;" onchange="onSelectEgoCenter(this.value)"></select>
+                        </div>
+                        <div class="svg-box" id="egoSvgWrap" style="height:340px;"></div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; align-items:center; flex-wrap:wrap;">
+                            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Inspect Pair:</span>
+                            <strong id="inlineVennTitle" style="color:#ffffff;">Coffee &harr; Beef</strong>
+                            <select id="inlinePartnerSelect" class="studio-input" style="padding:0.4rem 0.7rem; flex:1; min-width:150px;" onchange="onSelectInlinePartner(this.value)"></select>
+                        </div>
+                        <div id="inlineVennContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel C: Authenticity Flavor Pyramids & Cross-Cuisine Bridges -->
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">🔺 Fig. 4A–C: Authenticity Flavor Pyramids &amp; Cross-Cuisine Bridges</div>
+                        <div class="panel-sub">Top 6 cuisine-defining single ingredients, pairs, and triplets ranked by relative prevalence (pᵢᶜ &minus; &langle;pᵢᶜ'&rangle;).</div>
+                    </div>
+                    <div id="pyramidTabs" style="display:flex; gap:0.4rem; flex-wrap:wrap;"></div>
+                </div>
+
+                <div class="pyramid-tiers" id="pyramidTiers"></div>
+
+                <div style="margin-top:1.5rem;">
+                    <div class="panel-title" style="font-size:1.05rem;">🌉 Cross-Cuisine Signature Overlap (Fig. 4C)</div>
+                    <div class="panel-sub">Southern European cuisines cluster closer to Latin American staples (tomato, onion, garlic) than Western European/North American dairy-butter staples.</div>
+                    <div class="bridge-map-grid">
+                        <div class="bridge-cluster" style="border-color:rgba(251,191,36,0.4);">
+                            <strong style="color:var(--western-color);">North American &amp; Western European</strong>
+                            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">Connected tightly by compound-rich dairy &amp; baking hubs: <strong>butter, milk, egg, wheat, vanilla, cream, thyme</strong>.</p>
+                        </div>
+                        <div class="bridge-cluster" style="border-color:rgba(52,211,153,0.4);">
+                            <strong style="color:var(--emerald);">Southern European &harr; Latin American Bridge</strong>
+                            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">Share strong foundational overlap via <strong>onion, garlic, tomato, bell pepper, olive oil</strong> (plus corn &amp; cayenne in Latin America; parmesan &amp; basil in Southern Europe).</p>
+                        </div>
+                        <div class="bridge-cluster" style="border-color:rgba(56,189,248,0.4);">
+                            <strong style="color:var(--asian-color);">East Asian Contrast Triad</strong>
+                            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">Crosses Latin/Southern European only via <strong>garlic &amp; cayenne</strong>, branching uniquely into <strong>soy sauce, scallion, sesame oil, ginger, rice, soybean</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: WORLD BASES & SPICES ATLAS -->
+        <section id="tab-atlas" class="tab-panel">
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">🧂 32 World Cooking Bases (Scored with Real Ahn et al. Chemistry)</div>
+                        <div class="panel-sub">Every classic aromatic base evaluated against the 1,021-compound network — click to open directly in Kitchen Studio.</div>
+                    </div>
+                </div>
+
+                <div class="atlas-controls">
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;" id="atlasRegionFilters">
+                        <button type="button" class="btn-pill active" onclick="setAtlasFilter('all')">All Regions</button>
+                        <button type="button" class="btn-pill" onclick="setAtlasFilter('americas')">Americas</button>
+                        <button type="button" class="btn-pill" onclick="setAtlasFilter('europe')">Europe</button>
+                        <button type="button" class="btn-pill" onclick="setAtlasFilter('africa_me')">Africa &amp; Middle East</button>
+                        <button type="button" class="btn-pill" onclick="setAtlasFilter('asia')">Asia</button>
+                    </div>
+                    <input type="text" id="atlasSearch" class="studio-input" style="max-width:280px;" placeholder="Filter bases or spices..." oninput="renderAtlas()">
+                </div>
+
+                <div class="bases-grid" id="atlasBasesGrid"></div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">🗺️ Regional Flavor Profiles ("The 4-Hour Chef")</div>
+                        <div class="panel-sub">Signature <em>To Learn</em> archetypes paired with quick <em>To Cheat</em> pantry shortcuts.</div>
+                    </div>
+                </div>
+                <div id="regions-grid" class="regions-grid"></div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">✨ Spice Blends of the World</div>
+                        <div class="panel-sub">Load any global spice blend's mapped core aromatics directly into your Tab 1 Dish Bowl.</div>
+                    </div>
+                </div>
+                <div id="spice-blends-grid" class="spice-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Pairwise Bipartite Venn Modal -->
+    <div class="modal-backdrop" id="vennModal" role="dialog" aria-modal="true" aria-labelledby="vennModalTitle">
+        <div class="modal-box">
+            <div class="panel-head" style="margin-bottom:0.75rem; border-bottom:1px solid var(--glass-border); padding-bottom:0.75rem;">
+                <div>
+                    <div class="panel-title" id="vennModalTitle">Pairwise Molecular Bridge</div>
+                    <div class="panel-sub" id="vennModalSub">Bipartite flavor compound intersection</div>
+                </div>
+                <button type="button" class="btn-pill" aria-label="Close modal" onclick="closeVennModal()">&#10005;</button>
+            </div>
+            <div id="vennModalBody"></div>
         </div>
+    </div>
 
-        <div class="section-divider"></div>
-
-        <div class="secondary-header">
-            <h2>Regional Flavor Profiles</h2>
-            <p class="subtitle">A guide to essential staples (<strong>To Learn</strong>) and quick spice blends
-                (<strong>To Cheat</strong>) <br><em>(Adapted from Tim Ferriss' "The 4-Hour Chef")</em>.</p>
-        </div>
-
-        <div id="regions-grid" class="regions-grid">
-            <!-- Dynamic visualization content will be rendered here -->
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="secondary-header">
-            <h2>Spice Blends of the World</h2>
-            <p class="subtitle">A closer look at the constituent ingredients of famous global spice blends.</p>
-        </div>
-
-        <div id="spice-blends-grid" class="spice-grid">
-            <!-- Dynamic spice blend content will be rendered here -->
-        </div>
-
-    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
-        /**
-         * 1. Application Logic Data
-         */
-        const ingredientCompounds = {
-            "Onion": [11, 12, 13], "Garlic": [11, 13, 14], "Tomatoes": [11, 15, 16],
-            "Cumin": [21, 22], "Oil": [50], "Celery": [1, 2, 3], "Bell pepper": [15, 17, 18],
-            "Ginger": [23, 24, 25], "Scallion": [11, 26, 27], "Parsnip": [3, 4, 5],
-            "Celeriac": [3, 4, 5], "Carrot": [2, 6, 7], "Lard": [8, 9, 50],
-            "Ghee": [8, 10, 50], "Butter": [8, 10, 50], "Leeks": [11, 12, 13],
-            "Paprika": [17, 28, 29], "Caraway": [30], "Herbs": [31, 32],
-            "Chilli": [17, 33, 34], "Turmeric": [35, 36], "Saffron": [37, 38],
-            "Thyme": [31, 32], "Corn": [39, 40], "Squash": [41, 42],
-            "Tomato paste": [11, 15, 16, 43], "Yellow Pepper": [17, 33, 34],
-            "Shrimp Paste": [44, 45, 46], "Fish Sauce": [44, 45, 46],
-            "Bay Leaves": [31, 32, 47], "Bacon": [8, 9, 48, 50], "Cilantro": [15, 49],
-            "White-pepper": [33, 51], "Beans": [2, 6, 39, 41], "Olive Oil": [50]
+        const CATEGORY_COLORS = {
+            'meat': '#ef4444',
+            'dairy': '#f8fafc',
+            'fruit': '#facc15',
+            'spice': '#f59e0b',
+            'herb': '#84cc16',
+            'plant derivative': '#65a30d',
+            'vegetable': '#22c55e',
+            'flower': '#ec4899',
+            'animal product': '#d97706',
+            'plant': '#fb923c',
+            'cereal/crop': '#fde68a',
+            'fish/seafood': '#38bdf8',
+            'alcoholic beverage': '#7f1d1d',
+            'nut/seed/pulse': '#a8a29e'
         };
 
-        const proteins = {
-            "beef": { name: "Beef", compounds: [1, 5, 8, 11, 15, 33, 48] },
-            "pork": { name: "Pork", compounds: [2, 9, 11, 14, 23, 33, 44] },
-            "chicken": { name: "Chicken", compounds: [3, 10, 11, 13, 24, 31, 50] },
-            "fish": { name: "Fish", compounds: [5, 15, 16, 26, 33, 44, 49] },
-            "beans": { name: "Vegetarian", compounds: [2, 6, 12, 15, 21, 39, 41] }
+        const ROLE_LABELS = {
+            aromatic: 'Aromatic Base',
+            fat: 'Fat / Carrier',
+            acid: 'Acid / Brightness',
+            heat: 'Heat / Pungency',
+            umami: 'Umami / Savory',
+            sweet: 'Sweet / Fruity',
+            protein: 'Protein',
+            herb_spice: 'Herb / Spice',
+            base: 'Starch / Veg'
+        };
+
+        const PREP_NOTES = {
+            raw: '<strong>Raw / Fresh:</strong> Preserves delicate green aldehydes (<em>2-hexenal</em>), citrus monoterpenes (<em>limonene, linalool</em>), and raw allium pungency before heat drives off light top-notes.',
+            saute: '<strong>Sautéed Aromatics:</strong> Sweating aromatics in oil/butter solubilizes fat-loving terpenes and sulfur compounds while softening harsh raw bite into a cohesive base.',
+            roast: '<strong>Roasted / Seared (Maillard):</strong> High dry heat (>140°C) generates new <em>pyrazines, thiazoles,</em> and <em>furans</em>—shifting ingredients toward the roasted/nutty convergence hub even if raw profiles looked sparse.',
+            braise: '<strong>Braised / Fermented:</strong> Moist slow heat and enzymatic breakdown elevate non-volatile glutamates, lactones, and organic acids while mellowing volatile spice spikes.'
+        };
+
+        const ALIAS_TO_AHN = {
+            'onion': 'onion',
+            'garlic': 'garlic',
+            'tomatoes': 'tomato',
+            'tomato paste': 'tomato',
+            'cumin': 'cumin',
+            'cumin seed': 'cumin',
+            'oil': 'vegetable_oil',
+            'olive oil': 'olive_oil',
+            'celery': 'celery',
+            'bell pepper': 'bell_pepper',
+            'yellow pepper': 'bell_pepper',
+            'ginger': 'ginger',
+            'ground ginger': 'ginger',
+            'scallion': 'scallion',
+            'scallions': 'scallion',
+            'parsnip': 'parsnip',
+            'celeriac': 'celery',
+            'carrot': 'carrot',
+            'lard': 'lard',
+            'ghee': 'butter',
+            'butter': 'butter',
+            'leeks': 'leek',
+            'paprika': 'bell_pepper',
+            'caraway': 'caraway',
+            'herbs': 'parsley',
+            'chilli': 'cayenne',
+            'hot peppers': 'cayenne',
+            'round chili pepper': 'cayenne',
+            'crushed red pepper flake': 'cayenne',
+            'turmeric': 'turmeric',
+            'saffron': 'saffron',
+            'thyme': 'thyme',
+            'corn': 'corn',
+            'beans': 'kidney_bean',
+            'squash': 'squash',
+            'shrimp paste': 'shrimp',
+            'fish sauce': 'fish',
+            'bay leaves': 'bay',
+            'bay leaf': 'bay',
+            'bacon': 'bacon',
+            'cilantro': 'cilantro',
+            'white-pepper': 'black_pepper',
+            'black pepper': 'black_pepper',
+            'sichuan pepper': 'black_pepper',
+            'sansho or japanese pepper': 'black_pepper',
+            'coriander': 'coriander',
+            'coriander seed': 'coriander',
+            'green cardamom': 'cardamom',
+            'black cardamom': 'cardamom',
+            'cardamom': 'cardamom',
+            'cinnamon': 'cinnamon',
+            'clove': 'clove',
+            'cloves': 'clove',
+            'mace': 'nutmeg',
+            'nutmeg': 'nutmeg',
+            'star anise': 'star_anise',
+            'fennel': 'fennel',
+            'fennel seed': 'fennel',
+            'fenugreek': 'fenugreek',
+            'allspice': 'pimento',
+            'dry mustard': 'mustard',
+            'sesame seeds': 'sesame_seed',
+            'black or white sesame seeds': 'sesame_seed',
+            'roasted satsuma mandarin peel': 'orange_peel',
+            'nori seaweed': 'seaweed',
+            'brown sugar': 'cane_molasses'
         };
 
         const rawBases = [
-            { id: "sa", name: "Arabic Kushnah", region: "🇸🇦", items: ["Onion", "Garlic", "Tomatoes"] },
-            { id: "br", name: "Brazilian", region: "🇧🇷", items: ["Onion", "Garlic", "Cumin", "Oil"] },
-            { id: "us_cajun", name: "Cajun Holy Trinity", region: "⚜️", items: ["Onion", "Garlic", "Celery", "Bell pepper", "Oil"] },
-            { id: "cn", name: "Chinese", region: "🇨🇳", items: ["Garlic", "Ginger", "Scallion", "Oil"] },
-            { id: "co", name: "Colombian Hogao", region: "🇨🇴", items: ["Scallion", "Garlic", "Tomatoes"] },
-            { id: "cu", name: "Cuban", region: "🇨🇺", items: ["Onion", "Garlic", "Bell pepper"] },
-            { id: "cz", name: "Czech", region: "🇨🇿", items: ["Onion", "Garlic", "Parsnip", "Celeriac", "Carrot", "Lard"] },
-            { id: "eg", name: "Egyptian Tasbikah", region: "🇪🇬", items: ["Onion", "Garlic", "Tomatoes", "Ghee"] },
-            { id: "fr", name: "French Mirepoix", region: "🇫🇷", items: ["Onion", "Celery", "Carrot", "Butter"] },
-            { id: "de", name: "German Suppengrün", region: "🇩🇪", items: ["Leeks", "Celeriac", "Carrot", "Oil"] },
-            { id: "hu", name: "Hungarian", region: "🇭🇺", items: ["Onion", "Garlic", "Paprika", "Caraway", "Herbs"] },
-            { id: "in", name: "Indian Masala", region: "🇮🇳", items: ["Onion", "Garlic", "Ginger", "Oil"] },
-            { id: "id", name: "Indonesian bumbu dasar", region: "🇮🇩", items: ["Onion", "Garlic", "Chilli"] },
-            { id: "ir", name: "Iran", region: "🇮🇷", items: ["Onion", "Turmeric", "Saffron"] },
-            { id: "it", name: "Italian Sofrito", region: "🇮🇹", items: ["Onion", "Celery", "Carrot", "Olive Oil"] },
-            { id: "jm", name: "Jamaican", region: "🇯🇲", items: ["Thyme", "Scallion", "Onion", "Oil"] },
-            { id: "mx", name: "Mexican Bandera", region: "🇲🇽", items: ["Onion", "Chilli", "Tomatoes", "Oil"] },
-            { id: "na", name: "Indigenous Three Sisters", region: "🌽", items: ["Corn", "Beans", "Squash", "Onion", "Bell pepper", "Lard"] },
-            { id: "ng", name: "Nigerian", region: "🇳🇬", items: ["Onion", "Tomato paste", "Chilli"] },
-            { id: "pk", name: "Pakistani", region: "🇵🇰", items: ["Garlic", "Ginger", "Turmeric", "Ghee"] },
-            { id: "pe", name: "Peru", region: "🇵🇪", items: ["Onion", "Garlic", "Yellow Pepper"] },
-            { id: "ph", name: "Philippines Gisa", region: "🇵🇭", items: ["Onion", "Scallion", "Garlic", "Ginger", "Tomatoes", "Shrimp Paste", "Fish Sauce"] },
-            { id: "pt", name: "Portugal Refogado", region: "🇵🇹", items: ["Onion", "Garlic", "Bay Leaves", "Oil"] },
-            { id: "pr", name: "Puerto Rico", region: "🇵🇷", items: ["Onion", "Garlic", "Bell pepper", "Oil"] },
-            { id: "ro", name: "Romania", region: "🇷🇴", items: ["Onion", "Garlic", "Bacon"] },
-            { id: "so", name: "Somalian/Ethiopian", region: "🇸🇴", items: ["Onion", "Garlic", "Chilli", "Tomatoes", "Cilantro", "Ghee"] },
-            { id: "es", name: "Catalonia Sofriget", region: "🇪🇸", items: ["Onion", "Garlic", "Tomatoes", "Oil"] },
-            { id: "ch", name: "Switzerland", region: "🇨🇭", items: ["Onion", "Garlic", "Oil"] },
-            { id: "th", name: "Thailand Sam Kloe", region: "🇹🇭", items: ["Garlic", "Cilantro", "White-pepper"] },
-            { id: "tt", name: "Trinidad & Tobago", region: "🇹🇹", items: ["Onion", "Garlic", "Chilli", "Oil"] },
-            { id: "tr", name: "Turkish", region: "🇹🇷", items: ["Onion", "Bell pepper", "Tomatoes", "Butter"] },
-            { id: "ua", name: "Ukraine Zazharka", region: "🇺🇦", items: ["Onion", "Garlic", "Carrot", "Lard"] }
+            { id: "sa", name: "Arabic Kushnah", region: "🇸🇦", group: "africa_me", items: ["Onion", "Garlic", "Tomatoes"] },
+            { id: "br", name: "Brazilian", region: "🇧🇷", group: "americas", items: ["Onion", "Garlic", "Cumin", "Oil"] },
+            { id: "us_cajun", name: "Cajun Holy Trinity", region: "⚜️", group: "americas", items: ["Onion", "Garlic", "Celery", "Bell pepper", "Oil"] },
+            { id: "cn", name: "Chinese", region: "🇨🇳", group: "asia", items: ["Garlic", "Ginger", "Scallion", "Oil"] },
+            { id: "co", name: "Colombian Hogao", region: "🇨🇴", group: "americas", items: ["Scallion", "Garlic", "Tomatoes"] },
+            { id: "cu", name: "Cuban", region: "🇨🇺", group: "americas", items: ["Onion", "Garlic", "Bell pepper"] },
+            { id: "cz", name: "Czech", region: "🇨🇿", group: "europe", items: ["Onion", "Garlic", "Parsnip", "Celeriac", "Carrot", "Lard"] },
+            { id: "eg", name: "Egyptian Tasbikah", region: "🇪🇬", group: "africa_me", items: ["Onion", "Garlic", "Tomatoes", "Ghee"] },
+            { id: "fr", name: "French Mirepoix", region: "🇫🇷", group: "europe", items: ["Onion", "Celery", "Carrot", "Butter"] },
+            { id: "de", name: "German Suppengrün", region: "🇩🇪", group: "europe", items: ["Leeks", "Celeriac", "Carrot", "Oil"] },
+            { id: "hu", name: "Hungarian", region: "🇭🇺", group: "europe", items: ["Onion", "Garlic", "Paprika", "Caraway", "Herbs"] },
+            { id: "in", name: "Indian Masala", region: "🇮🇳", group: "asia", items: ["Onion", "Garlic", "Ginger", "Oil"] },
+            { id: "id", name: "Indonesian bumbu dasar", region: "🇮🇩", group: "asia", items: ["Onion", "Garlic", "Chilli"] },
+            { id: "ir", name: "Iran", region: "🇮🇷", group: "africa_me", items: ["Onion", "Turmeric", "Saffron"] },
+            { id: "it", name: "Italian Sofrito", region: "🇮🇹", group: "europe", items: ["Onion", "Celery", "Carrot", "Olive Oil"] },
+            { id: "jm", name: "Jamaican", region: "🇯🇲", group: "americas", items: ["Thyme", "Scallion", "Onion", "Oil"] },
+            { id: "mx", name: "Mexican Bandera", region: "🇲🇽", group: "americas", items: ["Onion", "Chilli", "Tomatoes", "Oil"] },
+            { id: "na", name: "Indigenous Three Sisters", region: "🌽", group: "americas", items: ["Corn", "Beans", "Squash", "Onion", "Bell pepper", "Lard"] },
+            { id: "ng", name: "Nigerian", region: "🇳🇬", group: "africa_me", items: ["Onion", "Tomato paste", "Chilli"] },
+            { id: "pk", name: "Pakistani", region: "🇵🇰", group: "asia", items: ["Garlic", "Ginger", "Turmeric", "Ghee"] },
+            { id: "pe", name: "Peru", region: "🇵🇪", group: "americas", items: ["Onion", "Garlic", "Yellow Pepper"] },
+            { id: "ph", name: "Philippines Gisa", region: "🇵🇭", group: "asia", items: ["Onion", "Scallion", "Garlic", "Ginger", "Tomatoes", "Shrimp Paste", "Fish Sauce"] },
+            { id: "pt", name: "Portugal Refogado", region: "🇵🇹", group: "europe", items: ["Onion", "Garlic", "Bay Leaves", "Oil"] },
+            { id: "pr", name: "Puerto Rico", region: "🇵🇷", group: "americas", items: ["Onion", "Garlic", "Bell pepper", "Oil"] },
+            { id: "ro", name: "Romania", region: "🇷🇴", group: "europe", items: ["Onion", "Garlic", "Bacon"] },
+            { id: "so", name: "Somalian/Ethiopian", region: "🇸🇴", group: "africa_me", items: ["Onion", "Garlic", "Chilli", "Tomatoes", "Cilantro", "Ghee"] },
+            { id: "es", name: "Catalonia Sofriget", region: "🇪🇸", group: "europe", items: ["Onion", "Garlic", "Tomatoes", "Oil"] },
+            { id: "ch", name: "Switzerland", region: "🇨🇭", group: "europe", items: ["Onion", "Garlic", "Oil"] },
+            { id: "th", name: "Thailand Sam Kloe", region: "🇹🇭", group: "asia", items: ["Garlic", "Cilantro", "White-pepper"] },
+            { id: "tt", name: "Trinidad & Tobago", region: "🇹🇹", group: "americas", items: ["Onion", "Garlic", "Chilli", "Oil"] },
+            { id: "tr", name: "Turkish", region: "🇹🇷", group: "africa_me", items: ["Onion", "Bell pepper", "Tomatoes", "Butter"] },
+            { id: "ua", name: "Ukraine Zazharka", region: "🇺🇦", group: "europe", items: ["Onion", "Garlic", "Carrot", "Lard"] }
         ];
 
-        // Hydrate bases
-        const cookingBases = rawBases.map(base => {
-            let allCompounds = new Set();
-            base.items.forEach(item => {
-                if (ingredientCompounds[item]) {
-                    ingredientCompounds[item].forEach(c => allCompounds.add(c));
-                }
-            });
-            return {
-                ...base,
-                compoundArray: Array.from(allCompounds)
-            };
-        });
-
-        const selectEl = document.getElementById("protein-select");
-        const resultsContainer = document.getElementById("results");
-        const westernList = document.getElementById("western-list");
-        const asianList = document.getElementById("asian-list");
-
-        // Compute intersection
-        function getIntersection(arr1, arr2) {
-            return arr1.filter(value => arr2.includes(value));
-        }
-
-        selectEl.addEventListener("change", function (e) {
-            const proteinId = e.target.value;
-            if (!proteinId) return;
-
-            const protein = proteins[proteinId];
-
-            // Calculate pairings
-            const scoredBases = cookingBases.map(base => {
-                const shared = getIntersection(protein.compounds, base.compoundArray);
-                return { ...base, sharedCount: shared.length };
-            });
-
-            const sharedPairings = [...scoredBases]
-                .sort((a, b) => b.sharedCount - a.sharedCount)
-                .slice(0, 5);
-
-            const avoidedPairings = [...scoredBases]
-                .sort((a, b) => a.sharedCount - b.sharedCount)
-                .slice(0, 5);
-
-            renderList(westernList, sharedPairings, 'western');
-            renderList(asianList, avoidedPairings, 'asian');
-
-            // Show results
-            resultsContainer.classList.add('visible');
-        });
-
-        function renderList(listEl, items, type) {
-            listEl.innerHTML = '';
-            items.forEach((item, index) => {
-                const li = document.createElement('li');
-                li.className = 'ingredient-item';
-                li.style.animation = `fadeIn 0.5s ease-out ${index * 0.1}s both`;
-
-                let pillColor = type === 'western' ? "rgba(251, 191, 36, 0.2)" : "rgba(56, 189, 248, 0.2)";
-                let textColor = type === 'western' ? "var(--western-color)" : "var(--asian-color)";
-                const composition = item.items.join(", ");
-
-                li.innerHTML = `
-                    <div class="ingredient-icon">${item.region}</div>
-                    <div class="ingredient-details">
-                        <div class="ingredient-name">${item.name}</div>
-                        <div class="base-composition">${composition}</div>
-                        <div class="shared-compounds">
-                            <i class="fa-solid fa-microscope" style="opacity:0.6"></i> 
-                            ${item.sharedCount} Shared Component${item.sharedCount !== 1 ? 's' : ''}
-                        </div>
-                    </div>
-                    <div class="pill" style="background: ${pillColor}; color: ${textColor}">
-                        ${item.sharedCount} Match
-                    </div>
-                `;
-                listEl.appendChild(li);
-            });
-        }
-
-        /**
-         * 2. Regional Flavor Profiles Visualization Code
-         */
         const regionalProfiles = [
             {
                 regionTitle: "The Americas",
-                bgColor: "#c5e1e6", // Light Blue Tint
+                bgColor: "#c5e1e6",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "Mexico", learn: "<strong>lime, chile</strong><br>tomato, chile", cheat: "taco seasoning + chili powder" },
-                    { cuisine: "Yucatán", learn: "sour orange, garlic, achiote", cheat: "" }
+                    { cuisine: "Mexico", learn: "<strong>lime, chile</strong><br>tomato, chile", cheat: "taco seasoning + chili powder", seed: ["lime", "cayenne", "tomato"] },
+                    { cuisine: "Yucatán", learn: "sour orange, garlic, achiote", cheat: "", seed: ["orange", "garlic", "cumin"] }
                 ]
             },
             {
                 regionTitle: "South Asia",
-                bgColor: "#a1cedb", // Slate Blue Tint
+                bgColor: "#a1cedb",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "India", learn: "<strong>curry</strong>", cheat: "curry powder" },
-                    { cuisine: "Northern India", learn: "<strong>cumin, ginger, garlic</strong>", cheat: "garam masala" },
-                    { cuisine: "Southern India", learn: "mustard seed, coconut, tamarind, chile", cheat: "" },
-                    { cuisine: "Bengal", learn: "cumin, chile, coriander, turmeric", cheat: "panch phoron" }
+                    { cuisine: "India", learn: "<strong>curry</strong>", cheat: "curry powder", seed: ["cumin", "coriander", "turmeric"] },
+                    { cuisine: "Northern India", learn: "<strong>cumin, ginger, garlic</strong>", cheat: "garam masala", seed: ["cumin", "ginger", "garlic"] },
+                    { cuisine: "Southern India", learn: "mustard seed, coconut, tamarind, chile", cheat: "", seed: ["mustard", "coconut", "tamarind", "cayenne"] },
+                    { cuisine: "Bengal", learn: "cumin, chile, coriander, turmeric", cheat: "panch phoron", seed: ["cumin", "cayenne", "coriander", "turmeric"] }
                 ]
             },
             {
                 regionTitle: "Middle East / N.A.",
-                bgColor: "#3b82f6", // Strong Blue
+                bgColor: "#3b82f6",
                 color: "#ffffff",
                 profiles: [
-                    { cuisine: "Middle East", learn: "<strong>lemon, parsley</strong><br>cumin, cilantro", cheat: "za'atar (Arab) or baharat (Levant)" },
-                    { cuisine: "Morocco", learn: "cumin, coriander, cinnamon, ginger, onion/fruit", cheat: "ras el hanout" }
+                    { cuisine: "Middle East", learn: "<strong>lemon, parsley</strong><br>cumin, cilantro", cheat: "za'atar (Arab) or baharat (Levant)", seed: ["lemon", "parsley", "cumin", "cilantro"] },
+                    { cuisine: "Morocco", learn: "cumin, coriander, cinnamon, ginger, onion/fruit", cheat: "ras el hanout", seed: ["cumin", "coriander", "cinnamon", "ginger", "onion"] }
                 ]
             },
             {
                 regionTitle: "Africa",
-                bgColor: "#f43f5e", // Rose/Pink
+                bgColor: "#f43f5e",
                 color: "#ffffff",
                 profiles: [
-                    { cuisine: "East Africa", learn: "chile, garlic, ginger, fenugreek, cloves", cheat: "berbere" },
-                    { cuisine: "West Africa", learn: "tomato, peanut, chile", cheat: "" },
-                    { cuisine: "North East Africa", learn: "<strong>garlic, cumin, mint</strong>", cheat: "" }
+                    { cuisine: "East Africa", learn: "chile, garlic, ginger, fenugreek, cloves", cheat: "berbere", seed: ["cayenne", "garlic", "ginger", "fenugreek", "clove"] },
+                    { cuisine: "West Africa", learn: "tomato, peanut, chile", cheat: "", seed: ["tomato", "peanut", "cayenne"] },
+                    { cuisine: "North East Africa", learn: "<strong>garlic, cumin, mint</strong>", cheat: "", seed: ["garlic", "cumin", "mint"] }
                 ]
             },
             {
                 regionTitle: "Mediterranean",
-                bgColor: "#fde047", // Yellow
+                bgColor: "#fde047",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "Greece", learn: "<strong>olive oil, lemon, oregano</strong>", cheat: "" },
-                    { cuisine: "Italy / France", learn: "<strong>olive oil, garlic, basil</strong>", cheat: "" },
-                    { cuisine: "Southern Italy / France", learn: "<strong>olive oil, garlic, parsley and/or anchovy</strong>", cheat: "" },
-                    { cuisine: "Provence", learn: "olive oil, thyme, rosemary, marjoram, sage", cheat: "" }
+                    { cuisine: "Greece", learn: "<strong>olive oil, lemon, oregano</strong>", cheat: "", seed: ["olive_oil", "lemon", "oregano"] },
+                    { cuisine: "Italy / France", learn: "<strong>olive oil, garlic, basil</strong>", cheat: "", seed: ["olive_oil", "garlic", "basil"] },
+                    { cuisine: "Southern Italy / France", learn: "<strong>olive oil, garlic, parsley and/or anchovy</strong>", cheat: "", seed: ["olive_oil", "garlic", "parsley", "fish"] },
+                    { cuisine: "Provence", learn: "olive oil, thyme, rosemary, marjoram, sage", cheat: "", seed: ["olive_oil", "thyme", "rosemary", "sage"] }
                 ]
             },
             {
                 regionTitle: "Northern Europe",
-                bgColor: "#fce7b2", // Light Butter Yellow
+                bgColor: "#fce7b2",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "France", learn: "wine, herbs<br>butter/cream + wine/stock", cheat: "fines herbes or herbes de Provence" },
-                    { cuisine: "Normandy", learn: "apple, cider, Calvados", cheat: "" },
-                    { cuisine: "Northern Italy", learn: "wine vinegar, garlic", cheat: "" }
+                    { cuisine: "France", learn: "wine, herbs<br>butter/cream + wine/stock", cheat: "fines herbes or herbes de Provence", seed: ["white_wine", "butter", "cream", "thyme"] },
+                    { cuisine: "Normandy", learn: "apple, cider, Calvados", cheat: "", seed: ["apple", "cider", "brandy"] },
+                    { cuisine: "Northern Italy", learn: "wine vinegar, garlic", cheat: "", seed: ["vinegar", "garlic"] }
                 ]
             },
             {
                 regionTitle: "Eastern Europe & Central",
-                bgColor: "#fbbf24", // Orange
+                bgColor: "#fbbf24",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "Hungary", learn: "<strong>onion, lard, paprika</strong>", cheat: "" },
-                    { cuisine: "Eastern Euro. Jewish", learn: "onion, chicken fat", cheat: "" },
-                    { cuisine: "North/East Europe", learn: "sour cream, dill or paprika or allspice/caraway", cheat: "" },
-                    { cuisine: "Central Asia", learn: "cinnamon, fruit, pistachio/walnut", cheat: "" },
-                    { cuisine: "Burma", learn: "onion, ginger, garlic, turmeric, chile", cheat: "" },
-                    { cuisine: "Nepal", learn: "<strong>lime, ginger, chile</strong>", cheat: "" }
+                    { cuisine: "Hungary", learn: "<strong>onion, lard, paprika</strong>", cheat: "", seed: ["onion", "lard", "bell_pepper"] },
+                    { cuisine: "Eastern Euro. Jewish", learn: "onion, chicken fat", cheat: "", seed: ["onion", "chicken"] },
+                    { cuisine: "North/East Europe", learn: "sour cream, dill or paprika or allspice/caraway", cheat: "", seed: ["cream", "dill", "caraway"] },
+                    { cuisine: "Central Asia", learn: "cinnamon, fruit, pistachio/walnut", cheat: "", seed: ["cinnamon", "raisin", "pistachio"] },
+                    { cuisine: "Burma", learn: "onion, ginger, garlic, turmeric, chile", cheat: "", seed: ["onion", "ginger", "garlic", "turmeric", "cayenne"] },
+                    { cuisine: "Nepal", learn: "<strong>lime, ginger, chile</strong>", cheat: "", seed: ["lime", "ginger", "cayenne"] }
                 ]
             },
             {
                 regionTitle: "East & SE Asia",
-                bgColor: "#84cc16", // Lime Green
+                bgColor: "#84cc16",
                 color: "#1e293b",
                 profiles: [
-                    { cuisine: "Thailand", learn: "ginger, scallions, cilantro<br><strong>fish sauce, curry, chile</strong>", cheat: "red or green curry paste" },
-                    { cuisine: "Vietnam", learn: "<strong>fish sauce, lemon</strong>", cheat: "" },
-                    { cuisine: "Laos", learn: "<strong>fish sauce, coconut</strong>", cheat: "" },
-                    { cuisine: "Indonesia", learn: "tamari, brown sugar, peanut, chile", cheat: "" },
-                    { cuisine: "Japan", learn: "tamari, sake, sugar", cheat: "" },
-                    { cuisine: "Korea", learn: "tamari, brown sugar, sesame, chile", cheat: "" },
-                    { cuisine: "China", learn: "tamari, rice wine, ginger<br><strong>tamari, scallions, ginger</strong><br>+ Beijing: miso/garlic<br>+ Szechuan: sweet/sour/hot<br>+ Canton: black beans, garlic", cheat: "5-spice powder" }
+                    { cuisine: "Thailand", learn: "ginger, scallions, cilantro<br><strong>fish sauce, curry, chile</strong>", cheat: "red or green curry paste", seed: ["ginger", "scallion", "cilantro", "fish", "cayenne"] },
+                    { cuisine: "Vietnam", learn: "<strong>fish sauce, lemon</strong>", cheat: "", seed: ["fish", "lemon"] },
+                    { cuisine: "Laos", learn: "<strong>fish sauce, coconut</strong>", cheat: "", seed: ["fish", "coconut"] },
+                    { cuisine: "Indonesia", learn: "tamari, brown sugar, peanut, chile", cheat: "", seed: ["soy_sauce", "peanut", "cayenne"] },
+                    { cuisine: "Japan", learn: "tamari, sake, sugar", cheat: "", seed: ["soy_sauce", "sake"] },
+                    { cuisine: "Korea", learn: "tamari, brown sugar, sesame, chile", cheat: "", seed: ["soy_sauce", "sesame_oil", "cayenne"] },
+                    { cuisine: "China", learn: "tamari, rice wine, ginger<br><strong>tamari, scallions, ginger</strong><br>+ Beijing: miso/garlic<br>+ Szechuan: sweet/sour/hot<br>+ Canton: black beans, garlic", cheat: "5-spice powder", seed: ["soy_sauce", "scallion", "ginger", "garlic"] }
                 ]
             }
         ];
 
-        function renderRegions() {
-            const grid = document.getElementById("regions-grid");
-            grid.innerHTML = '';
+        const spiceBlends = [
+            { name: "Garam Masala", region: "India", flag: "🇮🇳", ingredients: ["cumin seed", "coriander seed", "black cardamom", "green cardamom", "cinnamon", "clove", "bay leaf", "mace", "nutmeg", "star anise", "black pepper", "fennel seed"] },
+            { name: "Berbere", region: "Ethiopia", flag: "🇪🇹", ingredients: ["hot peppers", "black pepper", "fenugreek", "ginger", "cardamom", "coriander", "cinnamon", "ajwain", "cumin", "allspice", "nutmeg", "paprika"] },
+            { name: "Quatre Épices", region: "France", flag: "🇫🇷", ingredients: ["black pepper", "cloves", "nutmeg", "ginger"] },
+            { name: "Shichimi Togarashi", region: "Japan", flag: "🇯🇵", ingredients: ["round chili pepper", "sansho or Japanese pepper", "roasted satsuma mandarin peel", "black or white sesame seeds", "hemp seeds or hearts", "ground ginger", "nori seaweed"] },
+            { name: "Old Bay Seasoning", region: "USA", flag: "🇺🇸", ingredients: ["paprika", "celery", "crushed red pepper flake", "black pepper", "bay leaves", "dry mustard", "nutmeg", "ginger", "cloves", "mace", "cardamom", "allspice"] },
+            { name: "5 Chinese Spices", region: "China", flag: "🇨🇳", ingredients: ["star anise", "fennel", "Sichuan pepper", "cinnamon", "clove"] },
+            { name: "Jerk Seasoning", region: "Jamaica", flag: "🇯🇲", ingredients: ["allspice", "hot peppers", "cloves", "cinnamon", "scallions", "nutmeg", "thyme", "garlic", "brown sugar", "ginger"] },
+            { name: "Ras el Hanout", region: "Morocco", flag: "🇲🇦", ingredients: ["cardamom", "clove", "cinnamon", "coriander", "cumin", "paprika", "mace", "nutmeg", "black pepper", "turmeric"] },
+            { name: "Baharat", region: "Lebanon", flag: "🇱🇧", ingredients: ["black pepper", "coriander seed", "paprika", "cardamom", "nutmeg", "cumin seed", "cloves", "cinnamon"] }
+        ];
 
-            regionalProfiles.forEach((regionObj, index) => {
-                const card = document.createElement("div");
-                card.className = "region-card";
-                card.style.animation = `fadeIn 0.5s ease-out ${index * 0.15}s both`;
+        const PRESETS = {
+            mirepoix: ['beef', 'onion', 'carrot', 'celery', 'butter', 'thyme'],
+            sichuan: ['pork', 'ginger', 'scallion', 'soy_sauce', 'cayenne', 'garlic'],
+            med: ['shrimp', 'lemon', 'olive_oil', 'garlic', 'parsley'],
+            coffee: ['beef', 'coffee', 'black_pepper'],
+            choco: ['cocoa', 'blue_cheese']
+        };
 
-                // Header
-                const header = document.createElement("div");
-                header.className = "region-card-header";
+        const CUISINE_LABELS = {
+            NorthAmerican: 'North American',
+            WesternEuropean: 'Western European',
+            SouthernEuropean: 'Southern European',
+            LatinAmerican: 'Latin American',
+            EastAsian: 'East Asian',
+            SouthAsian: 'South Asian',
+            MiddleEastern: 'Middle Eastern',
+            African: 'African'
+        };
+
+        let AHN = null;
+        let ingrBySlug = {};
+        let compSets = [];
+        let dishBowl = [];
+        let searchScope = 'pantry';
+        let prepMethod = 'saute';
+        let recMode = 'harmonize';
+        let surprisingOnly = true;
+        let pivotTarget = 'EastAsian';
+        let outlierCuisine = 'NorthAmerican';
+        let outlierK = 0;
+        let egoCenterIdx = 0;
+        let inlinePartnerIdx = 1;
+        let pyramidCuisine = 'NorthAmerican';
+        let atlasGroupFilter = 'all';
+        let activeTab = 'kitchen';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        function sharedCount(idxA, idxB) {
+            if (idxA === idxB || !compSets[idxA] || !compSets[idxB]) return 0;
+            const a = compSets[idxA];
+            const b = compSets[idxB];
+            const [small, big] = a.size <= b.size ? [a, b] : [b, a];
+            let cnt = 0;
+            for (const c of small) {
+                if (big.has(c)) cnt++;
+            }
+            return cnt;
+        }
+
+        function sharedCompIndices(idxA, idxB) {
+            const a = compSets[idxA];
+            const b = compSets[idxB];
+            const shared = [], onlyA = [], onlyB = [];
+            for (const c of a) {
+                if (b.has(c)) shared.push(c);
+                else onlyA.push(c);
+            }
+            for (const c of b) {
+                if (!a.has(c)) onlyB.push(c);
+            }
+            return { shared, onlyA, onlyB };
+        }
+
+        function computeBowlNs(idxs) {
+            if (!idxs || idxs.length < 2) return 0;
+            let sum = 0, pairs = 0;
+            for (let i = 0; i < idxs.length; i++) {
+                for (let j = i + 1; j < idxs.length; j++) {
+                    sum += sharedCount(idxs[i], idxs[j]);
+                    pairs++;
+                }
+            }
+            return pairs > 0 ? sum / pairs : 0;
+        }
+
+        function resolveSlug(rawName) {
+            if (!AHN) return null;
+            const norm = String(rawName || '').toLowerCase().trim();
+            if (ingrBySlug[norm]) return norm;
+            if (ALIAS_TO_AHN[norm] && ingrBySlug[ALIAS_TO_AHN[norm]]) return ALIAS_TO_AHN[norm];
+            const underscored = norm.replace(/\s+/g, '_');
+            if (ingrBySlug[underscored]) return underscored;
+            return null;
+        }
+
+        // TAB SWITCHING
+        function switchTab(tabName) {
+            activeTab = tabName;
+            document.querySelectorAll('.main-tab-btn').forEach(b => {
+                const isAct = b.dataset.tab === tabName;
+                b.classList.toggle('active', isAct);
+                b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tab-panel').forEach(p => {
+                p.classList.toggle('active', p.id === `tab-${tabName}`);
+            });
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('tab', tabName);
+                window.history.replaceState({}, '', url.toString());
+            } catch (e) {}
+
+            if (AHN && tabName === 'network') {
+                renderNetworkLab();
+            } else if (tabName === 'atlas') {
+                renderAtlas();
+            }
+        }
+
+        // TAB 1: KITCHEN STUDIO
+        function setSearchScope(scope) {
+            searchScope = scope;
+            document.getElementById('btnScopePantry').classList.toggle('active', scope === 'pantry');
+            document.getElementById('btnScopeAll').classList.toggle('active', scope === 'all');
+            renderAutocomplete();
+        }
+
+        function renderAutocomplete() {
+            const input = document.getElementById('ingredientSearch');
+            const listEl = document.getElementById('autocompleteList');
+            if (!AHN) return;
+            const q = input.value.trim().toLowerCase();
+            if (!q) {
+                listEl.hidden = true;
+                listEl.innerHTML = '';
+                return;
+            }
+            const pool = AHN.ingredients.filter(ing =>
+                (searchScope === 'all' || ing.pantry) &&
+                !dishBowl.includes(ing.idx) &&
+                (ing.name.toLowerCase().includes(q) || ing.id.includes(q))
+            ).slice(0, 14);
+
+            if (pool.length === 0) {
+                listEl.hidden = true;
+                return;
+            }
+            listEl.innerHTML = pool.map(ing => `
+                <button type="button" class="autocomplete-item" onclick="addBowlIdx(${ing.idx})">
+                    <span><span class="cat-dot" style="display:inline-block; margin-right:8px; background:${CATEGORY_COLORS[ing.category] || '#94a3b8'};"></span>${escapeHtml(ing.name)}</span>
+                    <span class="autocomplete-meta">${escapeHtml(ing.category)} &middot; ${ing.compIds.length} mols</span>
+                </button>
+            `).join('');
+            listEl.hidden = false;
+        }
+
+        function addBowlIdx(idx) {
+            if (!dishBowl.includes(idx)) {
+                dishBowl.push(idx);
+                document.getElementById('ingredientSearch').value = '';
+                document.getElementById('autocompleteList').hidden = true;
+                renderKitchen();
+                if (activeTab === 'network') renderBowlChiTable();
+            }
+        }
+
+        function removeBowlIdx(idx) {
+            dishBowl = dishBowl.filter(i => i !== idx);
+            renderKitchen();
+            if (activeTab === 'network') renderBowlChiTable();
+        }
+
+        function clearBowl() {
+            dishBowl = [];
+            renderKitchen();
+            if (activeTab === 'network') renderBowlChiTable();
+        }
+
+        function loadPreset(key) {
+            if (!AHN || !PRESETS[key]) return;
+            const idxs = PRESETS[key].map(s => ingrBySlug[s]?.idx).filter(i => i !== undefined);
+            dishBowl = idxs;
+            renderKitchen();
+        }
+
+        function setPrepMethod(method) {
+            prepMethod = method;
+            ['raw', 'saute', 'roast', 'braise'].forEach(m => {
+                const cap = m.charAt(0).toUpperCase() + m.slice(1);
+                document.getElementById(`prep${cap}`).classList.toggle('active', m === method);
+            });
+            document.getElementById('prepNoteBox').innerHTML = PREP_NOTES[method];
+        }
+
+        function renderKitchen() {
+            if (!AHN) return;
+            const chipsEl = document.getElementById('bowlChips');
+            if (dishBowl.length === 0) {
+                chipsEl.innerHTML = '<span style="color:var(--text-muted); font-size:0.88rem; font-style:italic;">Dish Bowl is empty — add ingredients above or pick a preset.</span>';
+            } else {
+                chipsEl.innerHTML = dishBowl.map(idx => {
+                    const ing = AHN.ingredients[idx];
+                    const dotColor = CATEGORY_COLORS[ing.category] || '#94a3b8';
+                    return `
+                        <span class="bowl-chip">
+                            <span class="cat-dot" style="background:${dotColor};"></span>
+                            <button type="button" class="bowl-chip-name" title="Inspect in Network Lab" onclick="inspectFromBowl(${idx})">${escapeHtml(ing.name)}</button>
+                            <button type="button" class="bowl-chip-remove" aria-label="Remove ${escapeHtml(ing.name)}" onclick="removeBowlIdx(${idx})">&#10005;</button>
+                        </span>
+                    `;
+                }).join('');
+            }
+
+            // Live Ns(R) Score
+            const ns = computeBowlNs(dishBowl);
+            document.getElementById('dishNsValue').textContent = dishBowl.length >= 2 ? ns.toFixed(1) : '—';
+
+            const badge = document.getElementById('dishRegimeBadge');
+            const marker = document.getElementById('spectrumMarker');
+            if (dishBowl.length < 2) {
+                badge.textContent = 'Add 2+ items';
+                badge.style.color = 'var(--text-muted)';
+                marker.style.left = '50%';
+            } else {
+                // Map Ns 2..20 smoothly to 5..95%
+                const pct = Math.max(4, Math.min(96, ((ns - 2) / 16) * 90 + 5));
+                marker.style.left = `${pct}%`;
+                if (ns < 7.5) {
+                    badge.textContent = 'High Contrast (East Asian Pattern)';
+                    badge.style.color = 'var(--asian-color)';
+                } else if (ns < 10.5) {
+                    badge.textContent = 'Balanced / Mediterranean Zone';
+                    badge.style.color = 'var(--emerald)';
+                } else {
+                    badge.textContent = 'High Convergence (Western Pattern)';
+                    badge.style.color = 'var(--western-color)';
+                }
+            }
+
+            // Biggest Chemistry Driver Callout
+            const driverText = document.getElementById('driverCalloutText');
+            if (dishBowl.length < 2) {
+                driverText.textContent = 'Add at least 2 ingredients to compute pairwise overlap & chemistry drivers.';
+            } else if (dishBowl.length === 2) {
+                const a = AHN.ingredients[dishBowl[0]];
+                const b = AHN.ingredients[dishBowl[1]];
+                const sh = sharedCount(a.idx, b.idx);
+                driverText.innerHTML = `<strong>${escapeHtml(a.name)} &harr; ${escapeHtml(b.name)}</strong> share <strong>${sh}</strong> flavor molecules. Add a 3rd item to analyze leave-one-out pull.`;
+            } else {
+                let bestPull = null;
+                let maxAbs = -1;
+                dishBowl.forEach(idx => {
+                    const without = dishBowl.filter(i => i !== idx);
+                    const pull = ns - computeBowlNs(without);
+                    if (Math.abs(pull) > maxAbs) {
+                        maxAbs = Math.abs(pull);
+                        bestPull = { idx, pull };
+                    }
+                });
+                const dIng = AHN.ingredients[bestPull.idx];
+                const sign = bestPull.pull >= 0 ? `+${bestPull.pull.toFixed(1)}` : bestPull.pull.toFixed(1);
+                driverText.innerHTML = `Biggest Chemistry Driver: <strong>${escapeHtml(dIng.name)}</strong> shifts Nₛ(R) by <strong>${sign}</strong> compounds.`;
+            }
+
+            // Role & Sensory Balance Check
+            const covered = new Set();
+            dishBowl.forEach(idx => (AHN.ingredients[idx].roles || []).forEach(r => covered.add(r)));
+            const trackRoles = ['aromatic', 'fat', 'acid', 'heat', 'umami', 'sweet', 'protein', 'base'];
+            document.getElementById('rolePills').innerHTML = trackRoles.map(r =>
+                `<span class="role-pill ${covered.has(r) ? 'covered' : ''}">${covered.has(r) ? '✓ ' : ''}${ROLE_LABELS[r]}</span>`
+            ).join('');
+
+            const tipEl = document.getElementById('balanceTip');
+            if (dishBowl.length === 0) {
+                tipEl.textContent = '';
+            } else {
+                const missingImportant = ['acid', 'fat', 'aromatic', 'umami'].filter(r => !covered.has(r));
+                if (missingImportant.length === 0) {
+                    tipEl.textContent = 'Well-balanced kitchen structure across Aromatics, Fat, Acid, and Umami.';
+                } else {
+                    const hints = {
+                        acid: 'Acid (Lemon, Vinegar, Tomato) to brighten',
+                        fat: 'Fat (Olive Oil, Butter, Sesame Oil) to carry aromas',
+                        aromatic: 'Aromatics (Onion, Garlic, Scallion, Ginger) for foundation',
+                        umami: 'Umami (Parmesan, Soy Sauce, Mushroom) for depth'
+                    };
+                    tipEl.textContent = `Kitchen balance hint: consider adding ${missingImportant.slice(0, 2).map(m => hints[m]).join('; ')}.`;
+                }
+            }
+
+            renderRecommender();
+        }
+
+        function setRecMode(mode) {
+            recMode = mode;
+            document.getElementById('recModeHarmonize').classList.toggle('active', mode === 'harmonize');
+            document.getElementById('recModeContrast').classList.toggle('active', mode === 'contrast');
+            document.getElementById('recModePivot').classList.toggle('active', mode === 'pivot');
+            renderRecommender();
+        }
+
+        function renderRecommender() {
+            if (!AHN) return;
+            const subCtrl = document.getElementById('recSubControls');
+            const grid = document.getElementById('recGrid');
+            const sub = document.getElementById('recSubtitle');
+
+            if (recMode === 'harmonize') {
+                sub.textContent = 'Western Food Pairing Principle: ranks ingredients by highest average shared molecules with your bowl.';
+                subCtrl.innerHTML = `
+                    <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.86rem; cursor:pointer;">
+                        <input type="checkbox" ${surprisingOnly ? 'checked' : ''} onchange="surprisingOnly=this.checked; renderRecommender();" style="accent-color:var(--primary-light); width:16px; height:16px;">
+                        <span>Surprising Cross-Module Bridges Only (hide same-category matches)</span>
+                    </label>
+                `;
+            } else if (recMode === 'contrast') {
+                sub.textContent = 'East Asian & Mediterranean Principle: avoids compound muddiness while filtering by real-world recipe co-occurrence.';
+                subCtrl.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted);">Anchored to 56,498 empirical recipes so low-overlap pairings remain genuinely palatable.</span>`;
+            } else {
+                sub.textContent = 'Flavor Principle Pivot: surfaces signature high-authenticity additions to translate your bowl into a target tradition.';
+                subCtrl.innerHTML = `
+                    <label for="pivotTargetSelect" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">Target Cuisine:</label>
+                    <select id="pivotTargetSelect" class="studio-input" style="max-width:240px; padding:0.42rem 0.75rem;" onchange="pivotTarget=this.value; renderRecommender();">
+                        ${AHN.pivotCuisines.map(c => `<option value="${c}" ${c === pivotTarget ? 'selected' : ''}>${escapeHtml(CUISINE_LABELS[c] || c)}</option>`).join('')}
+                    </select>
+                `;
+            }
+
+            if (dishBowl.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1; color:var(--text-muted); font-size:0.9rem;">Add at least 1 ingredient to your Dish Bowl to generate recommendations.</div>';
+                return;
+            }
+
+            const bowlSet = new Set(dishBowl);
+            const bowlCats = new Set(dishBowl.map(i => AHN.ingredients[i].category));
+            let recs = [];
+
+            if (recMode === 'harmonize') {
+                for (const cand of AHN.ingredients) {
+                    if (bowlSet.has(cand.idx) || cand.recipeCount < 30) continue;
+                    if (surprisingOnly && bowlCats.has(cand.category)) continue;
+                    let tot = 0, bestPartner = dishBowl[0], bestSh = -1;
+                    for (const bi of dishBowl) {
+                        const sh = sharedCount(cand.idx, bi);
+                        tot += sh;
+                        if (sh > bestSh) { bestSh = sh; bestPartner = bi; }
+                    }
+                    const avg = tot / dishBowl.length;
+                    if (avg > 0) {
+                        recs.push({
+                            ing: cand,
+                            score: avg,
+                            partnerIdx: bestPartner,
+                            badge: `avg ${avg.toFixed(1)} shared`,
+                            badgeStyle: 'background:rgba(251,191,36,0.16); color:var(--western-color);',
+                            reason: `Shares ${bestSh} compounds with ${AHN.ingredients[bestPartner].name}`
+                        });
+                    }
+                }
+                recs.sort((a, b) => b.score - a.score);
+            } else if (recMode === 'contrast') {
+                const agg = new Map();
+                for (const bi of dishBowl) {
+                    for (const [pIdx, cnt, lift, sh] of (AHN.ingredients[bi].cooc || [])) {
+                        if (bowlSet.has(pIdx)) continue;
+                        const entry = agg.get(pIdx) || { coocSum: 0, liftSum: 0, hits: 0 };
+                        entry.coocSum += cnt;
+                        entry.liftSum += lift;
+                        entry.hits += 1;
+                        agg.set(pIdx, entry);
+                    }
+                }
+                for (const [pIdx, st] of agg.entries()) {
+                    const cand = AHN.ingredients[pIdx];
+                    let totSh = 0, lowPartner = dishBowl[0], minSh = 9999;
+                    for (const bi of dishBowl) {
+                        const sh = sharedCount(pIdx, bi);
+                        totSh += sh;
+                        if (sh < minSh) { minSh = sh; lowPartner = bi; }
+                    }
+                    const avgSh = totSh / dishBowl.length;
+                    if (avgSh <= 16 && st.coocSum >= 20) {
+                        const contrastScore = (st.hits * 40) + Math.log10(st.coocSum + 1) * 25 + (st.liftSum / st.hits) * 6 - avgSh * 1.4;
+                        recs.push({
+                            ing: cand,
+                            score: contrastScore,
+                            partnerIdx: lowPartner,
+                            badge: `${avgSh.toFixed(1)} avg shared`,
+                            badgeStyle: 'background:rgba(56,189,248,0.16); color:var(--asian-color);',
+                            reason: `Low overlap (${minSh} w/ ${AHN.ingredients[lowPartner].name}) · ${st.coocSum} recipe co-occurrences`
+                        });
+                    }
+                }
+                recs.sort((a, b) => b.score - a.score);
+            } else {
+                const list = AHN.pivotLists[pivotTarget] || [];
+                for (const p of list) {
+                    if (bowlSet.has(p.idx)) continue;
+                    const cand = AHN.ingredients[p.idx];
+                    let totSh = 0, refIdx = dishBowl[0];
+                    for (const bi of dishBowl) totSh += sharedCount(cand.idx, bi);
+                    const avgSh = totSh / dishBowl.length;
+                    recs.push({
+                        ing: cand,
+                        score: p.auth,
+                        partnerIdx: refIdx,
+                        badge: `${p.prevalencePct}% in ${CUISINE_LABELS[pivotTarget] || pivotTarget}`,
+                        badgeStyle: 'background:rgba(52,211,153,0.16); color:var(--emerald);',
+                        reason: `Signature ${CUISINE_LABELS[pivotTarget] || pivotTarget} marker · avg ${avgSh.toFixed(1)} shared w/ bowl`
+                    });
+                }
+            }
+
+            const top = recs.slice(0, 9);
+            if (top.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1; color:var(--text-muted); font-size:0.9rem;">No recommendations matched under this strict filter. Try unchecking the filter or switching modes.</div>';
+                return;
+            }
+
+            grid.innerHTML = top.map(r => `
+                <div class="rec-card">
+                    <div class="rec-card-top">
+                        <div>
+                            <div class="rec-title">${escapeHtml(r.ing.name)}</div>
+                            <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(r.ing.category)} &middot; ${r.ing.compIds.length} compounds</div>
+                        </div>
+                        <span class="rec-score-badge" style="${r.badgeStyle}">${escapeHtml(r.badge)}</span>
+                    </div>
+                    <div class="rec-meta">${escapeHtml(r.reason)}</div>
+                    <div class="rec-actions">
+                        <button type="button" class="btn-pill btn-accent" onclick="addBowlIdx(${r.ing.idx})">+ Add to Bowl</button>
+                        <button type="button" class="btn-pill" onclick="openVennModal(${r.partnerIdx}, ${r.ing.idx})">🔬 Molecules</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function inspectFromBowl(idx) {
+            egoCenterIdx = idx;
+            const other = dishBowl.find(i => i !== idx);
+            if (other !== undefined) inlinePartnerIdx = other;
+            switchTab('network');
+        }
+
+        function copyPrepNote() {
+            if (dishBowl.length === 0) {
+                showToast('Add ingredients to your bowl first.');
+                return;
+            }
+            const names = dishBowl.map(i => AHN.ingredients[i].name);
+            const ns = dishBowl.length >= 2 ? computeBowlNs(dishBowl).toFixed(1) : 'N/A';
+            const tip = document.getElementById('balanceTip').textContent;
+            const text = `Flavor Studio Dish Bowl\nIngredients: ${names.join(', ')}\nPrep: ${prepMethod.toUpperCase()} | Mean Shared Compounds N_s(R): ${ns}\n${tip}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('Prep note copied!')).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(ok ? 'Prep note copied!' : 'Copy unavailable.');
+            } catch (e) { showToast('Clipboard unavailable.'); }
+        }
+
+        // TAB 2: NETWORK LAB
+        function renderNetworkLab() {
+            if (!AHN) return;
+            renderZScoreChart();
+            renderOutlierLab();
+            renderBowlChiTable();
+            renderEgoSelectors();
+            renderEgoSvg();
+            renderInlineVenn();
+            renderPyramids();
+        }
+
+        function renderZScoreChart() {
+            const el = document.getElementById('zScoreChart');
+            el.innerHTML = AHN.macroCuisines.map(c => {
+                const st = AHN.cuisineStats[c];
+                const isPos = st.zScore >= 0;
+                // Map Z (-10..+45) visually around 25% zero line
+                const widthPct = isPos ? Math.min(73, (st.zScore / 44) * 73) : Math.min(23, (Math.abs(st.zScore) / 6) * 23);
+                const leftPct = isPos ? 25 : (25 - widthPct);
+                const color = isPos ? (c === 'NorthAmerican' ? 'var(--western-color)' : '#fb923c') : 'var(--asian-color)';
+                return `
+                    <div class="z-bar-row">
+                        <span style="font-weight:600; color:#fff;">${escapeHtml(CUISINE_LABELS[c] || c)}</span>
+                        <div class="z-track" title="ΔNₛ = ${st.deltaNs > 0 ? '+' : ''}${st.deltaNs} (${st.recipeCount} recipes)">
+                            <div class="z-zero-line"></div>
+                            <div class="z-fill" style="left:${leftPct}%; width:${widthPct}%; background:${color};"></div>
+                        </div>
+                        <span style="font-size:0.8rem; text-align:right; color:${color}; font-weight:700;">Z = ${st.zScore > 0 ? '+' : ''}${st.zScore}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setOutlierCuisine(c) {
+            outlierCuisine = c;
+            outlierK = 0;
+            document.getElementById('outlierSlider').value = '0';
+            document.getElementById('btnOutlierNA').classList.toggle('active', c === 'NorthAmerican');
+            document.getElementById('btnOutlierEA').classList.toggle('active', c === 'EastAsian');
+            renderOutlierLab();
+        }
+
+        function setOutlierK(k) {
+            outlierK = parseInt(k, 10) || 0;
+            renderOutlierLab();
+        }
+
+        function renderOutlierLab() {
+            const data = AHN.outlierAnalysis[outlierCuisine];
+            const curve = data.removalCurve;
+            const current = curve[Math.min(outlierK, curve.length - 1)];
+            document.getElementById('outlierKVal').textContent = outlierK;
+            document.getElementById('outlierZBadge').textContent = `Z = ${current.zScore > 0 ? '+' : ''}${current.zScore}`;
+            document.getElementById('outlierZBadge').style.color = Math.abs(current.zScore) < 2 ? 'var(--emerald)' : (current.zScore > 0 ? 'var(--western-color)' : 'var(--asian-color)');
+
+            // SVG Plot
+            const W = 460, H = 170, padL = 36, padR = 14, padT = 14, padB = 24;
+            const zs = curve.map(p => p.zScore);
+            const minZ = Math.min(-4, ...zs) - 1;
+            const maxZ = Math.max(4, ...zs) + 2;
+            const xOf = k => padL + (k / 15) * (W - padL - padR);
+            const yOf = z => padT + ((maxZ - z) / (maxZ - minZ)) * (H - padT - padB);
+
+            const polyPts = curve.map(p => `${xOf(p.k).toFixed(1)},${yOf(p.zScore).toFixed(1)}`).join(' ');
+            const yZero = yOf(0).toFixed(1);
+            const yPos2 = yOf(2).toFixed(1);
+            const yNeg2 = yOf(-2).toFixed(1);
+            const cx = xOf(current.k).toFixed(1);
+            const cy = yOf(current.zScore).toFixed(1);
+            const strokeColor = outlierCuisine === 'NorthAmerican' ? '#fbbf24' : '#38bdf8';
+
+            document.getElementById('removalSvgWrap').innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="Outlier removal Z-score curve">
+                    <line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                    <line x1="${padL}" y1="${yPos2}" x2="${W - padR}" y2="${yPos2}" stroke="rgba(52,211,153,0.4)" stroke-dasharray="4 3" stroke-width="1"/>
+                    <line x1="${padL}" y1="${yNeg2}" x2="${W - padR}" y2="${yNeg2}" stroke="rgba(52,211,153,0.4)" stroke-dasharray="4 3" stroke-width="1"/>
+                    <text x="6" y="${yZero}" fill="#94a3b8" font-size="9" dominant-baseline="middle">0</text>
+                    <text x="4" y="${yPos2}" fill="#6ee7b7" font-size="8" dominant-baseline="middle">+2</text>
+                    <text x="4" y="${yNeg2}" fill="#6ee7b7" font-size="8" dominant-baseline="middle">-2</text>
+                    <polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" points="${polyPts}"/>
+                    <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="${strokeColor}" stroke-width="2.5"/>
+                    <text x="${W - padR}" y="${H - 6}" fill="#94a3b8" font-size="9" text-anchor="end">Removed ingredients (k = 0..15)</text>
+                </svg>
+            `;
+
+            document.getElementById('outlierChips').innerHTML = data.topOutliers.map((o, idx) => {
+                const isRemoved = (idx + 1) <= outlierK;
+                return `<button type="button" class="outlier-chip ${isRemoved ? 'removed' : ''}" onclick="document.getElementById('outlierSlider').value=${idx + 1}; setOutlierK(${idx + 1});">${idx + 1}. ${escapeHtml(o.label)} (${o.freqPct}%)</button>`;
+            }).join('');
+        }
+
+        function renderBowlChiTable() {
+            const tbody = document.getElementById('bowlChiBody');
+            if (dishBowl.length < 2) {
+                tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); font-style:italic;">Add at least 2 ingredients to your Tab 1 Dish Bowl to inspect marginal pulls.</td></tr>';
+                return;
+            }
+            const fullNs = computeBowlNs(dishBowl);
+            tbody.innerHTML = dishBowl.map(idx => {
+                const ing = AHN.ingredients[idx];
+                const without = dishBowl.filter(i => i !== idx);
+                const wNs = dishBowl.length > 2 ? computeBowlNs(without) : 0;
+                const pull = dishBowl.length > 2 ? (fullNs - wNs) : fullNs;
+                const color = pull >= 0 ? 'var(--western-color)' : 'var(--asian-color)';
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(ing.name)}</strong></td>
+                        <td style="color:var(--text-muted);">${escapeHtml(ing.category)}</td>
+                        <td>${dishBowl.length > 2 ? wNs.toFixed(1) : '—'}</td>
+                        <td style="color:${color}; font-weight:700;">${pull >= 0 ? '+' : ''}${pull.toFixed(1)}</td>
+                        <td><button type="button" class="btn-pill" onclick="removeBowlIdx(${idx})">Remove</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function runSwapExperiment(fromSlug, toSlug) {
+            if (!AHN) return;
+            const fromIng = ingrBySlug[fromSlug];
+            const toIng = ingrBySlug[toSlug];
+            if (!fromIng || !toIng) return;
+            if (dishBowl.includes(fromIng.idx)) {
+                dishBowl = dishBowl.map(i => i === fromIng.idx ? toIng.idx : i);
+                dishBowl = Array.from(new Set(dishBowl));
+                showToast(`Swapped ${fromIng.name} -> ${toIng.name}`);
+            } else {
+                // Start quick experiment comparing with garlic + tomato
+                const garlic = ingrBySlug['garlic']?.idx;
+                const beef = ingrBySlug['beef']?.idx;
+                dishBowl = [beef, garlic, toIng.idx].filter(x => x !== undefined);
+                showToast(`Loaded swap experiment with ${toIng.name}`);
+            }
+            renderKitchen();
+            renderBowlChiTable();
+        }
+
+        function renderEgoSelectors() {
+            const cSel = document.getElementById('egoCenterSelect');
+            const pSel = document.getElementById('inlinePartnerSelect');
+            if (cSel.options.length === 0) {
+                const opts = AHN.ingredients.map(i => `<option value="${i.idx}">${escapeHtml(i.name)} (${escapeHtml(i.category)})</option>`).join('');
+                cSel.innerHTML = opts;
+                pSel.innerHTML = opts;
+            }
+            cSel.value = String(egoCenterIdx);
+            pSel.value = String(inlinePartnerIdx);
+        }
+
+        function onSelectEgoCenter(val) {
+            egoCenterIdx = parseInt(val, 10) || 0;
+            renderEgoSvg();
+            renderInlineVenn();
+        }
+
+        function onSelectInlinePartner(val) {
+            inlinePartnerIdx = parseInt(val, 10) || 0;
+            renderInlineVenn();
+        }
+
+        function setFocusPair(slugA, slugB) {
+            if (!AHN || !ingrBySlug[slugA] || !ingrBySlug[slugB]) return;
+            egoCenterIdx = ingrBySlug[slugA].idx;
+            inlinePartnerIdx = ingrBySlug[slugB].idx;
+            renderEgoSelectors();
+            renderEgoSvg();
+            renderInlineVenn();
+        }
+
+        function renderEgoSvg() {
+            const center = AHN.ingredients[egoCenterIdx];
+            // Collect backbone neighbors first
+            let neighbors = [];
+            for (const [u, v, w] of AHN.backboneEdges) {
+                if (u === egoCenterIdx) neighbors.push({ idx: v, w, backbone: true });
+                else if (v === egoCenterIdx) neighbors.push({ idx: u, w, backbone: true });
+            }
+            neighbors.sort((a, b) => b.w - a.w);
+            if (neighbors.length === 0) {
+                // Fallback to strongest compound overlap neighbors when isolated from backbone
+                neighbors = AHN.ingredients
+                    .filter(i => i.idx !== egoCenterIdx)
+                    .map(i => ({ idx: i.idx, w: sharedCount(egoCenterIdx, i.idx), backbone: false }))
+                    .filter(n => n.w > 0)
+                    .sort((a, b) => b.w - a.w);
+            }
+            const shown = neighbors.slice(0, 12);
+            if ((inlinePartnerIdx === egoCenterIdx || !AHN.ingredients[inlinePartnerIdx]) && shown.length > 0) {
+                inlinePartnerIdx = shown[0].idx;
+                document.getElementById('inlinePartnerSelect').value = String(inlinePartnerIdx);
+            } else if (inlinePartnerIdx !== egoCenterIdx && AHN.ingredients[inlinePartnerIdx] && !shown.some(n => n.idx === inlinePartnerIdx)) {
+                shown.push({
+                    idx: inlinePartnerIdx,
+                    w: sharedCount(egoCenterIdx, inlinePartnerIdx),
+                    backbone: false,
+                    comparisonOnly: true
+                });
+            }
+
+            const W = 460, H = 340, cx = W / 2, cy = H / 2, R = 118;
+            const maxW = Math.max(1, ...shown.map(n => n.w));
+            let edgesSvg = '';
+            let nodesSvg = '';
+
+            shown.forEach((n, idx) => {
+                const ang = (idx / shown.length) * Math.PI * 2 - Math.PI / 2;
+                const nx = cx + R * Math.cos(ang);
+                const ny = cy + R * Math.sin(ang);
+                const ing = AHN.ingredients[n.idx];
+                const col = CATEGORY_COLORS[ing.category] || '#94a3b8';
+                const strokeW = Math.max(1.4, (n.w / maxW) * 6.5);
+                const isSel = n.idx === inlinePartnerIdx;
+                const edgeCol = isSel ? '#bb86fc' : 'rgba(203, 213, 225, 0.35)';
+                const dashAttr = n.comparisonOnly ? ' stroke-dasharray="5 3"' : '';
+                const rNode = Math.max(10, Math.min(18, 9 + Math.sqrt(ing.prevalencePct || 1) * 2.2));
+                const lx = cx + (R + 26) * Math.cos(ang);
+                const ly = cy + (R + 22) * Math.sin(ang);
+                const anchor = Math.cos(ang) > 0.25 ? 'start' : (Math.cos(ang) < -0.25 ? 'end' : 'middle');
+
+                edgesSvg += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${edgeCol}" stroke-width="${strokeW.toFixed(1)}"${dashAttr}/>`;
+                nodesSvg += `
+                    <g style="cursor:pointer;" onclick="inlinePartnerIdx=${n.idx}; document.getElementById('inlinePartnerSelect').value='${n.idx}'; renderEgoSvg(); renderInlineVenn();">
+                        <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${rNode.toFixed(1)}" fill="${col}" stroke="${isSel ? '#ffffff' : '#0f172a'}" stroke-width="${isSel ? 2.5 : 1.5}"/>
+                        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${isSel ? '#ffffff' : '#cbd5e1'}" font-size="10.5" font-weight="${isSel ? '700' : '500'}" text-anchor="${anchor}" dominant-baseline="middle">${escapeHtml(ing.name)} (${n.w})</text>
+                    </g>
+                `;
+            });
+
+            const cCol = CATEGORY_COLORS[center.category] || '#bb86fc';
+            document.getElementById('egoSvgWrap').innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="1-hop backbone neighborhood for ${escapeHtml(center.name)}">
+                    ${edgesSvg}
+                    ${nodesSvg}
+                    <circle cx="${cx}" cy="${cy}" r="22" fill="${cCol}" stroke="#ffffff" stroke-width="2.5"/>
+                    <text x="${cx}" y="${cy + 33}" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">${escapeHtml(center.name)}</text>
+                </svg>
+            `;
+        }
+
+        function buildVennHtml(idxA, idxB, familyFilter = 'ALL') {
+            const ingA = AHN.ingredients[idxA];
+            const ingB = AHN.ingredients[idxB];
+            const { shared, onlyA, onlyB } = sharedCompIndices(idxA, idxB);
+
+            const famCounts = {};
+            shared.forEach(ci => {
+                const fam = AHN.compounds[ci][1];
+                famCounts[fam] = (famCounts[fam] || 0) + 1;
+            });
+            const filtered = familyFilter === 'ALL' ? shared : shared.filter(ci => AHN.compounds[ci][1] === familyFilter);
+
+            const chipsHtml = Object.entries(famCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6)
+                .map(([fam, cnt]) => `<button type="button" class="btn-pill ${familyFilter === fam ? 'active' : ''}" style="font-size:0.74rem; padding:0.25rem 0.6rem;" onclick="updateVennContainer('${idxA}', '${idxB}', '${escapeHtml(fam)}')">${escapeHtml(fam)} (${cnt})</button>`)
+                .join('');
+
+            return `
+                <div class="venn-counts">
+                    <div class="venn-stat"><div style="font-size:1.35rem; font-weight:700; color:var(--asian-color);">${onlyA.length}</div><div style="font-size:0.74rem; color:var(--text-muted);">Unique to ${escapeHtml(ingA.name)}</div></div>
+                    <div class="venn-stat" style="border-color:rgba(187,134,252,0.5);"><div style="font-size:1.45rem; font-weight:700; color:var(--primary-light);">${shared.length}</div><div style="font-size:0.74rem; color:#ffffff; font-weight:600;">Shared Bridges</div></div>
+                    <div class="venn-stat"><div style="font-size:1.35rem; font-weight:700; color:var(--western-color);">${onlyB.length}</div><div style="font-size:0.74rem; color:var(--text-muted);">Unique to ${escapeHtml(ingB.name)}</div></div>
+                </div>
+                <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                    <button type="button" class="btn-pill ${familyFilter === 'ALL' ? 'active' : ''}" style="font-size:0.74rem; padding:0.25rem 0.6rem;" onclick="updateVennContainer('${idxA}', '${idxB}', 'ALL')">All Shared (${shared.length})</button>
+                    ${chipsHtml}
+                </div>
+                <div class="compound-list">
+                    ${filtered.length > 0 ? filtered.slice(0, 90).map(ci => `<span class="comp-pill" title="${escapeHtml(AHN.compounds[ci][1])}">${escapeHtml(AHN.compounds[ci][0])} <em style="color:var(--text-muted); font-style:normal;">· ${escapeHtml(AHN.compounds[ci][1].split('/')[0].trim())}</em></span>`).join('') : '<span style="color:var(--text-muted); font-size:0.84rem;">No shared flavor molecules in this filter.</span>'}
+                </div>
+            `;
+        }
+
+        function renderInlineVenn(familyFilter = 'ALL') {
+            const a = AHN.ingredients[egoCenterIdx];
+            const b = AHN.ingredients[inlinePartnerIdx];
+            document.getElementById('inlineVennTitle').textContent = `${a.name} ↔ ${b.name}`;
+            const el = document.getElementById('inlineVennContent');
+            el.dataset.target = 'inline';
+            el.innerHTML = buildVennHtml(egoCenterIdx, inlinePartnerIdx, familyFilter);
+        }
+
+        function updateVennContainer(idxA, idxB, fam) {
+            const modal = document.getElementById('vennModal');
+            if (modal.classList.contains('active')) {
+                document.getElementById('vennModalBody').innerHTML = buildVennHtml(Number(idxA), Number(idxB), fam);
+            } else {
+                renderInlineVenn(fam);
+            }
+        }
+
+        function openVennModal(idxA, idxB) {
+            const a = AHN.ingredients[idxA];
+            const b = AHN.ingredients[idxB];
+            document.getElementById('vennModalTitle').textContent = `${a.name} ↔ ${b.name}`;
+            document.getElementById('vennModalSub').textContent = `${a.category} (${a.compIds.length} mols) vs. ${b.category} (${b.compIds.length} mols)`;
+            document.getElementById('vennModalBody').innerHTML = buildVennHtml(idxA, idxB, 'ALL');
+            document.getElementById('vennModal').classList.add('active');
+        }
+
+        function closeVennModal() {
+            document.getElementById('vennModal').classList.remove('active');
+        }
+
+        // Pyramids
+        function renderPyramids() {
+            document.getElementById('pyramidTabs').innerHTML = AHN.macroCuisines.map(c =>
+                `<button type="button" class="btn-pill ${c === pyramidCuisine ? 'active' : ''}" onclick="pyramidCuisine='${c}'; renderPyramids();">${escapeHtml(CUISINE_LABELS[c] || c)}</button>`
+            ).join('');
+
+            const p = AHN.pyramids[pyramidCuisine];
+            document.getElementById('pyramidTiers').innerHTML = `
+                <div class="pyramid-tier">
+                    <div class="pyramid-tier-title">Tier 1 — Top 6 Most Authentic Single Ingredients</div>
+                    <div class="pyramid-grid">
+                        ${p.singles.map(s => `
+                            <div class="pyramid-item">
+                                <strong style="color:#fff;">${escapeHtml(s.label)}</strong>
+                                <span style="font-size:0.78rem; color:var(--text-muted);">${s.prevalencePct}% prevalence &middot; auth +${(s.auth * 100).toFixed(1)}%</span>
+                                <button type="button" class="btn-pill" style="margin-top:0.25rem; font-size:0.74rem;" onclick="loadIdxsInKitchen([${s.idx}])">Add in Studio &rarr;</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="pyramid-tier">
+                    <div class="pyramid-tier-title">Tier 2 — Top 6 Authentic Pairs (With Shared-Compound Link Weight)</div>
+                    <div class="pyramid-grid">
+                        ${p.pairs.map(pr => `
+                            <div class="pyramid-item">
+                                <strong style="color:#fff;">${escapeHtml(pr.labels.join(' + '))}</strong>
+                                <span style="font-size:0.78rem; color:var(--western-color); font-weight:600;">${pr.shared} shared compounds &middot; ${pr.prevalencePct}% recipes</span>
+                                <button type="button" class="btn-pill" style="margin-top:0.25rem; font-size:0.74rem;" onclick="loadIdxsInKitchen([${pr.idxs.join(',')}])">Cook in Studio &rarr;</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="pyramid-tier">
+                    <div class="pyramid-tier-title">Tier 3 — Top 6 Authentic Triplets</div>
+                    <div class="pyramid-grid">
+                        ${p.triplets.map(tr => `
+                            <div class="pyramid-item">
+                                <strong style="color:#fff;">${escapeHtml(tr.labels.join(' + '))}</strong>
+                                <span style="font-size:0.78rem; color:var(--asian-color); font-weight:600;">Mean Nₛ = ${tr.meanShared} &middot; ${tr.prevalencePct}% recipes</span>
+                                <button type="button" class="btn-pill" style="margin-top:0.25rem; font-size:0.74rem;" onclick="loadIdxsInKitchen([${tr.idxs.join(',')}])">Cook in Studio &rarr;</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadIdxsInKitchen(idxs) {
+            dishBowl = Array.from(new Set(idxs));
+            switchTab('kitchen');
+            renderKitchen();
+        }
+
+        // TAB 3: WORLD ATLAS
+        function setAtlasFilter(group) {
+            atlasGroupFilter = group;
+            const map = { all: 0, americas: 1, europe: 2, africa_me: 3, asia: 4 };
+            document.querySelectorAll('#atlasRegionFilters .btn-pill').forEach((b, idx) => {
+                b.classList.toggle('active', idx === map[group]);
+            });
+            renderAtlas();
+        }
+
+        function loadBaseInStudio(baseId) {
+            const base = rawBases.find(b => b.id === baseId);
+            if (!base || !AHN) return;
+            const idxs = [];
+            base.items.forEach(item => {
+                const slug = resolveSlug(item);
+                if (slug && ingrBySlug[slug] && !idxs.includes(ingrBySlug[slug].idx)) {
+                    idxs.push(ingrBySlug[slug].idx);
+                }
+            });
+            if (idxs.length === 0) {
+                showToast('Could not map ingredients for this base.');
+                return;
+            }
+            dishBowl = idxs;
+            switchTab('kitchen');
+            renderKitchen();
+            showToast(`Loaded "${base.name}" into Kitchen Studio!`);
+        }
+
+        function loadSpiceInStudio(idxBlend) {
+            const blend = spiceBlends[idxBlend];
+            if (!blend || !AHN) return;
+            const idxs = [];
+            blend.ingredients.forEach(item => {
+                const slug = resolveSlug(item);
+                if (slug && ingrBySlug[slug] && !idxs.includes(ingrBySlug[slug].idx)) {
+                    idxs.push(ingrBySlug[slug].idx);
+                }
+            });
+            if (idxs.length === 0) return;
+            dishBowl = idxs.slice(0, 8);
+            switchTab('kitchen');
+            renderKitchen();
+            showToast(`Loaded "${blend.name}" core aromatics into Studio!`);
+        }
+
+        function loadProfileSeed(seedSlugs, name) {
+            if (!AHN) return;
+            const idxs = seedSlugs.map(s => ingrBySlug[s]?.idx).filter(x => x !== undefined);
+            if (idxs.length) {
+                dishBowl = Array.from(new Set(idxs));
+                switchTab('kitchen');
+                renderKitchen();
+                showToast(`Loaded ${name} profile!`);
+            }
+        }
+
+        function renderAtlas() {
+            const q = (document.getElementById('atlasSearch').value || '').toLowerCase().trim();
+            const basesGrid = document.getElementById('atlasBasesGrid');
+
+            const filteredBases = rawBases.filter(b => {
+                const matchGroup = atlasGroupFilter === 'all' || b.group === atlasGroupFilter;
+                const matchQ = !q || b.name.toLowerCase().includes(q) || b.items.some(it => it.toLowerCase().includes(q));
+                return matchGroup && matchQ;
+            });
+
+            basesGrid.innerHTML = filteredBases.map(b => {
+                const idxs = b.items.map(it => resolveSlug(it)).filter(Boolean).map(s => ingrBySlug[s].idx);
+                const uniqueIdxs = Array.from(new Set(idxs));
+                const ns = AHN && uniqueIdxs.length >= 2 ? computeBowlNs(uniqueIdxs).toFixed(1) : '—';
+                return `
+                    <div class="base-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                            <strong style="font-size:1.05rem; color:#fff;">${b.region} ${escapeHtml(b.name)}</strong>
+                            <span style="font-size:0.75rem; font-weight:700; padding:0.18rem 0.55rem; border-radius:999px; background:rgba(251,191,36,0.15); color:var(--western-color);">Nₛ = ${ns}</span>
+                        </div>
+                        <div style="font-size:0.83rem; color:var(--text-muted);">${escapeHtml(b.items.join(', '))}</div>
+                        <button type="button" class="btn-pill" style="margin-top:auto;" onclick="loadBaseInStudio('${escapeHtml(b.id)}')">+ Open in Kitchen Studio</button>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Regional Profiles
+            const regGrid = document.getElementById('regions-grid');
+            regGrid.innerHTML = '';
+            regionalProfiles.forEach(regionObj => {
+                const card = document.createElement('div');
+                card.className = 'region-card';
+                const header = document.createElement('div');
+                header.className = 'region-card-header';
                 header.style.backgroundColor = regionObj.bgColor;
                 header.style.color = regionObj.color;
                 header.textContent = regionObj.regionTitle;
                 card.appendChild(header);
 
-                // Table
-                const tableContainer = document.createElement("table");
-                tableContainer.className = "cuisine-table";
-
-                const thead = document.createElement("thead");
-                thead.innerHTML = `
-                    <tr>
-                        <th style="width: 35%">Cuisine</th>
-                        <th style="width: 45%">To Learn</th>
-                        <th style="width: 20%">To Cheat</th>
-                    </tr>
-                `;
-                tableContainer.appendChild(thead);
-
-                const tbody = document.createElement("tbody");
+                const table = document.createElement('table');
+                table.className = 'cuisine-table';
+                table.innerHTML = '<thead><tr><th>Cuisine</th><th>To Learn</th><th>To Cheat</th><th></th></tr></thead>';
+                const tbody = document.createElement('tbody');
                 regionObj.profiles.forEach(prof => {
-                    const row = document.createElement("tr");
-
-                    const nameCol = document.createElement("td");
-                    nameCol.className = "cuisine-name";
-                    nameCol.style.backgroundColor = `rgba(255, 255, 255, 0.05)`;
-                    nameCol.textContent = prof.cuisine;
-
-                    const learnCol = document.createElement("td");
-                    learnCol.className = "cuisine-column-data";
-                    learnCol.innerHTML = prof.learn;
-
-                    const cheatCol = document.createElement("td");
-                    cheatCol.className = "cuisine-column-data cuisine-cheat";
-                    cheatCol.innerHTML = prof.cheat;
-
-                    row.appendChild(nameCol);
-                    row.appendChild(learnCol);
-                    row.appendChild(cheatCol);
-                    tbody.appendChild(row);
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-weight:600; color:#fff;">${escapeHtml(prof.cuisine)}</td>
+                        <td>${prof.learn}</td>
+                        <td style="font-style:italic; color:var(--text-muted);">${escapeHtml(prof.cheat)}</td>
+                        <td><button type="button" class="btn-pill" style="font-size:0.72rem; padding:0.2rem 0.5rem;" onclick='loadProfileSeed(${JSON.stringify(prof.seed)}, ${JSON.stringify(prof.cuisine)})'>Try &rarr;</button></td>
+                    `;
+                    tbody.appendChild(tr);
                 });
-
-                tableContainer.appendChild(tbody);
-                card.appendChild(tableContainer);
-                grid.appendChild(card);
+                table.appendChild(tbody);
+                card.appendChild(table);
+                regGrid.appendChild(card);
             });
+
+            // Render Spice Blends
+            const spiceGrid = document.getElementById('spice-blends-grid');
+            const filteredBlends = spiceBlends
+                .map((bl, idx) => ({ ...bl, origIdx: idx }))
+                .filter(bl => !q || bl.name.toLowerCase().includes(q) || bl.region.toLowerCase().includes(q) || bl.ingredients.some(i => i.toLowerCase().includes(q)));
+
+            spiceGrid.innerHTML = filteredBlends.map(bl => `
+                <div class="spice-card">
+                    <div class="spice-card-header">
+                        <span style="font-size:1.85rem;">${bl.flag}</span>
+                        <div>
+                            <div style="font-weight:700; color:#fff;">${escapeHtml(bl.name)}</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(bl.region)}</div>
+                        </div>
+                    </div>
+                    <div class="spice-ingredients">
+                        ${bl.ingredients.map(i => `<span class="spice-ingredient-tag">${escapeHtml(i)}</span>`).join('')}
+                    </div>
+                    <div style="padding:0 1rem 1rem;">
+                        <button type="button" class="btn-pill" style="width:100%; justify-content:center;" onclick="loadSpiceInStudio(${bl.origIdx})">+ Open Core Spices in Studio</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        /**
-         * 3. Spice Blends of the World Visualization Code
-         */
-        const spiceBlends = [
-            {
-                name: "Garam Masala",
-                region: "India",
-                flag: "🇮🇳",
-                ingredients: ["cumin seed", "coriander seed", "black cardamom", "green cardamom", "cinnamon", "clove", "bay leaf", "mace", "nutmeg", "star anise", "black pepper", "fennel seed"]
-            },
-            {
-                name: "Berbere",
-                region: "Ethiopia",
-                flag: "🇪🇹",
-                ingredients: ["hot peppers", "black pepper", "fenugreek", "ginger", "cardamom", "coriander", "cinnamon", "ajwain", "cumin", "allspice", "nutmeg", "paprika"]
-            },
-            {
-                name: "Quatre Épices",
-                region: "France",
-                flag: "🇫🇷",
-                ingredients: ["ground black or white pepper", "cloves", "nutmeg", "ginger"]
-            },
-            {
-                name: "Shichimi Togarashi",
-                region: "Japan",
-                flag: "🇯🇵",
-                ingredients: ["round chili pepper", "sansho or Japanese pepper", "roasted satsuma mandarin peel", "black or white sesame seeds", "hemp seeds or hearts", "ground ginger", "nori seaweed"]
-            },
-            {
-                name: "Old Bay Seasoning",
-                region: "USA",
-                flag: "🇺🇸",
-                ingredients: ["paprika", "celery salt", "crushed red pepper flake", "black pepper", "bay leaves", "dry mustard", "nutmeg", "ginger", "cloves", "mace", "cardamom", "allspice"]
-            },
-            {
-                name: "5 Chinese Spices",
-                region: "China",
-                flag: "🇨🇳",
-                ingredients: ["star anise", "fennel", "Sichuan pepper", "cinnamon", "clove"]
-            },
-            {
-                name: "Jerk Seasoning",
-                region: "Jamaica",
-                flag: "🇯🇲",
-                ingredients: ["pimento", "Scotch bonnet", "cloves", "cinnamon", "scallions", "nutmeg", "thyme", "garlic", "brown sugar", "ginger", "salt"]
-            },
-            {
-                name: "Ras el Hanout",
-                region: "Morocco",
-                flag: "🇲🇦",
-                ingredients: ["cardamom", "clove", "cinnamon", "coriander", "cumin", "paprika", "mace", "nutmeg", "peppercorn", "turmeric"]
-            },
-            {
-                name: "Baharat",
-                region: "Lebanon",
-                flag: "🇱🇧",
-                ingredients: ["black pepper", "coriander seed", "paprika", "cardamom", "nutmeg", "cumin seed", "cloves", "cinnamon"]
+        // BOOT
+        async function boot() {
+            setPrepMethod('saute');
+            const banner = document.getElementById('loadBanner');
+            try {
+                const res = await fetch('flavor_data/ahn_flavor_network.json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                AHN = await res.json();
+
+                ingrBySlug = {};
+                compSets = AHN.ingredients.map(ing => {
+                    ingrBySlug[ing.id] = ing;
+                    return new Set(ing.compIds);
+                });
+
+                banner.hidden = true;
+                egoCenterIdx = ingrBySlug['coffee'] ? ingrBySlug['coffee'].idx : 0;
+                inlinePartnerIdx = ingrBySlug['beef'] ? ingrBySlug['beef'].idx : 1;
+
+                loadPreset('mirepoix');
+                renderAtlas();
+                renderNetworkLab();
+
+                let initTab = 'kitchen';
+                try {
+                    const p = new URLSearchParams(window.location.search).get('tab');
+                    if (['kitchen', 'network', 'atlas'].includes(p)) initTab = p;
+                } catch (e) {}
+                switchTab(initTab);
+            } catch (err) {
+                console.error(err);
+                banner.classList.add('error');
+                banner.textContent = 'Could not load flavor_data/ahn_flavor_network.json. If opening locally via file://, serve this directory over HTTP or view on GitHub Pages.';
+                renderAtlas();
             }
-        ];
-
-        function renderSpiceBlends() {
-            const grid = document.getElementById("spice-blends-grid");
-            grid.innerHTML = '';
-
-            spiceBlends.forEach((blend, index) => {
-                const card = document.createElement("div");
-                card.className = "spice-card";
-                card.style.animation = `fadeIn 0.5s ease-out ${index * 0.1}s both`;
-
-                // Header section
-                const header = document.createElement("div");
-                header.className = "spice-card-header";
-
-                const flag = document.createElement("span");
-                flag.className = "spice-flag";
-                flag.textContent = blend.flag;
-
-                const titleWrapper = document.createElement("div");
-                titleWrapper.className = "spice-title-wrapper";
-
-                const title = document.createElement("span");
-                title.className = "spice-title";
-                title.textContent = blend.name;
-
-                const region = document.createElement("span");
-                region.className = "spice-region";
-                region.textContent = blend.region;
-
-                titleWrapper.appendChild(title);
-                titleWrapper.appendChild(region);
-                header.appendChild(flag);
-                header.appendChild(titleWrapper);
-
-                // Ingredients section
-                const ingredientsContainer = document.createElement("div");
-                ingredientsContainer.className = "spice-ingredients";
-
-                blend.ingredients.forEach(ingredient => {
-                    const tag = document.createElement("span");
-                    tag.className = "spice-ingredient-tag";
-                    tag.textContent = ingredient;
-                    ingredientsContainer.appendChild(tag);
-                });
-
-                card.appendChild(header);
-                card.appendChild(ingredientsContainer);
-                grid.appendChild(card);
-            });
         }
 
-        // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => {
-            if (selectEl) {
-                selectEl.value = "beef";
-                selectEl.dispatchEvent(new Event("change"));
-            }
-            renderRegions();
-            renderSpiceBlends();
-        });
+            const searchEl = document.getElementById('ingredientSearch');
+            searchEl.addEventListener('input', renderAutocomplete);
+            searchEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const first = document.querySelector('#autocompleteList .autocomplete-item');
+                    if (first) {
+                        e.preventDefault();
+                        first.click();
+                    }
+                }
+            });
 
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.search-add-wrap')) {
+                    document.getElementById('autocompleteList').hidden = true;
+                }
+            });
+
+            document.getElementById('vennModal').addEventListener('click', (e) => {
+                if (e.target.id === 'vennModal') closeVennModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeVennModal();
+            });
+
+            boot();
+        });
     </script>
 </body>
 
