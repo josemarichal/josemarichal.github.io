@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE THIRD MIND — Burroughs / Gysin Cut-Up Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mat-bg: #171614;
+      --mat-grid: rgba(212, 162, 83, 0.055);
+      --mat-grid-major: rgba(212, 162, 83, 0.11);
+      --desk-panel: #211f1b;
+      --desk-panel-border: #3a352c;
+      --desk-inset: #13120f;
+      --paper-cream: #f4efe2;
+      --paper-warm: #f6f1e3;
+      --paper-sage: #e7ece4;
+      --paper-manilla: #f4ebd0;
+      --paper-airmail: #e4ebf0;
+      --paper-dark-text: #1b1a17;
+      --paper-muted: #5b5549;
+      --ink-light: #efeadd;
+      --ink-muted: #a69f90;
+      --crimson: #b82924;
+      --crimson-hover: #d1342e;
+      --crimson-glow: rgba(184, 41, 36, 0.35);
+      --ochre: #d4a253;
+      --ochre-tape: rgba(212, 162, 83, 0.85);
+      --brass-border: #5a503f;
+      --font-display: 'Special Elite', 'Courier New', Courier, monospace;
+      --font-mono: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --shadow-paper: 0 3px 10px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.45);
+      --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--mat-bg);
+      background-image:
+        linear-gradient(to right, var(--mat-grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mat-grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--mat-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mat-grid) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      line-height: 1.5;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    /* --- Top Header Bar --- */
+    .topbar {
+      background: linear-gradient(180deg, #1d1b18 0%, #141310 100%);
+      border-bottom: 2px solid var(--desk-panel-border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-stamp {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--crimson);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--crimson);
+      background: rgba(184, 41, 36, 0.08);
+      transform: rotate(-4deg);
+      user-select: none;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 0.06em;
+      color: var(--paper-cream);
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-top: 2px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .desk-btn {
+      background: var(--desk-panel);
+      color: var(--ink-light);
+      border: 1px solid var(--brass-border);
+      border-radius: 3px;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .desk-btn:hover {
+      background: #2d2922;
+      border-color: var(--ochre);
+      color: #fff;
+    }
+
+    .desk-btn.active {
+      background: rgba(212, 162, 83, 0.18);
+      border-color: var(--ochre);
+      color: var(--ochre);
+    }
+
+    .desk-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .desk-btn-crimson {
+      background: var(--crimson);
+      border-color: #d94640;
+      color: #fff8f5;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.55rem 1.25rem;
+      letter-spacing: 0.08em;
+      box-shadow: 0 3px 12px var(--crimson-glow);
+    }
+
+    .desk-btn-crimson:hover {
+      background: var(--crimson-hover);
+      border-color: #f0605a;
+      transform: translateY(-1px);
+    }
+
+    .desk-btn-crimson:active {
+      transform: translateY(0);
+    }
+
+    /* --- Main Container --- */
+    .studio-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    /* --- Classic Collisions Strip --- */
+    .collisions-bar {
+      background: rgba(33, 31, 27, 0.92);
+      border: 1px solid var(--desk-panel-border);
+      border-radius: 4px;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .collisions-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bar-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ochre);
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    .collision-chip {
+      background: var(--desk-inset);
+      border: 1px solid #443e33;
+      color: #ded7c8;
+      border-radius: 3px;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .collision-chip:hover {
+      border-color: var(--ochre);
+      color: var(--ochre);
+      background: #23201a;
+    }
+
+    .source-manage-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* --- Source Desk --- */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .source-card {
+      background: var(--desk-panel);
+      border: 1px solid var(--desk-panel-border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .source-card[data-source="A"] { border-top: 3px solid #dfd3b4; }
+    .source-card[data-source="B"] { border-top: 3px solid #9ab493; }
+    .source-card[data-source="C"] { border-top: 3px solid #d4a253; }
+    .source-card[data-source="D"] { border-top: 3px solid #7ea6bd; }
+
+    .source-head {
+      padding: 0.55rem 0.85rem;
+      background: #1a1815;
+      border-bottom: 1px solid var(--desk-panel-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .source-id {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .source-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+      display: inline-block;
+    }
+
+    .swatch-A { background: var(--paper-warm); }
+    .swatch-B { background: var(--paper-sage); }
+    .swatch-C { background: var(--paper-manilla); }
+    .swatch-D { background: var(--paper-airmail); }
+
+    .word-count {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .source-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-select {
+      background: var(--desk-inset);
+      color: var(--ink-light);
+      border: 1px solid var(--brass-border);
+      border-radius: 3px;
+      padding: 0.28rem 0.45rem;
+      font-size: 0.73rem;
+      max-width: 230px;
+      cursor: pointer;
+    }
+
+    .mini-btn {
+      background: #2b2822;
+      color: #d6cfc0;
+      border: 1px solid #494235;
+      border-radius: 3px;
+      padding: 0.26rem 0.5rem;
+      font-size: 0.71rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--ochre);
+      color: #fff;
+    }
+
+    .mini-btn.danger:hover {
+      border-color: var(--crimson);
+      color: #ff9c97;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .source-textarea {
+      width: 100%;
+      min-height: 175px;
+      resize: vertical;
+      border: none;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--paper-dark-text);
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .source-card[data-source="A"] .source-textarea { background: var(--paper-warm); }
+    .source-card[data-source="B"] .source-textarea { background: var(--paper-sage); }
+    .source-card[data-source="C"] .source-textarea { background: var(--paper-manilla); }
+    .source-card[data-source="D"] .source-textarea { background: var(--paper-airmail); }
+
+    /* --- Cutting Rig / Mode Selector --- */
+    .rig-panel {
+      background: var(--desk-panel);
+      border: 1px solid var(--desk-panel-border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #181613;
+      border-bottom: 1px solid var(--desk-panel-border);
+    }
+
+    .mode-tab {
+      flex: 1 1 180px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--desk-panel-border);
+      border-bottom: 3px solid transparent;
+      color: var(--ink-muted);
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:last-child {
+      border-right: none;
+    }
+
+    .mode-tab:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-light);
+    }
+
+    .mode-tab.active {
+      background: var(--desk-panel);
+      border-bottom-color: var(--crimson);
+      color: var(--paper-cream);
+    }
+
+    .mode-tab-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mode-tab-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .mode-tab.active .mode-tab-sub {
+      color: var(--ochre);
+    }
+
+    .mode-controls {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--desk-panel-border);
+      background: #23201b;
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .control-field {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      color: #dcd5c5;
+    }
+
+    .control-field select {
+      background: var(--desk-inset);
+      color: var(--ink-light);
+      border: 1px solid var(--brass-border);
+      border-radius: 3px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.76rem;
+    }
+
+    .control-field input[type="range"] {
+      accent-color: var(--crimson);
+      width: 120px;
+      cursor: pointer;
+    }
+
+    .control-field input[type="checkbox"] {
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .range-badge {
+      display: inline-block;
+      min-width: 38px;
+      text-align: center;
+      background: var(--desk-inset);
+      border: 1px solid #443e33;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      color: var(--ochre);
+    }
+
+    /* Quadrant Mini Diagram */
+    .quad-diagram-wrap {
+      padding: 0.85rem 1.1rem;
+      background: #1b1915;
+      border-bottom: 1px solid var(--desk-panel-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .quad-diagram-wrap[hidden] {
+      display: none;
+    }
+
+    .quad-paper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 150px;
+      background: var(--paper-cream);
+      color: var(--paper-dark-text);
+      border: 1px solid #998f7a;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      position: relative;
+      font-family: var(--font-display);
+    }
+
+    .quad-cell {
+      padding: 0.45rem 0.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      border: 1px dashed rgba(184, 41, 36, 0.65);
+    }
+
+    .quad-caption {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .quad-caption strong {
+      color: var(--ochre);
+    }
+
+    /* --- Action & View Toolbar --- */
+    .action-bar {
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: #1d1b17;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--brass-border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      background: var(--desk-inset);
+      color: var(--ink-muted);
+      border: none;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--ochre);
+      color: #161411;
+      font-weight: 700;
+    }
+
+    /* --- Output Workbench --- */
+    .workbench-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .workbench-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--paper-cream);
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .workbench-meta {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .strip-desk {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 1.35rem;
+      background: rgba(16, 15, 13, 0.72);
+      border: 1px dashed var(--brass-border);
+      border-radius: 4px;
+      min-height: 240px;
+    }
+
+    .strip-card {
+      position: relative;
+      background: var(--paper-cream);
+      color: var(--paper-dark-text);
+      padding: 0.65rem 0.8rem 0.55rem;
+      border-radius: 2px;
+      box-shadow: var(--shadow-paper);
+      max-width: 100%;
+      flex: 0 1 auto;
+      min-width: 195px;
+      border-left: 3px solid rgba(0, 0, 0, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      cursor: grab;
+    }
+
+    .strip-card:active {
+      cursor: grabbing;
+    }
+
+    .strip-card:hover {
+      box-shadow: var(--shadow-lift);
+      z-index: 4;
+    }
+
+    .strip-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.98) !important;
+    }
+
+    .strip-card.drag-over {
+      outline: 2px dashed var(--crimson);
+      outline-offset: 3px;
+    }
+
+    .strip-card.pinned {
+      box-shadow: 0 0 0 2px var(--ochre), var(--shadow-paper);
+    }
+
+    .strip-card.pinned::before {
+      content: "PINNED";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: var(--ochre-tape);
+      color: #1c160b;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 1px 7px;
+      border-radius: 1px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .tints-on .strip-card[data-src="A"] { background: var(--paper-warm); border-left-color: #a89872; }
+    .tints-on .strip-card[data-src="B"] { background: var(--paper-sage); border-left-color: #5b7d53; }
+    .tints-on .strip-card[data-src="C"] { background: var(--paper-manilla); border-left-color: #b5842e; }
+    .tints-on .strip-card[data-src="D"] { background: var(--paper-airmail); border-left-color: #4f7791; }
+    .tints-on .strip-card[data-src="AXB"] {
+      background: linear-gradient(90deg, var(--paper-warm) 0%, var(--paper-warm) 49.5%, var(--paper-sage) 50.5%, var(--paper-sage) 100%);
+      border-left-color: var(--crimson);
+    }
+
+    .strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.32rem;
+    }
+
+    .strip-badge {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    .strip-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0.72;
+      transition: opacity 0.12s ease;
+    }
+
+    .strip-card:hover .strip-actions,
+    .strip-card:focus-within .strip-actions,
+    .strip-card.pinned .strip-actions {
+      opacity: 1;
+    }
+
+    .strip-icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #4a453b;
+      font-size: 0.73rem;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .strip-icon-btn:hover {
+      background: rgba(0, 0, 0, 0.08);
+      color: #000;
+    }
+
+    .strip-icon-btn.active-pin {
+      color: #8c5a00;
+      background: rgba(212, 162, 83, 0.28);
+    }
+
+    .strip-icon-btn.del:hover {
+      color: var(--crimson);
+      background: rgba(184, 41, 36, 0.1);
+    }
+
+    .strip-text {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--paper-dark-text);
+      word-break: break-word;
+    }
+
+    .strip-fold-seam {
+      color: var(--crimson);
+      font-weight: 700;
+      padding: 0 0.2rem;
+      opacity: 0.75;
+    }
+
+    .strip-edit-input {
+      width: 100%;
+      min-width: 220px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      padding: 0.35rem;
+      border: 1px solid var(--crimson);
+      background: #fffdf8;
+      color: var(--paper-dark-text);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    /* --- Manuscript View --- */
+    .manuscript-wrap {
+      display: none;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      background: rgba(14, 13, 11, 0.75);
+      border: 1px dashed var(--brass-border);
+      border-radius: 4px;
+    }
+
+    .manuscript-wrap.active {
+      display: flex;
+    }
+
+    .strip-desk.hidden {
+      display: none;
+    }
+
+    .manuscript-page {
+      width: 100%;
+      max-width: 820px;
+      background: var(--paper-cream);
+      color: var(--paper-dark-text);
+      padding: 2.4rem 2.6rem;
+      border-radius: 2px;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+      position: relative;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+      background-size: 100% 1.85rem;
+    }
+
+    .manuscript-page.has-fold-crease::after {
+      content: "";
+      position: absolute;
+      top: 1.4rem;
+      bottom: 1.4rem;
+      left: var(--fold-crease, 50%);
+      border-left: 2px dashed rgba(184, 41, 36, 0.38);
+      pointer-events: none;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(27, 26, 23, 0.38);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .crop-tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+    .crop-tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+    .crop-bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+    .crop-br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+    .manuscript-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(27, 26, 23, 0.22);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--paper-muted);
+    }
+
+    .manuscript-editor {
+      width: 100%;
+      min-height: 430px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      line-height: 1.85rem;
+      color: var(--paper-dark-text);
+      outline: none;
+      padding: 0;
+    }
+
+    /* --- Scrapbook Drawer & Field Guide Modal --- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 200;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .scrapbook-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 94vw);
+      background: #1d1b17;
+      border-left: 2px solid var(--ochre);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.22s ease;
+      box-shadow: -10px 0 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .scrapbook-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 1rem 1.2rem;
+      background: #141310;
+      border-bottom: 1px solid var(--desk-panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ochre);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .scrap-empty {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--desk-panel-border);
+      border-radius: 4px;
+    }
+
+    .scrap-card {
+      background: var(--paper-cream);
+      color: var(--paper-dark-text);
+      border-radius: 3px;
+      padding: 0.8rem 0.9rem;
+      box-shadow: var(--shadow-paper);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .scrap-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--paper-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .scrap-text {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 0.65rem;
+    }
+
+    .scrap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--paper-cream);
+      color: var(--paper-dark-text);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 4px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
+      border: 2px solid var(--ochre);
+      position: relative;
+    }
+
+    .modal-card h2 {
+      margin-top: 0;
+      font-family: var(--font-display);
+      color: var(--crimson);
+      border-bottom: 1px dashed rgba(27, 26, 23, 0.25);
+      padding-bottom: 0.5rem;
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 1.1rem 0 0.35rem;
+    }
+
+    .modal-card p, .modal-card li {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0.35rem 0;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--paper-dark-text);
+      color: var(--paper-cream);
+      border: none;
+      border-radius: 3px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #141310;
+      color: var(--ochre);
+      border: 1px solid var(--ochre);
+      padding: 0.5rem 1rem;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 300;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .sources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .manuscript-page {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    /* --- Print Clean Sheet --- */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      .topbar,
+      .collisions-bar,
+      .sources-grid,
+      .rig-panel,
+      .workbench-header,
+      .scrapbook-drawer,
+      .drawer-backdrop,
+      .modal-backdrop,
+      .toast,
+      .strip-actions,
+      .strip-badge {
+        display: none !important;
+      }
+
+      .studio-shell {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .strip-desk {
+        background: #fff;
+        border: none;
+        padding: 0;
+        display: block;
+      }
+
+      .strip-card {
+        box-shadow: none !important;
+        background: transparent !important;
+        border: none !important;
+        transform: none !important;
+        padding: 0.25rem 0;
+        display: block;
+        width: 100%;
+      }
+
+      .strip-card.pinned::before {
+        display: none;
+      }
+
+      .manuscript-wrap {
+        background: #fff;
+        border: none;
+        padding: 0;
+      }
+
+      .manuscript-page {
+        box-shadow: none;
+        padding: 0.25in;
+        max-width: 100%;
+      }
+
+      .manuscript-page.has-fold-crease::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-stamp" aria-hidden="true">&#9986;</div>
+      <div>
+        <h1 class="brand-title">THE THIRD MIND</h1>
+        <div class="brand-sub">William S. Burroughs / Brion Gysin Cut-Up Studio</div>
+      </div>
+    </div>
+    <nav class="topbar-nav" aria-label="Studio navigation">
+      <a href="just_for_fun.html" class="desk-btn">&larr; Just for Fun</a>
+      <button type="button" id="btnFieldGuide" class="desk-btn">Field Guide</button>
+      <button type="button" id="btnScrapbook" class="desk-btn">Scrapbook (<span id="scrapCount">0</span>)</button>
+      <button type="button" id="btnSound" class="desk-btn" aria-pressed="false">Sound: Off</button>
+    </nav>
+  </header>
+
+  <main class="studio-shell">
+    <!-- Classic Collisions Presets & Source Count -->
+    <section class="collisions-bar" aria-label="Classic paired presets">
+      <div class="collisions-left">
+        <span class="bar-label">Classic Collisions:</span>
+        <button type="button" class="collision-chip" data-collision="wasteland-cyber">Waste Land &times; Cybernetic Memo</button>
+        <button type="button" class="collision-chip" data-collision="tempest-algo">Tempest &times; Algorithmic Theory</button>
+        <button type="button" class="collision-chip" data-collision="rimbaud-tangier">Rimbaud &times; Tangier Noir</button>
+        <button type="button" class="collision-chip" data-collision="frankenstein-dada">Frankenstein &times; Dadaist Manifesto</button>
+      </div>
+      <div class="source-manage-btns">
+        <button type="button" id="btnAddSourceC" class="mini-btn">+ Add Source C</button>
+        <button type="button" id="btnAddSourceD" class="mini-btn">+ Add Source D</button>
+      </div>
+    </section>
+
+    <!-- Source Desk -->
+    <section id="sourcesGrid" class="sources-grid" aria-label="Source texts"></section>
+
+    <!-- Cut-Up Engines & Controls -->
+    <section class="rig-panel" aria-label="Cut-up engine controls">
+      <div class="mode-tabs" role="tablist" aria-label="Cut-up methods">
+        <button type="button" class="mode-tab active" data-mode="quadrant" role="tab" aria-selected="true">
+          <span class="mode-tab-title">&#9986;&#65039; 4-Quadrant Page Cut</span>
+          <span class="mode-tab-sub">Gysin 1959 &middot; Beat Hotel</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="foldin" role="tab" aria-selected="false">
+          <span class="mode-tab-title">&#128196; Fold-In</span>
+          <span class="mode-tab-sub">Burroughs &middot; Nova Express</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="phrase" role="tab" aria-selected="false">
+          <span class="mode-tab-title">&#128298; Phrase Scissors</span>
+          <span class="mode-tab-sub">Variable Cut-Up Strips</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="tape" role="tab" aria-selected="false">
+          <span class="mode-tab-title">&#127902;&#65039; Tape Splice-In</span>
+          <span class="mode-tab-sub">The Ticket That Exploded</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="dada" role="tab" aria-selected="false">
+          <span class="mode-tab-title">&#127913; Dadaist Hat</span>
+          <span class="mode-tab-sub">Tristan Tzara 1920</span>
+        </button>
+      </div>
+
+      <!-- Mode-specific controls -->
+      <div id="modeControls" class="mode-controls"></div>
+
+      <!-- Optional 4-Quadrant Diagram -->
+      <div id="quadDiagramWrap" class="quad-diagram-wrap">
+        <div class="quad-paper" aria-hidden="true">
+          <div class="quad-cell" id="qCell1">Q1</div>
+          <div class="quad-cell" id="qCell2">Q2</div>
+          <div class="quad-cell" id="qCell3">Q3</div>
+          <div class="quad-cell" id="qCell4">Q4</div>
+        </div>
+        <div class="quad-caption" id="quadCaption">
+          <strong>Gysin's Page Slice:</strong> One sheet is quartered vertically and horizontally into Q1–Q4, then reassembled across the cut line so left halves collide directly into opposing right halves.
+        </div>
+      </div>
+
+      <!-- Main Action Bar -->
+      <div class="action-bar">
+        <div class="action-group">
+          <button type="button" id="btnCut" class="desk-btn desk-btn-crimson">&#9986;&#65039; CUT / RE-MIX</button>
+          <button type="button" id="btnUndo" class="desk-btn" disabled title="Undo last action">&#8630; Undo</button>
+          <button type="button" id="btnRedo" class="desk-btn" disabled title="Redo">&#8631; Redo</button>
+        </div>
+
+        <div class="action-group">
+          <div class="segmented" role="group" aria-label="View mode">
+            <button type="button" id="viewDeskBtn" class="seg-btn active">Strip Desk</button>
+            <button type="button" id="viewManuscriptBtn" class="seg-btn">Manuscript</button>
+          </div>
+          <button type="button" id="btnTints" class="desk-btn active" aria-pressed="true">Source Tints</button>
+          <button type="button" id="btnTilt" class="desk-btn active" aria-pressed="true">Paper Tilt</button>
+        </div>
+
+        <div class="action-group">
+          <button type="button" id="btnSaveAll" class="desk-btn">Save to Scrapbook</button>
+          <button type="button" id="btnCopy" class="desk-btn">Copy Text</button>
+          <button type="button" id="btnDownload" class="desk-btn">Download .txt</button>
+          <button type="button" id="btnPrint" class="desk-btn">Print / PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Output Workbench -->
+    <section aria-label="Cut-up output desk">
+      <div class="workbench-header">
+        <h2 class="workbench-title">THE CUT-UP DESK</h2>
+        <div class="workbench-meta" id="workbenchMeta">0 strips &middot; Drag cards to reorder &middot; Double-click any slip to edit &middot; Ctrl+Enter to re-cut</div>
+      </div>
+
+      <div id="stripDesk" class="strip-desk tints-on"></div>
+
+      <div id="manuscriptWrap" class="manuscript-wrap">
+        <div id="manuscriptPage" class="manuscript-page">
+          <span class="crop-mark crop-tl" aria-hidden="true"></span>
+          <span class="crop-mark crop-tr" aria-hidden="true"></span>
+          <span class="crop-mark crop-bl" aria-hidden="true"></span>
+          <span class="crop-mark crop-br" aria-hidden="true"></span>
+          <div class="manuscript-header">
+            <span id="manuscriptLabel">MANUSCRIPT SHEET // CUT-UP ASSEMBLY</span>
+            <span id="manuscriptWordCount">0 words</span>
+          </div>
+          <textarea id="manuscriptEditor" class="manuscript-editor" aria-label="Editable assembled manuscript"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scrapbook Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="scrapbookDrawer" class="scrapbook-drawer" aria-label="Saved clippings scrapbook">
+    <div class="drawer-head">
+      <h2>Commonplace Scrapbook</h2>
+      <button type="button" id="btnCloseDrawer" class="mini-btn">Close &times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Field Guide Modal -->
+  <div id="guideBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <button type="button" id="btnCloseGuide" class="modal-close">Close &times;</button>
+      <h2 id="guideTitle">Field Guide: How the Cut-Up Machine Works</h2>
+      <p><em>"When you cut into the present, the future leaks out."</em> &mdash; William S. Burroughs. Built with Brion Gysin in Paris's Beat Hotel (1959), the cut-up was never mere randomness: it was a counter-control method designed to fracture pre-scripted language habits, bureaucratic syntax, and media conditioning.</p>
+
+      <h3>1. 4-Quadrant Page Cut (Gysin, 1959)</h3>
+      <p>Gysin accidentally sliced through stacked newspapers with a Stanley blade. You divide a page down the middle vertically and across horizontally into four quarters (Q1–Q4), then pair left halves directly into opposite right halves across the seam.</p>
+
+      <h3>2. The Fold-In Method (<em>Nova Express</em>)</h3>
+      <p>Burroughs refined the scissors into the fold-in: take one page, fold it lengthwise down the center (or adjustable seam), and lay it directly onto a second page so line <em>i</em> of Source A reads seamlessly across the crease into the right half of line <em>i</em> of Source B.</p>
+
+      <h3>3. Phrase Scissors &amp; Tape Splice-In (<em>The Ticket That Exploded</em>)</h3>
+      <p>Phrase Scissors lets you tune chunk rhythm (from terse 2–4 word bursts to full sentences) and <strong>pin</strong> strong lines in place with masking tape while re-cutting around them. Tape Splice-In preserves Source A's backbone while splicing short magnetic bursts from Sources B–D directly into the stream.</p>
+
+      <h3>4. Dadaist Hat (Tristan Tzara, 1920) &amp; Recursive Generation</h3>
+      <p>Tzara's newspaper-and-bag word lottery breaks syntax down to individual words drawn without replacement. Once you find strong mutations, save them to the <strong>Scrapbook</strong> and click <strong>Load &rarr; Source A</strong> to run second- and third-generation recursive cut-ups.</p>
+
+      <p style="font-family: var(--font-mono); font-size: 0.78rem; margin-top: 1rem;">Shortcuts: <strong>Ctrl + Enter</strong> or <strong>Alt + C</strong> triggers a fresh cut.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         BUILT-IN LITERARY & THEORETICAL CORPUS (Public Domain + Original)
+         ========================================================= */
+      const PRESETS = [
+        {
+          id: 'wasteland',
+          label: 'T. S. Eliot — The Waste Land (1922)',
+          text:
+`April is the cruellest month, breeding
+Lilacs out of the dead land, mixing
+Memory and desire, stirring
+Dull roots with spring rain.
+Winter kept us warm, covering
+Earth in forgetful snow, feeding
+A little life with dried tubers.
+Summer surprised us, coming over the Starnbergersee
+With a shower of rain; we stopped in the colonnade,
+And went on in sunlight, into the Hofgarten,
+And drank coffee, and talked for an hour.
+And when we were children, staying at the archduke's,
+My cousin's, he took me out on a sled,
+And I was frightened. He said, Marie,
+Marie, hold on tight. And down we went.
+In the mountains, there you feel free.
+I read, much of the night, and go south in the winter.
+What are the roots that clutch, what branches grow
+Out of this stony rubbish? Son of man,
+You cannot say, or guess, for you know only
+A heap of broken images, where the sun beats,
+And the dead tree gives no shelter, the cricket no relief,
+And the dry stone no sound of water.`
+        },
+        {
+          id: 'tempest',
+          label: 'Shakespeare — The Tempest (Act IV)',
+          text:
+`Our revels now are ended. These our actors,
+As I foretold you, were all spirits and
+Are melted into air, into thin air:
+And, like the baseless fabric of this vision,
+The cloud-capp'd towers, the gorgeous palaces,
+The solemn temples, the great globe itself,
+Yea, all which it inherit, shall dissolve
+And, like this insubstantial pageant faded,
+Leave not a rack behind. We are such stuff
+As dreams are made on, and our little life
+Is rounded with a sleep. Sir, I am vex'd;
+Bear with my weakness; my old brain is troubled:
+Be not disturb'd with my infirmity:
+If you be pleased, retire into my cell
+And there repose: a turn or two I'll walk,
+To still my beating mind.`
+        },
+        {
+          id: 'tzara',
+          label: 'Tristan Tzara — Dadaist Poem (1920)',
+          text:
+`Take a newspaper.
+Take some scissors.
+Choose from this paper an article of the length you want to make your poem.
+Cut out the article.
+Next carefully cut out each of the words that makes up this article and put them all in a bag.
+Shake gently.
+Next take out each cutting one after the other.
+Copy conscientiously in the order in which they left the bag.
+The poem will resemble you.
+And there you are — an infinitely original author of charming sensibility, even though unappreciated by the vulgar herd.`
+        },
+        {
+          id: 'rimbaud',
+          label: 'Arthur Rimbaud — Season in Hell / Illuminations',
+          text:
+`Once, if I remember rightly, my life was a feast where all hearts opened, and all wines flowed.
+One evening I sat Beauty on my knees — And I found her bitter — And I reviled her.
+I armed myself against Justice. I fled.
+O witches, O misery, O hatred, to you has my treasure been entrusted!
+As soon as the idea of the Deluge had subsided, a hare stopped in the clover and swaying flowerbells, and said a prayer to the rainbow, through the spider's web.
+Oh! the precious stones that began to hide, and the flowers that already looked around.
+In the great dirty street the butcher stalls rose up, and the boats were drawn toward the sea stacked high as in old engravings.`
+        },
+        {
+          id: 'frankenstein',
+          label: 'Mary Shelley — Frankenstein (1818)',
+          text:
+`It was on a dreary night of November that I beheld the accomplishment of my toils.
+With an anxiety that almost amounted to agony, I collected the instruments of life around me, that I might infuse a spark of being into the lifeless thing that lay at my feet.
+It was already one in the morning; the rain pattered dismally against the panes, and my candle was nearly burnt out, when, by the glimmer of the half-extinguished light, I saw the dull yellow eye of the creature open.
+It breathed hard, and a convulsive motion agitated its limbs.
+How can I describe my emotions at this catastrophe, or how delineate the wretch whom with such infinite pains and care I had endeavoured to form?`
+        },
+        {
+          id: 'tangier',
+          label: 'Tangier Noir / Pulp Dispatch (Original)',
+          text:
+`The ceiling fan clicks out Morse code above the harbor shutters while salt fog curls through the iron grate.
+Yesterday's telegrams smell of wet newsprint, bitter mint, and spilled typewriter oil along the Boulevard Pasteur.
+Someone slipped a razor blade inside the binding of the shipping ledger before the midnight ferry cleared Gibraltar.
+Static breaks over the shortwave receiver: two voices argue in numbered coordinates while gulls circle the breakwater lamps.
+Under the awning of the cafe, an ink-stained passport changes hands beside half-empty espresso cups and torn bus tickets.`
+        },
+        {
+          id: 'cybernetic',
+          label: 'Cold War Cybernetic Control Memo (Original)',
+          text:
+`Directive 44-B instructs sector stations to calibrate feedback loops at six-hour intervals across all municipal telemetry nodes.
+Deviation from predicted behavioral baselines triggers pre-emptive routing adjustments prior to human supervisory review.
+Redundant voice channels are stripped of emotional cadence, indexed by frequency spectrum, and archived on magnetic tape reels.
+Agents must verify that operator habits conform smoothly to standard interface prompts without measurable hesitation.
+Any anomaly in signal latency indicates unauthorized friction between the local relay desk and the central calculating room.`
+        },
+        {
+          id: 'algorithmic',
+          label: 'Algorithmic Governmentality & Habits (Original)',
+          text:
+`Pre-emptive governance bypasses slow public argument and acts straight upon sub-individual traces before consent can form.
+Statistical correlation replaces contested law with frictionless recommendation feeds, nudging citizens along lines of least resistance.
+Where print culture cultivated hesitation, silent reading, and due process, automated interfaces compress the gap between impulse and click.
+Subjects no longer confront visible sovereign commands; they inhabit personalized milieus tuned continuously to predict their next move.
+To fracture the predictive loop, one must interrupt the habitual syntax of the screen and recover room for the unexpected.`
+        }
+      ];
+
+      /* =========================================================
+         STATE MANAGEMENT
+         ========================================================= */
+      const SCRAPBOOK_KEY = 'burroughs_cutup_scrapbook_v1';
+      const MAX_HISTORY = 20;
+
+      const state = {
+        activeSources: ['A', 'B'],
+        sources: {
+          A: { presetId: 'wasteland', text: PRESETS[0].text },
+          B: { presetId: 'cybernetic', text: PRESETS[6].text },
+          C: { presetId: 'tangier', text: PRESETS[5].text },
+          D: { presetId: 'algorithmic', text: PRESETS[7].text }
+        },
+        mode: 'quadrant',
+        view: 'desk',
+        tints: true,
+        tilt: true,
+        sound: false,
+        settings: {
+          quadIncludeAll: true,
+          quadOrder: 'classic', // classic, diagonal, reverse, random
+          quadDiagram: true,
+          foldPos: 50,
+          foldOffset: true,
+          foldReverse: false,
+          phraseRhythm: 'burroughs', // short, burroughs, long, clause, sentence
+          phraseLimit: 24,
+          phraseAll: false,
+          tapeDensity: 35,
+          dadaFormat: 'lines' // lines, prose
+        },
+        strips: [],
+        manuscriptDirty: false,
+        manuscriptText: '',
+        history: [],
+        redoStack: [],
+        scrapbook: [],
+        dragId: null
+      };
+
+      /* =========================================================
+         UTILITY & PURE CUT-UP ENGINE FUNCTIONS
+         ========================================================= */
+      let uidCounter = 1;
+      function nextId() {
+        uidCounter += 1;
+        return 's_' + uidCounter + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function shuffle(arr, rng) {
+        const rand = rng || Math.random;
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function cleanWords(text) {
+        return String(text || '').trim().split(/\s+/).filter(Boolean);
+      }
+
+      function countWords(text) {
+        return cleanWords(text).length;
+      }
+
+      function wrapToPageLines(text, maxChars) {
+        const limit = maxChars || 66;
+        const rawLines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const out = [];
+        for (const line of rawLines) {
+          if (line.length <= limit) {
+            out.push(line);
+            continue;
+          }
+          const words = line.split(/\s+/);
+          let cur = '';
+          for (const w of words) {
+            if (!cur) {
+              cur = w;
+            } else if ((cur + ' ' + w).length <= limit) {
+              cur += ' ' + w;
+            } else {
+              out.push(cur);
+              cur = w;
+            }
+          }
+          if (cur) out.push(cur);
+        }
+        return out;
+      }
+
+      function splitLineAtFraction(line, fraction) {
+        const words = cleanWords(line);
+        if (words.length <= 1) {
+          return { left: line.trim(), right: '' };
+        }
+        let idx = Math.round(words.length * fraction);
+        if (idx < 1) idx = 1;
+        if (idx >= words.length) idx = words.length - 1;
+        return {
+          left: words.slice(0, idx).join(' '),
+          right: words.slice(idx).join(' ')
+        };
+      }
+
+      function getNonEmptySources(sourceList) {
+        return sourceList.filter(s => String(s.text || '').trim().length > 0);
+      }
+
+      // 1. 4-Quadrant Page Cut (Gysin 1959)
+      function runQuadrantCut(sourceList, settings, rng) {
+        const rand = rng || Math.random;
+        const active = getNonEmptySources(sourceList);
+        if (!active.length) return [];
+
+        let labeledLines = [];
+        if (settings.quadIncludeAll && active.length > 1) {
+          const perSource = active.map(src =>
+            wrapToPageLines(src.text, 64).map(line => ({ line, src: src.id }))
+          );
+          const maxLen = Math.max(...perSource.map(a => a.length));
+          for (let i = 0; i < maxLen; i++) {
+            for (const bucket of perSource) {
+              if (bucket[i]) labeledLines.push(bucket[i]);
+            }
+          }
+        } else {
+          labeledLines = wrapToPageLines(active[0].text, 64).map(line => ({ line, src: active[0].id }));
+        }
+
+        if (labeledLines.length < 2) {
+          // Break single line cleanly into multiple lines if ultra-short
+          const words = cleanWords(labeledLines.map(x => x.line).join(' '));
+          labeledLines = [];
+          for (let i = 0; i < words.length; i += 6) {
+            labeledLines.push({ line: words.slice(i, i + 6).join(' '), src: active[0].id });
+          }
+        }
+        if (labeledLines.length < 2) return [];
+
+        const midRow = Math.max(1, Math.ceil(labeledLines.length / 2));
+        const topHalf = labeledLines.slice(0, midRow);
+        const bottomHalf = labeledLines.slice(midRow);
+
+        const Q1 = [], Q2 = [], Q3 = [], Q4 = [];
+        topHalf.forEach(item => {
+          const sp = splitLineAtFraction(item.line, 0.5);
+          Q1.push({ text: sp.left, src: item.src });
+          Q2.push({ text: sp.right || sp.left, src: item.src });
+        });
+        bottomHalf.forEach(item => {
+          const sp = splitLineAtFraction(item.line, 0.5);
+          Q3.push({ text: sp.left, src: item.src });
+          Q4.push({ text: sp.right || sp.left, src: item.src });
+        });
+
+        const quads = { Q1, Q2, Q3, Q4 };
+        let pairs;
+        if (settings.quadOrder === 'diagonal') {
+          pairs = [['Q4', 'Q1'], ['Q2', 'Q3']];
+        } else if (settings.quadOrder === 'reverse') {
+          pairs = [['Q2', 'Q3'], ['Q4', 'Q1']];
+        } else if (settings.quadOrder === 'random') {
+          const lefts = shuffle(['Q1', 'Q3'], rand);
+          const rights = shuffle(['Q2', 'Q4'], rand);
+          pairs = [[lefts[0], rights[1]], [lefts[1], rights[0]]];
+          if (rand() > 0.5) pairs = [[rights[0], lefts[0]], [rights[1], lefts[1]]];
+        } else {
+          pairs = [['Q1', 'Q4'], ['Q3', 'Q2']];
+        }
+
+        const results = [];
+        pairs.forEach(([lKey, rKey]) => {
+          const leftArr = quads[lKey];
+          const rightArr = quads[rKey];
+          const rows = Math.max(leftArr.length, rightArr.length);
+          for (let i = 0; i < rows; i++) {
+            const L = leftArr[i % leftArr.length];
+            const R = rightArr[i % rightArr.length];
+            const combined = [L.text, R.text].filter(Boolean).join(' ');
+            if (combined.trim()) {
+              const srcTag = L.src === R.src ? L.src : (L.src + '×' + R.src);
+              results.push({
+                text: combined,
+                src: L.src,
+                badge: lKey + '+' + rKey + ' · ' + srcTag
+              });
+            }
+          }
+        });
+
+        return results;
+      }
+
+      // 2. Fold-In (Burroughs Nova Express)
+      function runFoldIn(sourceList, settings) {
+        const active = getNonEmptySources(sourceList);
+        if (!active.length) return [];
+
+        const srcA = active[0];
+        const srcB = active.length > 1 ? active[1] : active[0];
+        const linesA = wrapToPageLines(srcA.text, 66);
+        let linesB = wrapToPageLines(srcB.text, 66);
+        if (!linesA.length || !linesB.length) return [];
+
+        if (settings.foldReverse) {
+          linesB = linesB.slice().reverse();
+        }
+        const offset = settings.foldOffset ? Math.max(1, Math.floor(linesB.length / 3)) : (srcA.id === srcB.id ? Math.max(1, Math.floor(linesB.length / 2)) : 0);
+        const frac = Math.min(0.8, Math.max(0.2, (settings.foldPos || 50) / 100));
+
+        const results = [];
+        for (let i = 0; i < linesA.length; i++) {
+          const lineA = linesA[i];
+          const lineB = linesB[(i + offset) % linesB.length];
+          const spA = splitLineAtFraction(lineA, frac);
+          const spB = splitLineAtFraction(lineB, frac);
+          const rightB = spB.right || spB.left;
+          const leftA = spA.left;
+          const combined = [leftA, rightB].filter(Boolean).join(' ');
+          if (combined.trim()) {
+            results.push({
+              text: combined,
+              leftPart: leftA,
+              rightPart: rightB,
+              src: srcA.id === srcB.id ? srcA.id : 'AXB',
+              badge: srcA.id + '×' + srcB.id + ' Fold'
+            });
+          }
+        }
+        return results;
+      }
+
+      // 3. Phrase Scissors (Variable Cut-Up)
+      function runPhraseScissors(sourceList, settings, rng) {
+        const rand = rng || Math.random;
+        const active = getNonEmptySources(sourceList);
+        if (!active.length) return [];
+
+        const chunks = [];
+        for (const src of active) {
+          const raw = src.text.trim();
+          if (settings.phraseRhythm === 'sentence') {
+            const parts = raw.split(/(?<=[.!?])\s+|\r?\n+/).map(s => s.trim()).filter(Boolean);
+            parts.forEach(p => chunks.push({ text: p, src: src.id, badge: 'Source ' + src.id }));
+          } else if (settings.phraseRhythm === 'clause') {
+            const parts = raw.split(/(?<=[,;:.!?—])\s+|\r?\n+/).map(s => s.trim()).filter(Boolean);
+            parts.forEach(p => chunks.push({ text: p, src: src.id, badge: 'Source ' + src.id }));
+          } else {
+            let minW = 3, maxW = 7;
+            if (settings.phraseRhythm === 'short') { minW = 2; maxW = 4; }
+            else if (settings.phraseRhythm === 'long') { minW = 6; maxW = 12; }
+            const words = cleanWords(raw);
+            let idx = 0;
+            while (idx < words.length) {
+              const span = minW + Math.floor(rand() * (maxW - minW + 1));
+              const slice = words.slice(idx, idx + span).join(' ');
+              if (slice) chunks.push({ text: slice, src: src.id, badge: 'Source ' + src.id });
+              idx += span;
+            }
+          }
+        }
+
+        const shuffled = shuffle(chunks, rand);
+        if (settings.phraseAll) return shuffled;
+        const cap = Math.max(1, Number(settings.phraseLimit) || 24);
+        return shuffled.slice(0, cap);
+      }
+
+      // 4. Tape Splice-In (The Ticket That Exploded)
+      function runTapeSplice(sourceList, settings, rng) {
+        const rand = rng || Math.random;
+        const active = getNonEmptySources(sourceList);
+        if (!active.length) return [];
+
+        const srcA = active[0];
+        const backbone = srcA.text.trim()
+          .split(/(?<=[.!?;])\s+|\r?\n+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const donors = active.length > 1 ? active.slice(1) : [srcA];
+        const burstPool = [];
+        for (const d of donors) {
+          const words = cleanWords(d.text);
+          let i = 0;
+          while (i < words.length) {
+            const len = 2 + Math.floor(rand() * 5); // 2-6 words
+            const clip = words.slice(i, i + len).join(' ');
+            if (clip) {
+              burstPool.push({
+                text: clip,
+                src: d.id,
+                badge: 'Splice ' + d.id
+              });
+            }
+            i += len;
+          }
+        }
+
+        const shuffledBursts = shuffle(burstPool, rand);
+        let burstCursor = 0;
+        const density = Math.min(0.75, Math.max(0.05, (settings.tapeDensity || 35) / 100));
+        const results = [];
+
+        for (const seg of backbone) {
+          results.push({
+            text: seg,
+            src: srcA.id,
+            badge: 'Backbone ' + srcA.id
+          });
+          if (shuffledBursts.length > 0 && rand() < density) {
+            const b = shuffledBursts[burstCursor % shuffledBursts.length];
+            burstCursor += 1;
+            results.push(b);
+          }
+        }
+        return results;
+      }
+
+      // 5. Dadaist Hat (Tristan Tzara 1920)
+      function runDadaistHat(sourceList, settings, rng) {
+        const rand = rng || Math.random;
+        const active = getNonEmptySources(sourceList);
+        if (!active.length) return [];
+
+        const bag = [];
+        for (const src of active) {
+          const words = cleanWords(src.text);
+          words.forEach(w => bag.push({ w, src: src.id }));
+        }
+        if (!bag.length) return [];
+
+        const drawn = shuffle(bag, rand);
+        const results = [];
+        let i = 0;
+
+        if (settings.dadaFormat === 'prose') {
+          while (i < drawn.length) {
+            const pSize = 18 + Math.floor(rand() * 14);
+            const group = drawn.slice(i, i + pSize);
+            const counts = {};
+            group.forEach(item => { counts[item.src] = (counts[item.src] || 0) + 1; });
+            const dom = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+            results.push({
+              text: group.map(g => g.w).join(' '),
+              src: dom,
+              badge: 'Hat Prose · ' + dom
+            });
+            i += pSize;
+          }
+        } else {
+          while (i < drawn.length) {
+            const lSize = 5 + Math.floor(rand() * 5); // 5-9 words
+            const group = drawn.slice(i, i + lSize);
+            const counts = {};
+            group.forEach(item => { counts[item.src] = (counts[item.src] || 0) + 1; });
+            const dom = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+            results.push({
+              text: group.map(g => g.w).join(' '),
+              src: dom,
+              badge: 'Hat Line · ' + dom
+            });
+            i += lSize;
+          }
+        }
+        return results;
+      }
+
+      // Pin Preservation Merge
+      function mergeWithPins(existingStrips, freshItems, rng) {
+        const rand = rng || Math.random;
+        const pinnedMap = {};
+        const pinnedIndices = [];
+
+        (existingStrips || []).forEach((s, idx) => {
+          if (s && s.pinned) {
+            pinnedMap[idx] = Object.assign({}, s);
+            pinnedIndices.push(idx);
+          }
+        });
+
+        const maxPinnedIdx = pinnedIndices.length ? Math.max(...pinnedIndices) : -1;
+        const totalSlots = Math.max(freshItems.length, maxPinnedIdx + 1);
+        const merged = [];
+        let freshCursor = 0;
+
+        for (let idx = 0; idx < totalSlots; idx++) {
+          if (pinnedMap[idx]) {
+            merged.push(pinnedMap[idx]);
+          } else if (freshCursor < freshItems.length) {
+            const item = freshItems[freshCursor++];
+            merged.push({
+              id: nextId(),
+              text: item.text,
+              src: item.src,
+              badge: item.badge,
+              leftPart: item.leftPart || null,
+              rightPart: item.rightPart || null,
+              pinned: false,
+              tilt: Number(((rand() - 0.5) * 2.4).toFixed(2))
+            });
+          }
+        }
+        return merged;
+      }
+
+      function generateCut(mode, sourceList, settings, existingStrips, rng) {
+        let fresh = [];
+        if (mode === 'quadrant') fresh = runQuadrantCut(sourceList, settings, rng);
+        else if (mode === 'foldin') fresh = runFoldIn(sourceList, settings);
+        else if (mode === 'phrase') fresh = runPhraseScissors(sourceList, settings, rng);
+        else if (mode === 'tape') fresh = runTapeSplice(sourceList, settings, rng);
+        else if (mode === 'dada') fresh = runDadaistHat(sourceList, settings, rng);
+        return mergeWithPins(existingStrips, fresh, rng);
+      }
+
+      // Expose testable core in Node without touching browser UI if running in CLI harness
+      if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+          PRESETS,
+          wrapToPageLines,
+          splitLineAtFraction,
+          runQuadrantCut,
+          runFoldIn,
+          runPhraseScissors,
+          runTapeSplice,
+          runDadaistHat,
+          mergeWithPins,
+          generateCut
+        };
+      }
+      if (typeof window === 'undefined' || typeof document === 'undefined') {
+        return;
+      }
+
+      /* =========================================================
+         WEB AUDIO FOLEY (Optional, OFF by default)
+         ========================================================= */
+      let audioCtx = null;
+      function playCutFoley() {
+        if (!state.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+
+          // Scissor paper snip (short bandpass-filtered white noise)
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.065);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(2400, now);
+          filter.Q.setValueAtTime(1.8, now);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+
+          // Crisp typewriter key click 45ms later
+          const osc = audioCtx.createOscillator();
+          const clickGain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now + 0.045);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.075);
+          clickGain.gain.setValueAtTime(0.12, now + 0.045);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          osc.connect(clickGain);
+          clickGain.connect(audioCtx.destination);
+          osc.start(now + 0.045);
+          osc.stop(now + 0.08);
+        } catch (err) {
+          // Ignore Web Audio restrictions cleanly
+        }
+      }
+
+      /* =========================================================
+         DOM REFERENCES & HELPERS
+         ========================================================= */
+      const els = {
+        sourcesGrid: document.getElementById('sourcesGrid'),
+        modeTabs: document.querySelectorAll('.mode-tab'),
+        modeControls: document.getElementById('modeControls'),
+        quadDiagramWrap: document.getElementById('quadDiagramWrap'),
+        qCell1: document.getElementById('qCell1'),
+        qCell2: document.getElementById('qCell2'),
+        qCell3: document.getElementById('qCell3'),
+        qCell4: document.getElementById('qCell4'),
+        quadCaption: document.getElementById('quadCaption'),
+        btnAddSourceC: document.getElementById('btnAddSourceC'),
+        btnAddSourceD: document.getElementById('btnAddSourceD'),
+        btnCut: document.getElementById('btnCut'),
+        btnUndo: document.getElementById('btnUndo'),
+        btnRedo: document.getElementById('btnRedo'),
+        viewDeskBtn: document.getElementById('viewDeskBtn'),
+        viewManuscriptBtn: document.getElementById('viewManuscriptBtn'),
+        btnTints: document.getElementById('btnTints'),
+        btnTilt: document.getElementById('btnTilt'),
+        btnSaveAll: document.getElementById('btnSaveAll'),
+        btnCopy: document.getElementById('btnCopy'),
+        btnDownload: document.getElementById('btnDownload'),
+        btnPrint: document.getElementById('btnPrint'),
+        stripDesk: document.getElementById('stripDesk'),
+        manuscriptWrap: document.getElementById('manuscriptWrap'),
+        manuscriptPage: document.getElementById('manuscriptPage'),
+        manuscriptLabel: document.getElementById('manuscriptLabel'),
+        manuscriptWordCount: document.getElementById('manuscriptWordCount'),
+        manuscriptEditor: document.getElementById('manuscriptEditor'),
+        workbenchMeta: document.getElementById('workbenchMeta'),
+        btnFieldGuide: document.getElementById('btnFieldGuide'),
+        guideBackdrop: document.getElementById('guideBackdrop'),
+        btnCloseGuide: document.getElementById('btnCloseGuide'),
+        btnScrapbook: document.getElementById('btnScrapbook'),
+        scrapCount: document.getElementById('scrapCount'),
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        scrapbookDrawer: document.getElementById('scrapbookDrawer'),
+        btnCloseDrawer: document.getElementById('btnCloseDrawer'),
+        drawerBody: document.getElementById('drawerBody'),
+        btnSound: document.getElementById('btnSound'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2100);
+      }
+
+      function cloneStrips(strips) {
+        return strips.map(s => Object.assign({}, s));
+      }
+
+      function pushHistory() {
+        state.history.push({
+          strips: cloneStrips(state.strips),
+          manuscriptText: state.manuscriptText,
+          manuscriptDirty: state.manuscriptDirty
+        });
+        if (state.history.length > MAX_HISTORY) {
+          state.history.shift();
+        }
+        state.redoStack = [];
+        updateUndoButtons();
+      }
+
+      function updateUndoButtons() {
+        els.btnUndo.disabled = state.history.length === 0;
+        els.btnRedo.disabled = state.redoStack.length === 0;
+      }
+
+      function getActiveSourceObjects() {
+        return state.activeSources.map(id => ({
+          id,
+          text: state.sources[id].text
+        }));
+      }
+
+      function assembleManuscriptText() {
+        if (state.manuscriptDirty) return state.manuscriptText;
+        return state.strips.map(s => s.text).join('\n');
+      }
+
+      /* =========================================================
+         RENDER SOURCES
+         ========================================================= */
+      function renderSources() {
+        els.sourcesGrid.innerHTML = '';
+
+        state.activeSources.forEach(srcId => {
+          const data = state.sources[srcId];
+          const card = document.createElement('article');
+          card.className = 'source-card';
+          card.setAttribute('data-source', srcId);
+
+          const head = document.createElement('div');
+          head.className = 'source-head';
+
+          const idWrap = document.createElement('div');
+          idWrap.className = 'source-id';
+          const swatch = document.createElement('span');
+          swatch.className = 'source-swatch swatch-' + srcId;
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = 'Source ' + srcId;
+          const wcSpan = document.createElement('span');
+          wcSpan.className = 'word-count';
+          wcSpan.id = 'wc-' + srcId;
+          wcSpan.textContent = '(' + countWords(data.text) + ' words)';
+          idWrap.append(swatch, labelSpan, wcSpan);
+
+          const tools = document.createElement('div');
+          tools.className = 'source-tools';
+
+          const select = document.createElement('select');
+          select.className = 'preset-select';
+          select.setAttribute('aria-label', 'Preset text for Source ' + srcId);
+          const customOpt = document.createElement('option');
+          customOpt.value = 'custom';
+          customOpt.textContent = '— Custom Text —';
+          select.appendChild(customOpt);
+          PRESETS.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.label;
+            select.appendChild(opt);
+          });
+          select.value = data.presetId || 'custom';
+
+          const fileInput = document.createElement('input');
+          fileInput.type = 'file';
+          fileInput.accept = '.txt,text/plain';
+          fileInput.className = 'file-input-hidden';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'mini-btn';
+          loadBtn.textContent = 'Load .txt';
+          loadBtn.addEventListener('click', () => fileInput.click());
+
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'mini-btn';
+          clearBtn.textContent = 'Clear';
+
+          tools.append(select, fileInput, loadBtn, clearBtn);
+
+          if (srcId === 'C' || srcId === 'D') {
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'mini-btn danger';
+            removeBtn.textContent = 'Remove';
+            removeBtn.addEventListener('click', () => {
+              state.activeSources = state.activeSources.filter(x => x !== srcId);
+              renderSources();
+              updateSourceManageButtons();
+            });
+            tools.appendChild(removeBtn);
+          }
+
+          head.append(idWrap, tools);
+
+          const textarea = document.createElement('textarea');
+          textarea.className = 'source-textarea';
+          textarea.value = data.text;
+          textarea.placeholder = 'Paste or type text for Source ' + srcId + '...';
+          textarea.setAttribute('aria-label', 'Text input for Source ' + srcId);
+
+          select.addEventListener('change', () => {
+            const found = PRESETS.find(p => p.id === select.value);
+            if (found) {
+              state.sources[srcId].presetId = found.id;
+              state.sources[srcId].text = found.text;
+              textarea.value = found.text;
+              wcSpan.textContent = '(' + countWords(found.text) + ' words)';
+            }
+          });
+
+          textarea.addEventListener('input', () => {
+            state.sources[srcId].text = textarea.value;
+            state.sources[srcId].presetId = 'custom';
+            select.value = 'custom';
+            wcSpan.textContent = '(' + countWords(textarea.value) + ' words)';
+          });
+
+          fileInput.addEventListener('change', () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+              const content = String(e.target.result || '');
+              state.sources[srcId].text = content;
+              state.sources[srcId].presetId = 'custom';
+              textarea.value = content;
+              select.value = 'custom';
+              wcSpan.textContent = '(' + countWords(content) + ' words)';
+              showToast('Loaded ' + file.name + ' into Source ' + srcId);
+            };
+            reader.readAsText(file);
+            fileInput.value = '';
+          });
+
+          clearBtn.addEventListener('click', () => {
+            state.sources[srcId].text = '';
+            state.sources[srcId].presetId = 'custom';
+            textarea.value = '';
+            select.value = 'custom';
+            wcSpan.textContent = '(0 words)';
+          });
+
+          card.append(head, textarea);
+          els.sourcesGrid.appendChild(card);
+        });
+
+        updateSourceManageButtons();
+      }
+
+      function updateSourceManageButtons() {
+        const hasC = state.activeSources.includes('C');
+        const hasD = state.activeSources.includes('D');
+        els.btnAddSourceC.hidden = hasC;
+        els.btnAddSourceD.hidden = hasD;
+      }
+
+      /* =========================================================
+         RENDER MODE CONTROLS
+         ========================================================= */
+      function renderModeControls() {
+        const m = state.mode;
+        const st = state.settings;
+        els.modeControls.innerHTML = '';
+
+        const left = document.createElement('div');
+        left.className = 'controls-cluster';
+
+        if (m === 'quadrant') {
+          left.innerHTML = `
+            <label class="control-field">
+              <input type="checkbox" id="ctrlQuadAll" ${st.quadIncludeAll ? 'checked' : ''}>
+              <span>Include All Active Sources</span>
+            </label>
+            <label class="control-field">
+              <span>Cut Order:</span>
+              <select id="ctrlQuadOrder">
+                <option value="classic" ${st.quadOrder === 'classic' ? 'selected' : ''}>Classic Swap (Q1+Q4 / Q3+Q2)</option>
+                <option value="diagonal" ${st.quadOrder === 'diagonal' ? 'selected' : ''}>Diagonal Cross (Q4+Q1 / Q2+Q3)</option>
+                <option value="reverse" ${st.quadOrder === 'reverse' ? 'selected' : ''}>Reverse Flip (Q2+Q3 / Q4+Q1)</option>
+                <option value="random" ${st.quadOrder === 'random' ? 'selected' : ''}>Random Permutation</option>
+              </select>
+            </label>
+            <label class="control-field">
+              <input type="checkbox" id="ctrlQuadDiag" ${st.quadDiagram ? 'checked' : ''}>
+              <span>Show 4-Quadrant Diagram</span>
+            </label>
+          `;
+          els.modeControls.appendChild(left);
+
+          document.getElementById('ctrlQuadAll').addEventListener('change', e => {
+            st.quadIncludeAll = e.target.checked;
+          });
+          document.getElementById('ctrlQuadOrder').addEventListener('change', e => {
+            st.quadOrder = e.target.value;
+            updateQuadrantDiagram();
+          });
+          document.getElementById('ctrlQuadDiag').addEventListener('change', e => {
+            st.quadDiagram = e.target.checked;
+            updateQuadrantDiagram();
+          });
+        } else if (m === 'foldin') {
+          left.innerHTML = `
+            <label class="control-field">
+              <span>Fold Position:</span>
+              <input type="range" id="ctrlFoldPos" min="20" max="80" step="5" value="${st.foldPos}">
+              <span class="range-badge" id="valFoldPos">${st.foldPos}%</span>
+            </label>
+            <label class="control-field">
+              <input type="checkbox" id="ctrlFoldOffset" ${st.foldOffset ? 'checked' : ''}>
+              <span>Offset B Lines</span>
+            </label>
+            <label class="control-field">
+              <input type="checkbox" id="ctrlFoldReverse" ${st.foldReverse ? 'checked' : ''}>
+              <span>Reverse B Order</span>
+            </label>
+          `;
+          els.modeControls.appendChild(left);
+
+          const range = document.getElementById('ctrlFoldPos');
+          const badge = document.getElementById('valFoldPos');
+          range.addEventListener('input', () => {
+            st.foldPos = Number(range.value);
+            badge.textContent = st.foldPos + '%';
+            updateManuscriptAppearance();
+          });
+          document.getElementById('ctrlFoldOffset').addEventListener('change', e => {
+            st.foldOffset = e.target.checked;
+          });
+          document.getElementById('ctrlFoldReverse').addEventListener('change', e => {
+            st.foldReverse = e.target.checked;
+          });
+        } else if (m === 'phrase') {
+          left.innerHTML = `
+            <label class="control-field">
+              <span>Cut Rhythm:</span>
+              <select id="ctrlPhraseRhythm">
+                <option value="short" ${st.phraseRhythm === 'short' ? 'selected' : ''}>Short (2–4 words)</option>
+                <option value="burroughs" ${st.phraseRhythm === 'burroughs' ? 'selected' : ''}>Burroughsian (3–7 words)</option>
+                <option value="long" ${st.phraseRhythm === 'long' ? 'selected' : ''}>Long Phrases (6–12 words)</option>
+                <option value="clause" ${st.phraseRhythm === 'clause' ? 'selected' : ''}>Clause / Punctuation</option>
+                <option value="sentence" ${st.phraseRhythm === 'sentence' ? 'selected' : ''}>Sentence Strips</option>
+              </select>
+            </label>
+            <label class="control-field">
+              <span>Output Length:</span>
+              <input type="range" id="ctrlPhraseLimit" min="10" max="60" step="2" value="${st.phraseLimit}" ${st.phraseAll ? 'disabled' : ''}>
+              <span class="range-badge" id="valPhraseLimit">${st.phraseAll ? 'All' : st.phraseLimit}</span>
+            </label>
+            <label class="control-field">
+              <input type="checkbox" id="ctrlPhraseAll" ${st.phraseAll ? 'checked' : ''}>
+              <span>All Strips</span>
+            </label>
+          `;
+          els.modeControls.appendChild(left);
+
+          document.getElementById('ctrlPhraseRhythm').addEventListener('change', e => {
+            st.phraseRhythm = e.target.value;
+          });
+          const rng = document.getElementById('ctrlPhraseLimit');
+          const badge = document.getElementById('valPhraseLimit');
+          const chk = document.getElementById('ctrlPhraseAll');
+          rng.addEventListener('input', () => {
+            st.phraseLimit = Number(rng.value);
+            if (!st.phraseAll) badge.textContent = st.phraseLimit;
+          });
+          chk.addEventListener('change', () => {
+            st.phraseAll = chk.checked;
+            rng.disabled = st.phraseAll;
+            badge.textContent = st.phraseAll ? 'All' : st.phraseLimit;
+          });
+        } else if (m === 'tape') {
+          left.innerHTML = `
+            <label class="control-field">
+              <span>Intrusion Density:</span>
+              <input type="range" id="ctrlTapeDensity" min="10" max="70" step="5" value="${st.tapeDensity}">
+              <span class="range-badge" id="valTapeDensity">${st.tapeDensity}%</span>
+            </label>
+            <span class="word-count">Preserves Source A backbone while splicing 2–6 word bursts from B/C/D</span>
+          `;
+          els.modeControls.appendChild(left);
+
+          const rng = document.getElementById('ctrlTapeDensity');
+          const badge = document.getElementById('valTapeDensity');
+          rng.addEventListener('input', () => {
+            st.tapeDensity = Number(rng.value);
+            badge.textContent = st.tapeDensity + '%';
+          });
+        } else if (m === 'dada') {
+          left.innerHTML = `
+            <label class="control-field">
+              <span>Arrangement:</span>
+              <select id="ctrlDadaFormat">
+                <option value="lines" ${st.dadaFormat === 'lines' ? 'selected' : ''}>Poetic Lines (5–9 words)</option>
+                <option value="prose" ${st.dadaFormat === 'prose' ? 'selected' : ''}>Prose Paragraphs</option>
+              </select>
+            </label>
+            <span class="word-count">Draws every word once at random from the bag</span>
+          `;
+          els.modeControls.appendChild(left);
+
+          document.getElementById('ctrlDadaFormat').addEventListener('change', e => {
+            st.dadaFormat = e.target.value;
+          });
+        }
+
+        updateQuadrantDiagram();
+      }
+
+      function updateQuadrantDiagram() {
+        const show = state.mode === 'quadrant' && state.settings.quadDiagram;
+        els.quadDiagramWrap.hidden = !show;
+        if (!show) return;
+
+        const ord = state.settings.quadOrder;
+        if (ord === 'diagonal') {
+          els.qCell1.textContent = 'Q4 →';
+          els.qCell2.textContent = 'Q1';
+          els.qCell3.textContent = 'Q2 →';
+          els.qCell4.textContent = 'Q3';
+          els.quadCaption.innerHTML = '<strong>Diagonal Cross (Q4+Q1 / Q2+Q3):</strong> Bottom-right crosses into top-left while top-right feeds into bottom-left.';
+        } else if (ord === 'reverse') {
+          els.qCell1.textContent = 'Q2 →';
+          els.qCell2.textContent = 'Q3';
+          els.qCell3.textContent = 'Q4 →';
+          els.qCell4.textContent = 'Q1';
+          els.quadCaption.innerHTML = '<strong>Reverse Flip (Q2+Q3 / Q4+Q1):</strong> Right quadrants flip across to lead left quadrants across the horizontal cut.';
+        } else if (ord === 'random') {
+          els.qCell1.textContent = 'Q? →';
+          els.qCell2.textContent = 'Q?';
+          els.qCell3.textContent = 'Q? →';
+          els.qCell4.textContent = 'Q?';
+          els.quadCaption.innerHTML = '<strong>Random Permutation:</strong> Quadrants Q1–Q4 are shuffled on each cut before re-stitching across the vertical line.';
+        } else {
+          els.qCell1.textContent = 'Q1 →';
+          els.qCell2.textContent = 'Q4';
+          els.qCell3.textContent = 'Q3 →';
+          els.qCell4.textContent = 'Q2';
+          els.quadCaption.innerHTML = '<strong>Classic Swap (Q1+Q4 / Q3+Q2):</strong> Gysin’s classic quartered page — top-left stitches directly into bottom-right, bottom-left into top-right.';
+        }
+      }
+
+      /* =========================================================
+         RENDER OUTPUT DESK & MANUSCRIPT
+         ========================================================= */
+      function renderWorkbench() {
+        const strips = state.strips;
+        const pinnedCount = strips.filter(s => s.pinned).length;
+        const totalWords = countWords(assembleManuscriptText());
+        els.workbenchMeta.textContent =
+          strips.length + ' strips · ' + pinnedCount + ' pinned · ' + totalWords +
+          ' words · Drag to reorder · Double-click to edit · Ctrl+Enter to re-cut';
+
+        els.stripDesk.className = 'strip-desk' + (state.tints ? ' tints-on' : '') + (state.view === 'desk' ? '' : ' hidden');
+        els.stripDesk.innerHTML = '';
+
+        if (!strips.length) {
+          const empty = document.createElement('div');
+          empty.className = 'scrap-empty';
+          empty.style.width = '100%';
+          empty.textContent = 'No cut-up strips yet. Enter text in Source A/B and press CUT / RE-MIX.';
+          els.stripDesk.appendChild(empty);
+        } else {
+          strips.forEach((strip, index) => {
+            const card = document.createElement('div');
+            card.className = 'strip-card' + (strip.pinned ? ' pinned' : '');
+            card.setAttribute('data-id', strip.id);
+            card.setAttribute('data-src', strip.src || 'A');
+            card.draggable = true;
+            if (state.tilt) {
+              card.style.transform = 'rotate(' + (strip.tilt || 0) + 'deg)';
+            }
+
+            const top = document.createElement('div');
+            top.className = 'strip-top';
+
+            const badge = document.createElement('span');
+            badge.className = 'strip-badge';
+            badge.textContent = strip.badge || ('Source ' + (strip.src || 'A'));
+
+            const actions = document.createElement('div');
+            actions.className = 'strip-actions';
+
+            const pinBtn = document.createElement('button');
+            pinBtn.type = 'button';
+            pinBtn.className = 'strip-icon-btn' + (strip.pinned ? ' active-pin' : '');
+            pinBtn.title = strip.pinned ? 'Unpin strip' : 'Pin strip in place across re-cuts';
+            pinBtn.innerHTML = '&#128204;';
+            pinBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              strip.pinned = !strip.pinned;
+              renderWorkbench();
+              showToast(strip.pinned ? 'Strip pinned in slot #' + (index + 1) : 'Strip unpinned');
+            });
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'strip-icon-btn';
+            upBtn.title = 'Move earlier';
+            upBtn.innerHTML = '&uarr;';
+            upBtn.disabled = index === 0;
+            upBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              moveStrip(index, index - 1);
+            });
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'strip-icon-btn';
+            downBtn.title = 'Move later';
+            downBtn.innerHTML = '&darr;';
+            downBtn.disabled = index === strips.length - 1;
+            downBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              moveStrip(index, index + 1);
+            });
+
+            const clipBtn = document.createElement('button');
+            clipBtn.type = 'button';
+            clipBtn.className = 'strip-icon-btn';
+            clipBtn.title = 'Clip single line to Scrapbook';
+            clipBtn.innerHTML = '&#9733;';
+            clipBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              saveToScrapbook(strip.text, 'Line Clip');
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'strip-icon-btn del';
+            delBtn.title = 'Delete strip';
+            delBtn.innerHTML = '&times;';
+            delBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              pushHistory();
+              state.strips.splice(index, 1);
+              state.manuscriptDirty = false;
+              renderWorkbench();
+            });
+
+            actions.append(pinBtn, upBtn, downBtn, clipBtn, delBtn);
+            top.append(badge, actions);
+
+            const body = document.createElement('div');
+            body.className = 'strip-text';
+            if (strip.leftPart && strip.rightPart && !strip.edited) {
+              const lSpan = document.createElement('span');
+              lSpan.textContent = strip.leftPart;
+              const seam = document.createElement('span');
+              seam.className = 'strip-fold-seam';
+              seam.textContent = '¦';
+              const rSpan = document.createElement('span');
+              rSpan.textContent = strip.rightPart;
+              body.append(lSpan, seam, rSpan);
+            } else {
+              body.textContent = strip.text;
+            }
+
+            // Inline editing on double-click
+            card.addEventListener('dblclick', () => {
+              if (card.querySelector('.strip-edit-input')) return;
+              card.draggable = false;
+              const inp = document.createElement('input');
+              inp.type = 'text';
+              inp.className = 'strip-edit-input';
+              inp.value = strip.text;
+              body.replaceWith(inp);
+              inp.focus();
+              inp.select();
+
+              const commitEdit = () => {
+                const nextVal = inp.value.trim();
+                if (nextVal && nextVal !== strip.text) {
+                  pushHistory();
+                  strip.text = nextVal;
+                  strip.edited = true;
+                  strip.leftPart = null;
+                  strip.rightPart = null;
+                  state.manuscriptDirty = false;
+                }
+                renderWorkbench();
+              };
+
+              inp.addEventListener('blur', commitEdit);
+              inp.addEventListener('keydown', ev => {
+                if (ev.key === 'Enter') {
+                  ev.preventDefault();
+                  commitEdit();
+                } else if (ev.key === 'Escape') {
+                  renderWorkbench();
+                }
+              });
+            });
+
+            // Drag & Drop reordering
+            card.addEventListener('dragstart', ev => {
+              state.dragId = strip.id;
+              card.classList.add('dragging');
+              if (ev.dataTransfer) {
+                ev.dataTransfer.effectAllowed = 'move';
+                ev.dataTransfer.setData('text/plain', strip.id);
+              }
+            });
+
+            card.addEventListener('dragend', () => {
+              state.dragId = null;
+              card.classList.remove('dragging');
+              document.querySelectorAll('.strip-card.drag-over').forEach(el => el.classList.remove('drag-over'));
+            });
+
+            card.addEventListener('dragover', ev => {
+              ev.preventDefault();
+              if (state.dragId && state.dragId !== strip.id) {
+                card.classList.add('drag-over');
+              }
+            });
+
+            card.addEventListener('dragleave', () => {
+              card.classList.remove('drag-over');
+            });
+
+            card.addEventListener('drop', ev => {
+              ev.preventDefault();
+              card.classList.remove('drag-over');
+              const fromId = state.dragId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+              if (!fromId || fromId === strip.id) return;
+              const fromIdx = state.strips.findIndex(s => s.id === fromId);
+              const toIdx = state.strips.findIndex(s => s.id === strip.id);
+              if (fromIdx >= 0 && toIdx >= 0) {
+                moveStrip(fromIdx, toIdx);
+              }
+            });
+
+            card.append(top, body);
+            els.stripDesk.appendChild(card);
+          });
+        }
+
+        // Sync Manuscript view
+        const assembled = assembleManuscriptText();
+        state.manuscriptText = assembled;
+        els.manuscriptEditor.value = assembled;
+        updateManuscriptAppearance();
+      }
+
+      function updateManuscriptAppearance() {
+        const isManuscript = state.view === 'manuscript';
+        els.manuscriptWrap.classList.toggle('active', isManuscript);
+        els.manuscriptPage.classList.toggle('has-fold-crease', state.mode === 'foldin');
+        els.manuscriptPage.style.setProperty('--fold-crease', state.settings.foldPos + '%');
+        const modeNames = {
+          quadrant: '4-QUADRANT PAGE CUT',
+          foldin: 'FOLD-IN CREASE (' + state.settings.foldPos + '%)',
+          phrase: 'PHRASE SCISSORS',
+          tape: 'TAPE SPLICE-IN',
+          dada: 'DADAIST WORD LOTTERY'
+        };
+        els.manuscriptLabel.textContent = 'MANUSCRIPT SHEET // ' + (modeNames[state.mode] || 'CUT-UP');
+        els.manuscriptWordCount.textContent = countWords(els.manuscriptEditor.value) + ' words';
+      }
+
+      function moveStrip(fromIdx, toIdx) {
+        if (toIdx < 0 || toIdx >= state.strips.length || fromIdx === toIdx) return;
+        pushHistory();
+        const [item] = state.strips.splice(fromIdx, 1);
+        state.strips.splice(toIdx, 0, item);
+        state.manuscriptDirty = false;
+        renderWorkbench();
+      }
+
+      /* =========================================================
+         CUT TRIGGER & UNDO/REDO
+         ========================================================= */
+      function executeCut(skipHistory) {
+        const active = getNonEmptySources(getActiveSourceObjects());
+        if (!active.length) {
+          showToast('Enter text into at least one source first.');
+          return;
+        }
+        if (!skipHistory && state.strips.length) {
+          pushHistory();
+        }
+        state.strips = generateCut(state.mode, getActiveSourceObjects(), state.settings, state.strips);
+        state.manuscriptDirty = false;
+        playCutFoley();
+        renderWorkbench();
+      }
+
+      function undo() {
+        if (!state.history.length) return;
+        state.redoStack.push({
+          strips: cloneStrips(state.strips),
+          manuscriptText: state.manuscriptText,
+          manuscriptDirty: state.manuscriptDirty
+        });
+        const prev = state.history.pop();
+        state.strips = prev.strips;
+        state.manuscriptText = prev.manuscriptText;
+        state.manuscriptDirty = prev.manuscriptDirty;
+        updateUndoButtons();
+        renderWorkbench();
+        showToast('Undid last change');
+      }
+
+      function redo() {
+        if (!state.redoStack.length) return;
+        state.history.push({
+          strips: cloneStrips(state.strips),
+          manuscriptText: state.manuscriptText,
+          manuscriptDirty: state.manuscriptDirty
+        });
+        const next = state.redoStack.pop();
+        state.strips = next.strips;
+        state.manuscriptText = next.manuscriptText;
+        state.manuscriptDirty = next.manuscriptDirty;
+        updateUndoButtons();
+        renderWorkbench();
+        showToast('Redid change');
+      }
+
+      /* =========================================================
+         SCRAPBOOK (localStorage Persistence)
+         ========================================================= */
+      function loadScrapbook() {
+        try {
+          const raw = localStorage.getItem(SCRAPBOOK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.scrapbook = parsed;
+          }
+        } catch (err) {
+          state.scrapbook = [];
+        }
+        renderScrapbook();
+      }
+
+      function persistScrapbook() {
+        try {
+          localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(state.scrapbook));
+        } catch (err) {
+          // Ignore quota or storage restriction errors
+        }
+      }
+
+      function saveToScrapbook(text, kind) {
+        const cleaned = String(text || '').trim();
+        if (!cleaned) {
+          showToast('Nothing to save yet.');
+          return;
+        }
+        const modeTitles = {
+          quadrant: '4-Quadrant',
+          foldin: 'Fold-In',
+          phrase: 'Phrase Scissors',
+          tape: 'Tape Splice',
+          dada: 'Dadaist Hat'
+        };
+        state.scrapbook.unshift({
+          id: 'sc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          text: cleaned,
+          kind: kind || 'Full Cut',
+          mode: modeTitles[state.mode] || 'Cut-Up',
+          createdAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        });
+        persistScrapbook();
+        renderScrapbook();
+        showToast((kind || 'Cut-up') + ' saved to Scrapbook');
+      }
+
+      function renderScrapbook() {
+        els.scrapCount.textContent = state.scrapbook.length;
+        els.drawerBody.innerHTML = '';
+
+        if (!state.scrapbook.length) {
+          const empty = document.createElement('div');
+          empty.className = 'scrap-empty';
+          empty.textContent = 'No saved clippings yet. Save a whole cut-up or click ★ on any strip to keep it here for second-generation re-cutting.';
+          els.drawerBody.appendChild(empty);
+          return;
+        }
+
+        state.scrapbook.forEach((entry, idx) => {
+          const card = document.createElement('div');
+          card.className = 'scrap-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'scrap-meta';
+          meta.innerHTML = '<span>' + entry.kind + ' · ' + entry.mode + '</span><span>' + entry.createdAt + '</span>';
+
+          const txt = document.createElement('div');
+          txt.className = 'scrap-text';
+          txt.textContent = entry.text;
+
+          const acts = document.createElement('div');
+          acts.className = 'scrap-actions';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'mini-btn';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', () => copyTextToClipboard(entry.text));
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'mini-btn';
+          loadBtn.textContent = 'Load → Source A';
+          loadBtn.title = 'Feed back into Source A for a 2nd-generation cut-up';
+          loadBtn.addEventListener('click', () => {
+            state.sources.A.text = entry.text;
+            state.sources.A.presetId = 'custom';
+            renderSources();
+            toggleScrapbookDrawer(false);
+            showToast('Loaded clipping into Source A for recursive cut-up');
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-btn danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            state.scrapbook.splice(idx, 1);
+            persistScrapbook();
+            renderScrapbook();
+          });
+
+          acts.append(copyBtn, loadBtn, delBtn);
+          card.append(meta, txt, acts);
+          els.drawerBody.appendChild(card);
+        });
+      }
+
+      function toggleScrapbookDrawer(force) {
+        const open = typeof force === 'boolean' ? force : !els.scrapbookDrawer.classList.contains('open');
+        els.scrapbookDrawer.classList.toggle('open', open);
+        els.drawerBackdrop.classList.toggle('open', open);
+      }
+
+      async function copyTextToClipboard(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          showToast('Copied to clipboard');
+        } catch (err) {
+          showToast('Copy failed — please select text manually');
+        }
+      }
+
+      /* =========================================================
+         EVENT WIRING
+         ========================================================= */
+      document.querySelectorAll('.collision-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const map = {
+            'wasteland-cyber': ['wasteland', 'cybernetic', 'quadrant'],
+            'tempest-algo': ['tempest', 'algorithmic', 'foldin'],
+            'rimbaud-tangier': ['rimbaud', 'tangier', 'tape'],
+            'frankenstein-dada': ['frankenstein', 'tzara', 'dada']
+          };
+          const pick = map[btn.dataset.collision];
+          if (!pick) return;
+          const pA = PRESETS.find(p => p.id === pick[0]);
+          const pB = PRESETS.find(p => p.id === pick[1]);
+          if (pA && pB) {
+            state.sources.A = { presetId: pA.id, text: pA.text };
+            state.sources.B = { presetId: pB.id, text: pB.text };
+            state.mode = pick[2];
+            els.modeTabs.forEach(t => {
+              const active = t.dataset.mode === state.mode;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            renderSources();
+            renderModeControls();
+            executeCut(false);
+            showToast('Loaded ' + btn.textContent.trim());
+          }
+        });
+      });
+
+      els.btnAddSourceC.addEventListener('click', () => {
+        if (!state.activeSources.includes('C')) {
+          state.activeSources.push('C');
+          renderSources();
+        }
+      });
+
+      els.btnAddSourceD.addEventListener('click', () => {
+        if (!state.activeSources.includes('D')) {
+          state.activeSources.push('D');
+          renderSources();
+        }
+      });
+
+      els.modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.mode = tab.dataset.mode;
+          els.modeTabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          renderModeControls();
+          executeCut(false);
+        });
+      });
+
+      els.btnCut.addEventListener('click', () => executeCut(false));
+      els.btnUndo.addEventListener('click', undo);
+      els.btnRedo.addEventListener('click', redo);
+
+      function syncManuscriptToStrips() {
+        if (!state.manuscriptDirty) return;
+        const lines = els.manuscriptEditor.value
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean);
+        pushHistory();
+        state.strips = lines.map((line, i) => {
+          const existing = state.strips[i];
+          if (existing) {
+            const changed = existing.text !== line;
+            return Object.assign({}, existing, {
+              text: line,
+              edited: changed ? true : existing.edited,
+              leftPart: changed ? null : existing.leftPart,
+              rightPart: changed ? null : existing.rightPart
+            });
+          }
+          return {
+            id: nextId(),
+            text: line,
+            src: 'A',
+            badge: 'Manuscript',
+            leftPart: null,
+            rightPart: null,
+            pinned: false,
+            tilt: Number(((Math.random() - 0.5) * 2.4).toFixed(2))
+          };
+        });
+        state.manuscriptDirty = false;
+      }
+
+      els.viewDeskBtn.addEventListener('click', () => {
+        syncManuscriptToStrips();
+        state.view = 'desk';
+        els.viewDeskBtn.classList.add('active');
+        els.viewManuscriptBtn.classList.remove('active');
+        renderWorkbench();
+      });
+
+      els.viewManuscriptBtn.addEventListener('click', () => {
+        state.view = 'manuscript';
+        els.viewManuscriptBtn.classList.add('active');
+        els.viewDeskBtn.classList.remove('active');
+        renderWorkbench();
+      });
+
+      els.manuscriptEditor.addEventListener('input', () => {
+        state.manuscriptDirty = true;
+        state.manuscriptText = els.manuscriptEditor.value;
+        els.manuscriptWordCount.textContent = countWords(els.manuscriptEditor.value) + ' words';
+      });
+
+      els.btnTints.addEventListener('click', () => {
+        state.tints = !state.tints;
+        els.btnTints.classList.toggle('active', state.tints);
+        els.btnTints.setAttribute('aria-pressed', String(state.tints));
+        renderWorkbench();
+      });
+
+      els.btnTilt.addEventListener('click', () => {
+        state.tilt = !state.tilt;
+        els.btnTilt.classList.toggle('active', state.tilt);
+        els.btnTilt.setAttribute('aria-pressed', String(state.tilt));
+        renderWorkbench();
+      });
+
+      els.btnSaveAll.addEventListener('click', () => {
+        saveToScrapbook(assembleManuscriptText(), 'Full Cut');
+      });
+
+      els.btnCopy.addEventListener('click', () => {
+        copyTextToClipboard(assembleManuscriptText());
+      });
+
+      els.btnDownload.addEventListener('click', () => {
+        const text = assembleManuscriptText();
+        if (!text.trim()) {
+          showToast('Nothing to download yet.');
+          return;
+        }
+        const blob = new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cut_up_' + state.mode + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded cut_up_' + state.mode + '.txt');
+      });
+
+      els.btnPrint.addEventListener('click', () => window.print());
+
+      els.btnScrapbook.addEventListener('click', () => toggleScrapbookDrawer(true));
+      els.btnCloseDrawer.addEventListener('click', () => toggleScrapbookDrawer(false));
+      els.drawerBackdrop.addEventListener('click', () => toggleScrapbookDrawer(false));
+
+      els.btnFieldGuide.addEventListener('click', () => els.guideBackdrop.classList.add('open'));
+      els.btnCloseGuide.addEventListener('click', () => els.guideBackdrop.classList.remove('open'));
+      els.guideBackdrop.addEventListener('click', e => {
+        if (e.target === els.guideBackdrop) els.guideBackdrop.classList.remove('open');
+      });
+
+      els.btnSound.addEventListener('click', () => {
+        state.sound = !state.sound;
+        els.btnSound.textContent = 'Sound: ' + (state.sound ? 'On' : 'Off');
+        els.btnSound.classList.toggle('active', state.sound);
+        els.btnSound.setAttribute('aria-pressed', String(state.sound));
+        if (state.sound) playCutFoley();
+      });
+
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey && e.key === 'Enter') || (e.altKey && (e.key === 'c' || e.key === 'C'))) {
+          e.preventDefault();
+          executeCut(false);
+        } else if (e.key === 'Escape') {
+          els.guideBackdrop.classList.remove('open');
+          toggleScrapbookDrawer(false);
+        }
+      });
+
+      /* =========================================================
+         INITIAL BOOT
+         ========================================================= */
+      renderSources();
+      renderModeControls();
+      loadScrapbook();
+      executeCut(true);
+    })();
+  </script>
+</body>
+</html>
