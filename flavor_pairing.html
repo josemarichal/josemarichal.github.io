@@ -1127,35 +1127,35 @@
                 <span>&middot;</span>
                 <a href="https://doi.org/10.1038/srep00196" target="_blank" rel="noopener noreferrer" style="color:var(--asian-color); text-decoration:none;">Scientific Reports 1:196 ↗</a>
             </div>
-            <div class="load-banner" id="loadBanner">Loading Ahn et al. (2011) bipartite dataset...</div>
+            <div class="load-banner" id="loadBanner">Loading Ahn et al. (2011) ingredient-and-compound dataset...</div>
         </header>
 
-        <!-- ELI5 Story Card -->
-        <section class="eli5-card" id="eli5Guide" aria-label="Explain Like I'm 5 Guide">
+        <!-- How Flavor Networks Work Guide -->
+        <section class="eli5-card" id="eli5Guide" aria-label="How Flavor Networks Work Guide">
             <div class="panel-head" style="margin-bottom:0;">
                 <div>
-                    <div class="panel-title">🎈 Explain It Like I'm 5: How Flavor Pairing Works</div>
-                    <div class="panel-sub">The big idea from Ahn et al. (2011) in 30 seconds &mdash; no chemistry degree needed.</div>
+                    <div class="panel-title">📖 How Flavor Networks Work</div>
+                    <div class="panel-sub">A plain-English guide to the food science and network ideas behind Ahn et al. (2011).</div>
                 </div>
                 <button type="button" class="btn-pill" id="btnToggleEli5" aria-expanded="true" onclick="toggleEli5()">Hide Guide &#9652;</button>
             </div>
             <div id="eli5Body">
                 <div class="eli5-grid">
                     <div class="eli5-step">
-                        <div class="eli5-step-title">🧱 1. Foods Are Buckets of Flavor LEGOs</div>
-                        Every food holds tiny invisible smell-and-taste building blocks called <em>flavor compounds</em>. Garlic, butter, strawberries, and beef each pack dozens of them.
+                        <div class="eli5-step-title">1. Flavor Compounds &amp; Bipartite Networks</div>
+                        What we perceive as flavor comes largely from volatile aroma molecules&mdash;called <em>flavor compounds</em>&mdash;that reach our nose when we eat. Ahn et al. mapped 381 ingredients to 1,021 compounds as a two-layer (<em>bipartite</em>) web, then linked any two foods by how many compounds they share.
                     </div>
                     <div class="eli5-step">
-                        <div class="eli5-step-title">🤝 2. Flavor Twins vs. Flavor Opposites</div>
-                        Put two foods in a bowl and count how many matching LEGOs they share. <strong>Coffee &amp; Beef</strong> share <strong>102</strong> matching bricks (flavor twins!), while <strong>Shrimp &amp; Lemon</strong> share only <strong>9</strong> (playful opposites!). That average count is your bowl's <strong>Nₛ(R)</strong> score.
+                        <div class="eli5-step-title">2. Shared Compounds (Nₛ) &amp; Pairing Regimes</div>
+                        The <em>food pairing hypothesis</em> proposes that ingredients sharing aroma molecules blend well&mdash;for example, <strong>coffee and beef</strong> share 102 compounds, and <strong>cocoa and blue cheese</strong> share 73. <strong>Nₛ(R)</strong> is simply the average number of shared compounds across every pair of ingredients in a dish.
                     </div>
                     <div class="eli5-step">
-                        <div class="eli5-step-title">🌍 3. Two Big Ways the World Cooks</div>
-                        Across <strong>56,498</strong> real recipes, <strong>North American &amp; Western European</strong> dishes love <strong>Flavor Twins</strong> (butter + milk + vanilla + eggs share tons of bricks). <strong>East Asian</strong> dishes do the opposite &mdash; <strong>Contrast</strong> (soy sauce + ginger + garlic + scallion each bring totally different bricks so flavors pop separately).
+                        <div class="eli5-step-title">3. Convergence vs. Contrast Across Cuisines</div>
+                        Analyzing 56,498 real recipes revealed two distinct culinary patterns. <strong>North American and Western European</strong> recipes cluster ingredients with high chemical overlap (blended harmony), while <strong>East Asian</strong>&mdash;and even <strong>Southern European</strong>&mdash;cuisines favor low chemical overlap so individual flavors stay bright and distinct.
                     </div>
                     <div class="eli5-step">
-                        <div class="eli5-step-title">🧪 4. How to Play Here</div>
-                        Toss foods into your bowl in <strong>Kitchen Studio</strong> (or pick from the <strong>381-item Catalog</strong>), ask for a <strong>Match</strong>, <strong>Contrast</strong>, or <strong>Cuisine Pivot</strong>, peek inside the LEGO buckets in <strong>Network Lab</strong>, or grab starter bases from 32 countries in <strong>World Atlas</strong>.
+                        <div class="eli5-step-title">4. Using the Three Tabs</div>
+                        Build dishes and test pairing strategies in <strong>Kitchen Studio</strong>, inspect the statistical tests, driver ingredients, and shared molecules in <strong>Network Lab</strong>, or load classic aromatic bases from 32 cuisines in <strong>World Atlas</strong>.
                     </div>
                 </div>
             </div>
@@ -1250,7 +1250,7 @@
                     </div>
 
                     <div class="eli5-callout">
-                        🧒 <strong>Like you're 5:</strong> This counts how many matching &ldquo;flavor LEGOs&rdquo; any two ingredients in your bowl share on average. <strong>High</strong> = cozy, blended flavor twins; <strong>Low</strong> = bright, separate tastes that pop.
+                        <strong>What Nₛ(R) measures:</strong> For every pair of ingredients in your bowl, this counts how many aroma compounds they share, then takes the average. Higher scores signal chemically overlapping, blended flavors; lower scores signal contrasting, separate flavor notes.
                     </div>
 
                     <div class="spectrum-wrap">
@@ -1275,6 +1275,7 @@
 
                     <div style="margin-top:1rem;">
                         <div class="ns-label">Kitchen Role &amp; Sensory Balance</div>
+                        <p style="font-size:0.79rem; color:var(--text-muted); margin-top:0.25rem; line-height:1.45;">Shared aroma molecules aren't the whole picture&mdash;ingredients also supply structural or taste functions like fat, acidity, heat, and umami that balance a dish regardless of chemical overlap.</p>
                         <div class="role-pills" id="rolePills"></div>
                         <div class="balance-tip" id="balanceTip"></div>
                     </div>
@@ -1326,7 +1327,7 @@
                 </div>
 
                 <div class="eli5-callout">
-                    🧒 <strong>Like you're 5:</strong> <strong>Harmonize</strong> finds a flavor twin that blends right in; <strong>Contrast</strong> finds a lively opposite that real cooks still love together; <strong>Cuisine Pivot</strong> sprinkles in a country's signature tastes.
+                    <strong>How the three modes work:</strong> <strong>Harmonize</strong> picks additions with the highest chemical overlap (check <em>Cross-Module Bridges</em> to hide obvious same-category matches like dairy-with-dairy). <strong>Contrast</strong> finds low-overlap partners that still appear together often in real recipes, while <strong>Cuisine Pivot</strong> adds ingredients that statistically define a target cuisine.
                 </div>
 
                 <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem;" id="recSubControls"></div>
@@ -1346,7 +1347,7 @@
                         </div>
                     </div>
                     <div class="eli5-callout">
-                        🧒 <strong>Like you're 5:</strong> Imagine picking recipe ingredients blindfolded out of a hat. Bars leaning <strong>right</strong> (gold) pick matching flavor twins way more than luck; bars leaning <strong>left</strong> (blue) deliberately pick opposites!
+                        <strong>What &ldquo;Shared Compound Bias&rdquo; means:</strong> To test whether a cuisine genuinely favors or avoids chemical overlap, researchers compare real recipes against synthetic &ldquo;random&rdquo; recipes built from the same ingredients at the same frequencies (a <em>null model</em>). <strong>ΔNₛ</strong> is how many more (or fewer) compounds real recipes share than chance predicts, and <strong>Z</strong> gauges statistical certainty&mdash;above +2 (gold) confirms strong overlap, while below &minus;2 (blue) confirms deliberate avoidance.
                     </div>
                     <div class="bar-chart-list" id="zScoreChart"></div>
                 </div>
@@ -1364,7 +1365,7 @@
                     </div>
 
                     <div class="eli5-callout">
-                        🧒 <strong>Like you're 5:</strong> Does a whole region love flavor twins, or just a few superstar ingredients? Slide to remove the biggest twin-makers (like butter and milk in America) and watch the score drop toward zero.
+                        <strong>What &ldquo;Outlier Driver Removal&rdquo; means:</strong> Sometimes a statistical trend across thousands of recipes is actually powered by just a handful of ultra-common staples. Each ingredient is ranked by its individual contribution to the regional score (<strong>χᵢ</strong>); drag the slider to strip away those top drivers one by one and test whether the cuisine's pattern holds up without ingredients like butter and milk (or beef and ginger).
                     </div>
 
                     <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.75rem;">
@@ -1392,7 +1393,7 @@
                     </div>
                 </div>
                 <div class="eli5-callout">
-                    🧒 <strong>Like you're 5:</strong> Pluck one food out of your bowl to see its job. A <strong>+</strong> pull means it was gluing matching flavors together; a <strong>&minus;</strong> pull means it was adding crisp contrast.
+                    <strong>What &ldquo;Leave-One-Out&rdquo; shows:</strong> We recalculate your dish's shared-compound score with each ingredient temporarily removed to isolate its individual effect. A positive <strong>marginal pull (+ΔNₛ)</strong> means that ingredient acts as a chemical bridge pulling flavors together; a negative pull (&minus;ΔNₛ) means it adds contrast.
                 </div>
                 <table class="chi-table">
                     <thead>
@@ -1425,7 +1426,7 @@
                 </div>
 
                 <div class="eli5-callout">
-                    🧒 <strong>Like you're 5:</strong> Pick any food in the middle to see its closest flavor-twin buddies connected by thicker ropes (more shared bricks). On the right, dump out both LEGO buckets to see the exact smell notes they share.
+                    <strong>What a &ldquo;Backbone Ego-Network&rdquo; is:</strong> Because almost every food shares at least one common compound with hundreds of others, the raw flavor graph is too tangled to read. A <em>backbone</em> filters out weak, incidental links to keep only each food's most statistically significant chemical ties; an <em>ego-network</em> centers on one ingredient to show those closest neighbors alongside the exact molecules shared with any partner (drawn as a dashed line if outside the backbone).
                 </div>
 
                 <div class="lab-grid-2">
@@ -1459,7 +1460,7 @@
                 </div>
 
                 <div class="eli5-callout">
-                    🧒 <strong>Like you're 5:</strong> If you took one blindfolded bite and shouted &ldquo;That's East Asian!&rdquo; or &ldquo;That's American!&rdquo;, which foods gave it away? These pyramids rank each region's most unmistakable solo stars, best-friend pairs, and classic trios.
+                    <strong>What &ldquo;Authenticity&rdquo; measures:</strong> Staples like onion or garlic appear almost everywhere, so popularity alone doesn't identify a cuisine. Ahn et al. measure <em>authenticity</em> using relative prevalence&mdash;how much more frequently an ingredient, pair, or trio appears in one region than across all other cuisines combined.
                 </div>
 
                 <div class="pyramid-tiers" id="pyramidTiers"></div>
@@ -1467,6 +1468,9 @@
                 <div style="margin-top:1.5rem;">
                     <div class="panel-title" style="font-size:1.05rem;">🌉 Cross-Cuisine Signature Overlap (Fig. 4C)</div>
                     <div class="panel-sub">Southern European cuisines cluster closer to Latin American staples (tomato, onion, garlic) than Western European/North American dairy-butter staples.</div>
+                    <div class="eli5-callout">
+                        <strong>Why cuisines cluster across continents:</strong> Grouping recipes by their signature ingredients shows that Southern Europe shares far more foundational staples (tomato, garlic, onion, olive oil) with Latin America than with the butter-and-dairy cluster linking Northern/Western Europe and North America.
+                    </div>
                     <div class="bridge-map-grid">
                         <div class="bridge-cluster" style="border-color:rgba(251,191,36,0.4);">
                             <strong style="color:var(--western-color);">North American &amp; Western European</strong>
@@ -1496,7 +1500,7 @@
                 </div>
 
                 <div class="eli5-callout">
-                    🧒 <strong>Like you're 5:</strong> Almost every kitchen in the world starts dinner by sizzling 3–5 trusty starter ingredients in a pan (like France's onion, carrot, and celery). Click any country's starter pack to drop it straight into your bowl!
+                    <strong>Why cooking bases matter:</strong> Most cuisines begin a dish by cooking a small aromatic foundation&mdash;like French mirepoix or Cajun holy trinity&mdash;that establishes the dish's baseline chemistry before proteins or liquids go in. Each card's <strong>Nₛ</strong> badge scores how much chemical overlap that starter combination builds from the outset.
                 </div>
 
                 <div class="atlas-controls">
@@ -1520,6 +1524,9 @@
                         <div class="panel-sub">Signature <em>To Learn</em> archetypes paired with quick <em>To Cheat</em> pantry shortcuts.</div>
                     </div>
                 </div>
+                <div class="eli5-callout">
+                    <strong>Flavor principles as culinary shorthand:</strong> Food anthropologist Elisabeth Rozin observed that regional cuisines are often recognizable from a recurring handful of seasonings&mdash;each row pairs a region's foundational fresh aromatics (<em>To Learn</em>) with its quick pantry shortcut (<em>To Cheat</em>).
+                </div>
                 <div id="regions-grid" class="regions-grid"></div>
             </div>
 
@@ -1535,16 +1542,17 @@
         </section>
     </div>
 
-    <!-- Shared Pairwise Bipartite Venn Modal -->
+    <!-- Shared Pairwise Molecule Comparison Modal -->
     <div class="modal-backdrop" id="vennModal" role="dialog" aria-modal="true" aria-labelledby="vennModalTitle">
         <div class="modal-box">
             <div class="panel-head" style="margin-bottom:0.75rem; border-bottom:1px solid var(--glass-border); padding-bottom:0.75rem;">
                 <div>
                     <div class="panel-title" id="vennModalTitle">Pairwise Molecular Bridge</div>
-                    <div class="panel-sub" id="vennModalSub">Bipartite flavor compound intersection</div>
+                    <div class="panel-sub" id="vennModalSub">Shared and unique aroma compounds between two ingredients</div>
                 </div>
                 <button type="button" class="btn-pill" aria-label="Close modal" onclick="closeVennModal()">&#10005;</button>
             </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">Compounds listed under <strong>Shared Bridges</strong> are aroma molecules found in both ingredients; click any aroma family pill below to filter by sensory character.</p>
             <div id="vennModalBody"></div>
         </div>
     </div>
@@ -1582,10 +1590,10 @@
         };
 
         const PREP_NOTES = {
-            raw: '<strong>Raw / Fresh:</strong> Preserves delicate green aldehydes (<em>2-hexenal</em>), citrus monoterpenes (<em>limonene, linalool</em>), and raw allium pungency before heat drives off light top-notes.',
-            saute: '<strong>Sautéed Aromatics:</strong> Sweating aromatics in oil/butter solubilizes fat-loving terpenes and sulfur compounds while softening harsh raw bite into a cohesive base.',
-            roast: '<strong>Roasted / Seared (Maillard):</strong> High dry heat (>140°C) generates new <em>pyrazines, thiazoles,</em> and <em>furans</em>—shifting ingredients toward the roasted/nutty convergence hub even if raw profiles looked sparse.',
-            braise: '<strong>Braised / Fermented:</strong> Moist slow heat and enzymatic breakdown elevate non-volatile glutamates, lactones, and organic acids while mellowing volatile spice spikes.'
+            raw: '<strong>Raw / Fresh:</strong> Keeps delicate grassy, citrusy, and sharp onion/garlic aromas intact\u2014light scent molecules that evaporate quickly once heat hits the pan.',
+            saute: '<strong>Sautéed Aromatics:</strong> Gently cooking aromatics in oil or butter draws out fat-soluble herb and spice aromas while softening harsh raw bite into a rounder foundation.',
+            roast: '<strong>Roasted / Seared (Maillard browning):</strong> High dry heat (above 140°C / 285°F) triggers browning reactions that create brand-new toasted, nutty, and savory compounds\u2014making ingredients taste more unified than their raw chemistry alone predicts.',
+            braise: '<strong>Braised / Fermented:</strong> Slow, moist cooking and fermentation build deep savory (umami), creamy, and tangy flavor compounds while mellowing sharp spice notes.'
         };
 
         const ALIAS_TO_AHN = {
@@ -2039,7 +2047,7 @@
             const btn = document.getElementById('btnToggleEli5');
             if (body) body.hidden = !eli5Open;
             if (btn) {
-                btn.textContent = eli5Open ? 'Hide Guide \u25B4' : 'Show 5-Year-Old Guide \u25BE';
+                btn.textContent = eli5Open ? 'Hide Guide \u25B4' : 'Show Concept Guide \u25BE';
                 if (typeof btn.setAttribute === 'function') {
                     btn.setAttribute('aria-expanded', eli5Open ? 'true' : 'false');
                 }
