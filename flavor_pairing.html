@@ -917,6 +917,200 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Sticky Dish Bowl Tray across all tabs */
+        .sticky-bowl-bar {
+            position: sticky;
+            top: 0.75rem;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(187, 134, 252, 0.35);
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .tray-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .tray-ns-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--western-color);
+        }
+
+        .tray-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            flex: 1;
+            min-width: 200px;
+            align-items: center;
+        }
+
+        .tray-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.24rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.79rem;
+            font-weight: 500;
+        }
+
+        .tray-actions {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Browsable Studio Ingredient Catalog */
+        .catalog-body {
+            margin-top: 1rem;
+        }
+
+        .catalog-controls {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .catalog-cats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 0.45rem;
+            max-height: 340px;
+            overflow-y: auto;
+            padding: 0.35rem 0.25rem;
+        }
+
+        .catalog-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            padding: 0.48rem 0.65rem;
+            border-radius: 9px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+
+        .catalog-chip:hover {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .catalog-chip.in-bowl {
+            background: rgba(187, 134, 252, 0.22);
+            border-color: var(--primary-light);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .catalog-chip-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .catalog-chip-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ELI5 Core Concept Explainers */
+        .eli5-card {
+            background: linear-gradient(135deg, rgba(187, 134, 252, 0.11), rgba(56, 189, 248, 0.08));
+            border: 1px solid rgba(187, 134, 252, 0.34);
+            border-radius: 16px;
+            padding: 1.15rem 1.35rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .eli5-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+            margin-top: 0.9rem;
+        }
+
+        @media (max-width: 960px) {
+            .eli5-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .eli5-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .eli5-step {
+            background: rgba(15, 23, 42, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .eli5-step-title {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+            font-size: 0.92rem;
+        }
+
+        .eli5-callout {
+            margin: 0.55rem 0 0.85rem;
+            padding: 0.58rem 0.85rem;
+            border-radius: 10px;
+            background: rgba(251, 191, 36, 0.08);
+            border-left: 3px solid var(--western-color);
+            font-size: 0.83rem;
+            line-height: 1.48;
+            color: #e2e8f0;
+        }
     </style>
 </head>
 
@@ -936,6 +1130,37 @@
             <div class="load-banner" id="loadBanner">Loading Ahn et al. (2011) bipartite dataset...</div>
         </header>
 
+        <!-- ELI5 Story Card -->
+        <section class="eli5-card" id="eli5Guide" aria-label="Explain Like I'm 5 Guide">
+            <div class="panel-head" style="margin-bottom:0;">
+                <div>
+                    <div class="panel-title">🎈 Explain It Like I'm 5: How Flavor Pairing Works</div>
+                    <div class="panel-sub">The big idea from Ahn et al. (2011) in 30 seconds &mdash; no chemistry degree needed.</div>
+                </div>
+                <button type="button" class="btn-pill" id="btnToggleEli5" aria-expanded="true" onclick="toggleEli5()">Hide Guide &#9652;</button>
+            </div>
+            <div id="eli5Body">
+                <div class="eli5-grid">
+                    <div class="eli5-step">
+                        <div class="eli5-step-title">🧱 1. Foods Are Buckets of Flavor LEGOs</div>
+                        Every food holds tiny invisible smell-and-taste building blocks called <em>flavor compounds</em>. Garlic, butter, strawberries, and beef each pack dozens of them.
+                    </div>
+                    <div class="eli5-step">
+                        <div class="eli5-step-title">🤝 2. Flavor Twins vs. Flavor Opposites</div>
+                        Put two foods in a bowl and count how many matching LEGOs they share. <strong>Coffee &amp; Beef</strong> share <strong>102</strong> matching bricks (flavor twins!), while <strong>Shrimp &amp; Lemon</strong> share only <strong>9</strong> (playful opposites!). That average count is your bowl's <strong>Nₛ(R)</strong> score.
+                    </div>
+                    <div class="eli5-step">
+                        <div class="eli5-step-title">🌍 3. Two Big Ways the World Cooks</div>
+                        Across <strong>56,498</strong> real recipes, <strong>North American &amp; Western European</strong> dishes love <strong>Flavor Twins</strong> (butter + milk + vanilla + eggs share tons of bricks). <strong>East Asian</strong> dishes do the opposite &mdash; <strong>Contrast</strong> (soy sauce + ginger + garlic + scallion each bring totally different bricks so flavors pop separately).
+                    </div>
+                    <div class="eli5-step">
+                        <div class="eli5-step-title">🧪 4. How to Play Here</div>
+                        Toss foods into your bowl in <strong>Kitchen Studio</strong> (or pick from the <strong>381-item Catalog</strong>), ask for a <strong>Match</strong>, <strong>Contrast</strong>, or <strong>Cuisine Pivot</strong>, peek inside the LEGO buckets in <strong>Network Lab</strong>, or grab starter bases from 32 countries in <strong>World Atlas</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Primary 3-Tab Navigation -->
         <nav class="main-tabs" role="tablist" aria-label="Flavor Studio Sections">
             <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="kitchen" onclick="switchTab('kitchen')">
@@ -949,6 +1174,19 @@
             </button>
         </nav>
 
+        <!-- Persistent Active Dish Bowl Tray across all 3 tabs -->
+        <div class="sticky-bowl-bar" id="bowlTrayBar" aria-label="Active Studio Ingredients">
+            <div class="tray-meta">
+                <strong style="font-size:0.86rem; color:#ffffff;">🍲 In Studio (<span id="trayCount">0</span>)</strong>
+                <span class="tray-ns-badge" id="trayNsBadge">Nₛ = —</span>
+            </div>
+            <div class="tray-chips" id="trayChips" aria-live="polite"></div>
+            <div class="tray-actions">
+                <button type="button" class="btn-pill btn-accent" id="btnTrayJumpStudio" onclick="jumpToStudio()" hidden>Open Studio &rarr;</button>
+                <button type="button" class="btn-pill" onclick="clearBowl()">Clear</button>
+            </div>
+        </div>
+
         <!-- TAB 1: KITCHEN STUDIO -->
         <section id="tab-kitchen" class="tab-panel active">
             <div class="kitchen-top-grid">
@@ -959,9 +1197,10 @@
                             <div class="panel-title">🍲 Your Dish Bowl</div>
                             <div class="panel-sub">Combine any 2–10 ingredients from your pantry or the full 381-ingredient network.</div>
                         </div>
-                        <div style="display:flex; gap:0.4rem;">
-                            <button type="button" class="btn-pill active" id="btnScopePantry" onclick="setSearchScope('pantry')">Pantry (~135)</button>
+                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                            <button type="button" class="btn-pill active" id="btnScopePantry" onclick="setSearchScope('pantry')">Pantry (138)</button>
                             <button type="button" class="btn-pill" id="btnScopeAll" onclick="setSearchScope('all')">All 381</button>
+                            <button type="button" class="btn-pill" id="btnBrowseCatalogHeader" onclick="openCatalogPanel()">📚 Browse</button>
                         </div>
                     </div>
 
@@ -1010,6 +1249,10 @@
                         </div>
                     </div>
 
+                    <div class="eli5-callout">
+                        🧒 <strong>Like you're 5:</strong> This counts how many matching &ldquo;flavor LEGOs&rdquo; any two ingredients in your bowl share on average. <strong>High</strong> = cozy, blended flavor twins; <strong>Low</strong> = bright, separate tastes that pop.
+                    </div>
+
                     <div class="spectrum-wrap">
                         <div class="spectrum-bar">
                             <div class="spectrum-marker" id="spectrumMarker" style="left:50%;" title="Your Dish Position"></div>
@@ -1038,6 +1281,34 @@
                 </div>
             </div>
 
+            <!-- Collapsible Studio Ingredient Catalog (138 Pantry / All 381) -->
+            <div class="glass-panel catalog-panel" id="ingredientCatalogPanel" style="margin-top:1.5rem; margin-bottom:0;">
+                <div class="panel-head" style="margin-bottom:0;">
+                    <div>
+                        <div class="panel-title">📚 Studio Ingredient Catalog</div>
+                        <div class="panel-sub" id="catalogCountLabel">Browse 138 Pantry staples or all 381 Ahn et al. ingredients by category &mdash; click any item to add or remove it from your bowl.</div>
+                    </div>
+                    <button type="button" class="btn-pill btn-accent" id="btnToggleCatalog" aria-expanded="false" onclick="toggleCatalog()">Show All Ingredients &#9662;</button>
+                </div>
+
+                <div class="catalog-body" id="catalogBody" hidden>
+                    <div class="catalog-controls">
+                        <div style="display:flex; gap:0.4rem;">
+                            <button type="button" class="btn-pill active" id="btnCatScopePantry" onclick="setSearchScope('pantry')">Pantry (138)</button>
+                            <button type="button" class="btn-pill" id="btnCatScopeAll" onclick="setSearchScope('all')">All 381</button>
+                        </div>
+                        <div style="display:flex; gap:0.4rem;">
+                            <button type="button" class="btn-pill active" id="btnCatSortAlpha" onclick="setCatalogSort('alpha')">A–Z</button>
+                            <button type="button" class="btn-pill" id="btnCatSortPop" onclick="setCatalogSort('popular')">Most Common</button>
+                        </div>
+                        <input type="text" id="catalogFilterInput" class="studio-input" style="max-width:260px; padding:0.42rem 0.8rem; font-size:0.86rem;" placeholder="Filter catalog ingredients..." oninput="renderCatalog()" aria-label="Filter Studio Ingredient Catalog">
+                    </div>
+
+                    <div class="catalog-cats" id="catalogCategoryPills"></div>
+                    <div class="catalog-grid" id="catalogGrid"></div>
+                </div>
+            </div>
+
             <!-- 3-Mode Next Ingredient Recommender -->
             <div class="glass-panel" style="margin-top:1.5rem;">
                 <div class="panel-head">
@@ -1052,6 +1323,10 @@
                             <button type="button" class="btn-pill" id="recModePivot" onclick="setRecMode('pivot')">🗺️ Cuisine Pivot</button>
                         </div>
                     </div>
+                </div>
+
+                <div class="eli5-callout">
+                    🧒 <strong>Like you're 5:</strong> <strong>Harmonize</strong> finds a flavor twin that blends right in; <strong>Contrast</strong> finds a lively opposite that real cooks still love together; <strong>Cuisine Pivot</strong> sprinkles in a country's signature tastes.
                 </div>
 
                 <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem;" id="recSubControls"></div>
@@ -1070,6 +1345,9 @@
                             <div class="panel-sub">Observed recipe sharing vs. frequency-matched null model across 5 macro-cuisines.</div>
                         </div>
                     </div>
+                    <div class="eli5-callout">
+                        🧒 <strong>Like you're 5:</strong> Imagine picking recipe ingredients blindfolded out of a hat. Bars leaning <strong>right</strong> (gold) pick matching flavor twins way more than luck; bars leaning <strong>left</strong> (blue) deliberately pick opposites!
+                    </div>
                     <div class="bar-chart-list" id="zScoreChart"></div>
                 </div>
 
@@ -1083,6 +1361,10 @@
                             <button type="button" class="btn-pill active" id="btnOutlierNA" onclick="setOutlierCuisine('NorthAmerican')">North American</button>
                             <button type="button" class="btn-pill" id="btnOutlierEA" onclick="setOutlierCuisine('EastAsian')">East Asian</button>
                         </div>
+                    </div>
+
+                    <div class="eli5-callout">
+                        🧒 <strong>Like you're 5:</strong> Does a whole region love flavor twins, or just a few superstar ingredients? Slide to remove the biggest twin-makers (like butter and milk in America) and watch the score drop toward zero.
                     </div>
 
                     <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.75rem;">
@@ -1108,6 +1390,9 @@
                         <button type="button" class="btn-pill" onclick="runSwapExperiment('cream', 'coconut')">Swap Cream &rarr; Coconut</button>
                         <button type="button" class="btn-pill" onclick="runSwapExperiment('soy_sauce', 'parmesan_cheese')">Swap Soy Sauce &rarr; Parmesan</button>
                     </div>
+                </div>
+                <div class="eli5-callout">
+                    🧒 <strong>Like you're 5:</strong> Pluck one food out of your bowl to see its job. A <strong>+</strong> pull means it was gluing matching flavors together; a <strong>&minus;</strong> pull means it was adding crisp contrast.
                 </div>
                 <table class="chi-table">
                     <thead>
@@ -1139,6 +1424,10 @@
                     </div>
                 </div>
 
+                <div class="eli5-callout">
+                    🧒 <strong>Like you're 5:</strong> Pick any food in the middle to see its closest flavor-twin buddies connected by thicker ropes (more shared bricks). On the right, dump out both LEGO buckets to see the exact smell notes they share.
+                </div>
+
                 <div class="lab-grid-2">
                     <div>
                         <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; align-items:center;">
@@ -1167,6 +1456,10 @@
                         <div class="panel-sub">Top 6 cuisine-defining single ingredients, pairs, and triplets ranked by relative prevalence (pᵢᶜ &minus; &langle;pᵢᶜ'&rangle;).</div>
                     </div>
                     <div id="pyramidTabs" style="display:flex; gap:0.4rem; flex-wrap:wrap;"></div>
+                </div>
+
+                <div class="eli5-callout">
+                    🧒 <strong>Like you're 5:</strong> If you took one blindfolded bite and shouted &ldquo;That's East Asian!&rdquo; or &ldquo;That's American!&rdquo;, which foods gave it away? These pyramids rank each region's most unmistakable solo stars, best-friend pairs, and classic trios.
                 </div>
 
                 <div class="pyramid-tiers" id="pyramidTiers"></div>
@@ -1200,6 +1493,10 @@
                         <div class="panel-title">🧂 32 World Cooking Bases (Scored with Real Ahn et al. Chemistry)</div>
                         <div class="panel-sub">Every classic aromatic base evaluated against the 1,021-compound network — click to open directly in Kitchen Studio.</div>
                     </div>
+                </div>
+
+                <div class="eli5-callout">
+                    🧒 <strong>Like you're 5:</strong> Almost every kitchen in the world starts dinner by sizzling 3–5 trusty starter ingredients in a pan (like France's onion, carrot, and celery). Click any country's starter pack to drop it straight into your bowl!
                 </div>
 
                 <div class="atlas-controls">
@@ -1532,6 +1829,10 @@
         let pyramidCuisine = 'NorthAmerican';
         let atlasGroupFilter = 'all';
         let activeTab = 'kitchen';
+        let catalogOpen = false;
+        let eli5Open = true;
+        let catalogCategory = 'ALL';
+        let catalogSort = 'alpha';
 
         function escapeHtml(str) {
             return String(str ?? '')
@@ -1620,6 +1921,19 @@
             } else if (tabName === 'atlas') {
                 renderAtlas();
             }
+            renderBowlTray();
+        }
+
+        function scrollToStudioTop() {
+            const target = document.getElementById('bowlTrayBar') || (typeof document.querySelector === 'function' ? document.querySelector('.main-tabs') : null);
+            if (target && typeof target.scrollIntoView === 'function') {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function jumpToStudio() {
+            switchTab('kitchen');
+            scrollToStudioTop();
         }
 
         // TAB 1: KITCHEN STUDIO
@@ -1627,7 +1941,10 @@
             searchScope = scope;
             document.getElementById('btnScopePantry').classList.toggle('active', scope === 'pantry');
             document.getElementById('btnScopeAll').classList.toggle('active', scope === 'all');
+            document.getElementById('btnCatScopePantry').classList.toggle('active', scope === 'pantry');
+            document.getElementById('btnCatScopeAll').classList.toggle('active', scope === 'all');
             renderAutocomplete();
+            renderCatalog();
         }
 
         function renderAutocomplete() {
@@ -1679,6 +1996,147 @@
             dishBowl = [];
             renderKitchen();
             if (activeTab === 'network') renderBowlChiTable();
+        }
+
+        function toggleBowlIdx(idx) {
+            if (dishBowl.includes(idx)) {
+                removeBowlIdx(idx);
+            } else {
+                addBowlIdx(idx);
+            }
+        }
+
+        function renderBowlTray() {
+            const jumpBtn = document.getElementById('btnTrayJumpStudio');
+            if (jumpBtn) jumpBtn.hidden = (activeTab === 'kitchen');
+            if (!AHN) return;
+
+            document.getElementById('trayCount').textContent = String(dishBowl.length);
+            const ns = dishBowl.length >= 2 ? computeBowlNs(dishBowl).toFixed(1) : '—';
+            document.getElementById('trayNsBadge').textContent = `Nₛ = ${ns}`;
+
+            const trayEl = document.getElementById('trayChips');
+            if (dishBowl.length === 0) {
+                trayEl.innerHTML = '<span style="color:var(--text-muted); font-size:0.8rem; font-style:italic;">Empty — add ingredients in Kitchen Studio or load a base from Atlas.</span>';
+                return;
+            }
+            trayEl.innerHTML = dishBowl.map(idx => {
+                const ing = AHN.ingredients[idx];
+                const dotColor = CATEGORY_COLORS[ing.category] || '#94a3b8';
+                return `
+                    <span class="tray-chip">
+                        <span class="cat-dot" style="background:${dotColor};"></span>
+                        <button type="button" class="bowl-chip-name" title="Inspect in Network Lab" onclick="inspectFromBowl(${idx})">${escapeHtml(ing.name)}</button>
+                        <button type="button" class="bowl-chip-remove" aria-label="Remove ${escapeHtml(ing.name)}" onclick="removeBowlIdx(${idx})">&#10005;</button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function toggleEli5() {
+            eli5Open = !eli5Open;
+            const body = document.getElementById('eli5Body');
+            const btn = document.getElementById('btnToggleEli5');
+            if (body) body.hidden = !eli5Open;
+            if (btn) {
+                btn.textContent = eli5Open ? 'Hide Guide \u25B4' : 'Show 5-Year-Old Guide \u25BE';
+                if (typeof btn.setAttribute === 'function') {
+                    btn.setAttribute('aria-expanded', eli5Open ? 'true' : 'false');
+                }
+            }
+        }
+
+        function toggleCatalog(forceOpen) {
+            catalogOpen = typeof forceOpen === 'boolean' ? forceOpen : !catalogOpen;
+            const body = document.getElementById('catalogBody');
+            const btn = document.getElementById('btnToggleCatalog');
+            if (body) body.hidden = !catalogOpen;
+            if (btn) {
+                btn.textContent = catalogOpen ? 'Hide Catalog \u25B4' : 'Show All Ingredients \u25BE';
+                if (typeof btn.setAttribute === 'function') {
+                    btn.setAttribute('aria-expanded', catalogOpen ? 'true' : 'false');
+                }
+            }
+            if (catalogOpen) renderCatalog();
+        }
+
+        function openCatalogPanel() {
+            toggleCatalog(true);
+            const panel = document.getElementById('ingredientCatalogPanel');
+            if (panel && typeof panel.scrollIntoView === 'function') {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function setCatalogCategory(cat) {
+            catalogCategory = cat;
+            renderCatalog();
+        }
+
+        function setCatalogSort(mode) {
+            catalogSort = mode;
+            document.getElementById('btnCatSortAlpha').classList.toggle('active', mode === 'alpha');
+            document.getElementById('btnCatSortPop').classList.toggle('active', mode === 'popular');
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            if (!AHN) return;
+            const scopePool = AHN.ingredients.filter(ing => searchScope === 'all' || ing.pantry);
+            const catCounts = {};
+            scopePool.forEach(ing => {
+                catCounts[ing.category] = (catCounts[ing.category] || 0) + 1;
+            });
+            if (catalogCategory !== 'ALL' && !catCounts[catalogCategory]) {
+                catalogCategory = 'ALL';
+            }
+
+            const q = (document.getElementById('catalogFilterInput').value || '').trim().toLowerCase();
+            const items = scopePool.filter(ing =>
+                (catalogCategory === 'ALL' || ing.category === catalogCategory) &&
+                (!q || ing.name.toLowerCase().includes(q) || ing.id.includes(q))
+            );
+
+            if (catalogSort === 'popular') {
+                items.sort((a, b) => (b.recipeCount - a.recipeCount) || a.name.localeCompare(b.name));
+            } else {
+                items.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            const label = document.getElementById('catalogCountLabel');
+            if (label) {
+                const scopeDesc = searchScope === 'pantry' ? 'Pantry staples' : 'Ahn et al. ingredients';
+                label.textContent = `Showing ${items.length} of ${scopePool.length} ${scopeDesc} — click any item to add or remove it from your bowl.`;
+            }
+
+            if (!catalogOpen) return;
+
+            const pillsEl = document.getElementById('catalogCategoryPills');
+            const catEntries = Object.entries(catCounts).sort((a, b) => b[1] - a[1]);
+            pillsEl.innerHTML = [
+                `<button type="button" class="btn-pill ${catalogCategory === 'ALL' ? 'active' : ''}" onclick="setCatalogCategory('ALL')">All (${scopePool.length})</button>`,
+                ...catEntries.map(([cat, cnt]) =>
+                    `<button type="button" class="btn-pill ${catalogCategory === cat ? 'active' : ''}" onclick="setCatalogCategory('${escapeHtml(cat)}')">${escapeHtml(cat)} (${cnt})</button>`
+                )
+            ].join('');
+
+            const grid = document.getElementById('catalogGrid');
+            const prevScroll = grid.scrollTop || 0;
+            const bowlSet = new Set(dishBowl);
+            grid.innerHTML = items.length > 0 ? items.map(ing => {
+                const inBowl = bowlSet.has(ing.idx);
+                const dotColor = CATEGORY_COLORS[ing.category] || '#94a3b8';
+                return `
+                    <button type="button" class="catalog-chip ${inBowl ? 'in-bowl' : ''}" onclick="toggleBowlIdx(${ing.idx})" title="${escapeHtml(ing.name)} · ${escapeHtml(ing.category)} · ${ing.compIds.length} compounds">
+                        <span class="catalog-chip-left">
+                            <span class="cat-dot" style="background:${dotColor};"></span>
+                            <span>${inBowl ? '✓ ' : ''}${escapeHtml(ing.name)}</span>
+                        </span>
+                        <span class="catalog-chip-meta">${ing.compIds.length}</span>
+                    </button>
+                `;
+            }).join('') : '<div style="grid-column:1/-1; color:var(--text-muted); font-size:0.86rem;">No matching ingredients found.</div>';
+            grid.scrollTop = prevScroll;
         }
 
         function loadPreset(key) {
@@ -1794,6 +2252,8 @@
             }
 
             renderRecommender();
+            renderBowlTray();
+            if (catalogOpen) renderCatalog();
         }
 
         function setRecMode(mode) {
@@ -1945,6 +2405,7 @@
             const other = dishBowl.find(i => i !== idx);
             if (other !== undefined) inlinePartnerIdx = other;
             switchTab('network');
+            scrollToStudioTop();
         }
 
         function copyPrepNote() {
@@ -2333,6 +2794,7 @@
             dishBowl = Array.from(new Set(idxs));
             switchTab('kitchen');
             renderKitchen();
+            scrollToStudioTop();
         }
 
         // TAB 3: WORLD ATLAS
@@ -2362,6 +2824,7 @@
             dishBowl = idxs;
             switchTab('kitchen');
             renderKitchen();
+            scrollToStudioTop();
             showToast(`Loaded "${base.name}" into Kitchen Studio!`);
         }
 
@@ -2379,6 +2842,7 @@
             dishBowl = idxs.slice(0, 8);
             switchTab('kitchen');
             renderKitchen();
+            scrollToStudioTop();
             showToast(`Loaded "${blend.name}" core aromatics into Studio!`);
         }
 
@@ -2389,6 +2853,7 @@
                 dishBowl = Array.from(new Set(idxs));
                 switchTab('kitchen');
                 renderKitchen();
+                scrollToStudioTop();
                 showToast(`Loaded ${name} profile!`);
             }
         }
@@ -2496,6 +2961,7 @@
                 inlinePartnerIdx = ingrBySlug['beef'] ? ingrBySlug['beef'].idx : 1;
 
                 loadPreset('mirepoix');
+                renderCatalog();
                 renderAtlas();
                 renderNetworkLab();
 
