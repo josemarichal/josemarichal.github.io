@@ -1498,13 +1498,16 @@
                             <button type="button" class="btn-pill active" id="btnCatScopePantry" onclick="setSearchScope('pantry')">Pantry (138)</button>
                             <button type="button" class="btn-pill" id="btnCatScopeAll" onclick="setSearchScope('all')">All 381</button>
                         </div>
-                        <div style="display:flex; gap:0.4rem;">
+                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
                             <button type="button" class="btn-pill active" id="btnCatSortAlpha" onclick="setCatalogSort('alpha')">A–Z</button>
                             <button type="button" class="btn-pill" id="btnCatSortPop" onclick="setCatalogSort('popular')">Most Common</button>
+                            <button type="button" class="btn-pill" id="btnCatSortCompatHigh" onclick="setCatalogSort('compat_high')">Most Compatible</button>
+                            <button type="button" class="btn-pill" id="btnCatSortCompatLow" onclick="setCatalogSort('compat_low')">Least Compatible</button>
                         </div>
                         <input type="text" id="catalogFilterInput" class="studio-input" style="max-width:260px; padding:0.42rem 0.8rem; font-size:0.86rem;" placeholder="Filter catalog ingredients..." oninput="renderCatalog()" aria-label="Filter Studio Ingredient Catalog">
                     </div>
 
+                    <div id="catalogSortNote" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem; line-height:1.4;" hidden></div>
                     <div class="catalog-cats" id="catalogCategoryPills"></div>
                     <div class="catalog-grid" id="catalogGrid"></div>
                 </div>
@@ -2293,7 +2296,18 @@
             catalogSort = mode;
             document.getElementById('btnCatSortAlpha').classList.toggle('active', mode === 'alpha');
             document.getElementById('btnCatSortPop').classList.toggle('active', mode === 'popular');
+            document.getElementById('btnCatSortCompatHigh').classList.toggle('active', mode === 'compat_high');
+            document.getElementById('btnCatSortCompatLow').classList.toggle('active', mode === 'compat_low');
             renderCatalog();
+        }
+
+        function avgSharedWithBowl(ingIdx) {
+            if (dishBowl.length === 0) return null;
+            const others = dishBowl.filter(b => b !== ingIdx);
+            if (others.length === 0) return null;
+            let sum = 0;
+            for (const b of others) sum += sharedCount(ingIdx, b);
+            return sum / others.length;
         }
 
         function renderCatalog() {
@@ -2313,8 +2327,43 @@
                 (!q || ing.name.toLowerCase().includes(q) || ing.id.includes(q))
             );
 
+            const compatMap = new Map();
+            if (dishBowl.length > 0) {
+                items.forEach(ing => compatMap.set(ing.idx, avgSharedWithBowl(ing.idx)));
+            }
+
             if (catalogSort === 'popular') {
                 items.sort((a, b) => (b.recipeCount - a.recipeCount) || a.name.localeCompare(b.name));
+            } else if (catalogSort === 'compat_high') {
+                if (dishBowl.length > 0) {
+                    items.sort((a, b) => {
+                        const avgA = compatMap.get(a.idx);
+                        const avgB = compatMap.get(b.idx);
+                        const valA = avgA === null ? Infinity : avgA;
+                        const valB = avgB === null ? Infinity : avgB;
+                        if (valA !== valB) return valB - valA;
+                        return (b.compIds.length - a.compIds.length) || a.name.localeCompare(b.name);
+                    });
+                } else {
+                    items.sort((a, b) => (b.compIds.length - a.compIds.length) || a.name.localeCompare(b.name));
+                }
+            } else if (catalogSort === 'compat_low') {
+                items.sort((a, b) => {
+                    const spA = a.compIds.length <= 5 ? 1 : 0;
+                    const spB = b.compIds.length <= 5 ? 1 : 0;
+                    if (dishBowl.length > 0) {
+                        const avgA = compatMap.get(a.idx);
+                        const avgB = compatMap.get(b.idx);
+                        if (avgA === null && avgB !== null) return 1;
+                        if (avgB === null && avgA !== null) return -1;
+                        if (spA !== spB) return spA - spB;
+                        const valA = avgA === null ? 0 : avgA;
+                        const valB = avgB === null ? 0 : avgB;
+                        if (valA !== valB) return valA - valB;
+                        return (spA ? (a.compIds.length - b.compIds.length) : (b.compIds.length - a.compIds.length)) || a.name.localeCompare(b.name);
+                    }
+                    return (spA - spB) || (a.compIds.length - b.compIds.length) || a.name.localeCompare(b.name);
+                });
             } else {
                 items.sort((a, b) => a.name.localeCompare(b.name));
             }
@@ -2323,6 +2372,24 @@
             if (label) {
                 const scopeDesc = searchScope === 'pantry' ? 'Pantry staples' : 'Ahn et al. ingredients';
                 label.textContent = `Showing ${items.length} of ${scopePool.length} ${scopeDesc} — click any item to add or remove it from your bowl.`;
+            }
+
+            const sortNoteEl = document.getElementById('catalogSortNote');
+            if (sortNoteEl) {
+                if (catalogSort === 'compat_high' || catalogSort === 'compat_low') {
+                    sortNoteEl.hidden = false;
+                    if (dishBowl.length > 0) {
+                        sortNoteEl.textContent = catalogSort === 'compat_high'
+                            ? 'Sorted by highest average shared compounds (compatibility) with your current Dish Bowl.'
+                            : 'Sorted by lowest average shared compounds with your current Dish Bowl (well-documented aromatics >5 compounds first; sparse staples listed below).';
+                    } else {
+                        sortNoteEl.textContent = catalogSort === 'compat_high'
+                            ? 'Your Dish Bowl is empty — sorting by total aroma compounds as a versatility proxy. Add an ingredient to sort by live bowl compatibility.'
+                            : 'Your Dish Bowl is empty — showing lower-compound aromatics first (sparse ≤5-compound staples below). Add an ingredient to sort by live bowl compatibility.';
+                    }
+                } else {
+                    sortNoteEl.hidden = true;
+                }
             }
 
             if (!catalogOpen) return;
@@ -2342,13 +2409,35 @@
             grid.innerHTML = items.length > 0 ? items.map(ing => {
                 const inBowl = bowlSet.has(ing.idx);
                 const dotColor = CATEGORY_COLORS[ing.category] || '#94a3b8';
+                const avg = compatMap.has(ing.idx) ? compatMap.get(ing.idx) : null;
+                let metaHtml = `${ing.compIds.length}`;
+                let metaColor = 'var(--text-muted)';
+                const titleExtra = avg !== null ? ` · avg ${avg.toFixed(1)} w/ bowl` : '';
+
+                if (catalogSort === 'compat_high' || catalogSort === 'compat_low') {
+                    if (dishBowl.length > 0) {
+                        if (avg === null) {
+                            metaHtml = 'in bowl';
+                            metaColor = 'var(--primary-light)';
+                        } else if (catalogSort === 'compat_low' && ing.compIds.length <= 5) {
+                            metaHtml = `${avg.toFixed(1)} · sparse`;
+                            metaColor = 'var(--text-muted)';
+                        } else {
+                            metaHtml = `avg ${avg.toFixed(1)}`;
+                            metaColor = avg >= 15 ? 'var(--western-color)' : (avg >= 5 ? 'var(--emerald)' : 'var(--asian-color)');
+                        }
+                    } else {
+                        metaHtml = `${ing.compIds.length} mols${ing.compIds.length <= 5 ? ' · sparse' : ''}`;
+                    }
+                }
+
                 return `
-                    <button type="button" class="catalog-chip ${inBowl ? 'in-bowl' : ''}" onclick="toggleBowlIdx(${ing.idx})" title="${escapeHtml(ing.name)} · ${escapeHtml(ing.category)} · ${ing.compIds.length} compounds">
+                    <button type="button" class="catalog-chip ${inBowl ? 'in-bowl' : ''}" onclick="toggleBowlIdx(${ing.idx})" title="${escapeHtml(ing.name)} · ${escapeHtml(ing.category)} · ${ing.compIds.length} compounds${titleExtra}">
                         <span class="catalog-chip-left">
                             <span class="cat-dot" style="background:${dotColor};"></span>
                             <span>${inBowl ? '✓ ' : ''}${escapeHtml(ing.name)}</span>
                         </span>
-                        <span class="catalog-chip-meta">${ing.compIds.length}</span>
+                        <span class="catalog-chip-meta" style="color:${metaColor};">${metaHtml}</span>
                     </button>
                 `;
             }).join('') : '<div style="grid-column:1/-1; color:var(--text-muted); font-size:0.86rem;">No matching ingredients found.</div>';
