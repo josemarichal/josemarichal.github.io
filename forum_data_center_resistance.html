@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar Discussion Board [Option 2 Prototype]: Data Center Resistance | T&amp;S Working Group</title>
+    <meta name="description" content="Option 2 custom class discussion board prototype for the Rhetoric of Data Center Resistance research ecosystem: zero student accounts, preloaded syllabus/ecosystem context packet, multi-peer @mention AI interlocutors, and FERPA-aligned semester controls.">
+    <link rel="stylesheet" href="style.css?v=20261207">
+    <style>
+        /* =====================================================================
+           SEMINAR DISCUSSION FORUM STYLES (Brutalist Editorial Architecture)
+           ===================================================================== */
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 1.75rem 0 1.25rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .prototype-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 1.75rem 2rem 1.75rem 2.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .prototype-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.22rem 0.55rem;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-heading);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .track-tag-privacy {
+            background: #e6f4ea;
+            color: #0d652d;
+            border-color: #137333;
+        }
+        .prototype-hero h1 {
+            font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+            line-height: 1.1;
+            margin-bottom: 0.65rem;
+        }
+        .prototype-hero-sub {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            line-height: 1.55;
+            max-width: 920px;
+        }
+
+        /* Identity / Class-Code Bar */
+        .identity-bar {
+            background: #0a0a0a;
+            color: #ffffff;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .identity-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .identity-pill {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            padding: 0.32rem 0.65rem;
+            border: 1px solid #444;
+            background: #181818;
+            color: #f6f6f4;
+        }
+        .identity-pill strong {
+            color: var(--accent-lime);
+        }
+        .identity-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .role-toggle-group {
+            display: inline-flex;
+            border: 1.5px solid #ffffff;
+            background: #141414;
+        }
+        .role-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.42rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: #d4d4d4;
+            cursor: pointer;
+        }
+        .role-btn.active {
+            background: var(--accent-lime);
+            color: #0a0a0a;
+        }
+        .btn-mini {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.42rem 0.75rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-heading);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .btn-mini:hover {
+            background: var(--accent-lime);
+        }
+        .btn-mini-dark {
+            background: #1f1f1f;
+            color: #ffffff;
+            border-color: #666;
+        }
+        .btn-mini-dark:hover {
+            background: var(--accent-lime);
+            color: #0a0a0a;
+            border-color: var(--accent-lime);
+        }
+
+        /* Inline Sign-In Panel */
+        .signin-drawer {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .signin-drawer.open {
+            display: block;
+        }
+        .signin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+            align-items: end;
+            margin-top: 0.75rem;
+        }
+        .field-group label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+            color: var(--text-heading);
+        }
+        .field-input, .field-select, .field-textarea {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            padding: 0.55rem 0.7rem;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-heading);
+        }
+        .field-textarea {
+            resize: vertical;
+            line-height: 1.5;
+        }
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            outline: 2px solid var(--accent-lime);
+            outline-offset: -1px;
+        }
+
+        /* 3-Pane Seminar Workspace */
+        .forum-workspace {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr) 310px;
+            gap: 1.25rem;
+            align-items: start;
+            margin-bottom: 2.5rem;
+        }
+        @media (max-width: 1180px) {
+            .forum-workspace {
+                grid-template-columns: 280px minmax(0, 1fr);
+            }
+            .context-rail {
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 840px) {
+            .forum-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .forum-pane {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+        .pane-header {
+            background: var(--surface-subtle);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .pane-title {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-heading);
+        }
+
+        /* Left Pane: Threads */
+        .thread-controls {
+            padding: 0.85rem 1rem;
+            border-bottom: 1.5px solid var(--border-light);
+        }
+        .tag-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.6rem;
+        }
+        .filter-pill {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.22rem 0.48rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .filter-pill.active {
+            background: var(--text-heading);
+            color: var(--accent-lime);
+        }
+        .thread-list {
+            display: flex;
+            flex-direction: column;
+            max-height: 760px;
+            overflow-y: auto;
+        }
+        .thread-item {
+            width: 100%;
+            text-align: left;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            background: #ffffff;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+        .thread-item:hover {
+            background: var(--surface-subtle);
+        }
+        .thread-item.active {
+            background: #f2f8d2;
+            border-left: 5px solid var(--text-heading);
+        }
+        .thread-item-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.35rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--text-muted);
+        }
+        .thread-item-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.28;
+            color: var(--text-heading);
+            margin-bottom: 0.35rem;
+        }
+        .thread-item-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* New Thread Inline Composer */
+        .new-thread-box {
+            display: none;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            background: #fafaf7;
+        }
+        .new-thread-box.open {
+            display: block;
+        }
+
+        /* Center Pane: Thread Detail & Replies */
+        .active-thread-header {
+            padding: 1.25rem 1.4rem;
+            border-bottom: 1.5px solid var(--border-color);
+            background: var(--surface-subtle);
+        }
+        .active-thread-header h2 {
+            font-size: 1.38rem;
+            line-height: 1.22;
+            margin: 0.45rem 0 0.5rem;
+        }
+        .active-thread-meta {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .post-stream {
+            padding: 1.1rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .post-card {
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            padding: 1rem 1.1rem;
+        }
+        .post-card.role-instructor {
+            border-left: 5px solid #0a0a0a;
+            background: #fafaf7;
+        }
+        .post-card.role-ai {
+            border-left: 5px solid #1a73e8;
+            background: #f6faff;
+        }
+        .post-card.role-ai.vendor-claude {
+            border-left-color: #b45309;
+            background: #fffaf3;
+        }
+        .post-card.role-ai.persona-ej {
+            border-left-color: #137333;
+            background: #f3fbf6;
+        }
+        .post-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .post-author-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .post-author {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-heading);
+        }
+        .role-badge {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.15rem 0.42rem;
+            border: 1px solid var(--border-color);
+        }
+        .role-badge-student {
+            background: #eeeeea;
+            color: #0a0a0a;
+        }
+        .role-badge-instructor {
+            background: #0a0a0a;
+            color: var(--accent-lime);
+        }
+        .role-badge-ai {
+            background: #1a73e8;
+            color: #ffffff;
+            border-color: #1a73e8;
+        }
+        .vendor-badge {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border: 1px solid #94a3b8;
+            background: #ffffff;
+            color: #334155;
+        }
+        .post-time {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+        .post-body {
+            font-size: 0.93rem;
+            line-height: 1.62;
+            color: var(--text-main);
+            white-space: pre-wrap;
+        }
+        .mention-chip-inline {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--accent-lime);
+            color: #0a0a0a;
+            padding: 0.05rem 0.35rem;
+            border: 1px solid #0a0a0a;
+        }
+        .post-citations {
+            margin-top: 0.75rem;
+            padding-top: 0.55rem;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+        .citation-pill {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            padding: 0.18rem 0.45rem;
+            background: #ffffff;
+            border: 1px solid #475569;
+            color: #1e293b;
+        }
+        .post-actions {
+            margin-top: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .upvote-btn {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-heading);
+            cursor: pointer;
+        }
+        .upvote-btn.endorsed {
+            background: var(--accent-lime);
+        }
+
+        /* Reply Composer */
+        .reply-composer {
+            border-top: 2px solid var(--border-color);
+            background: var(--surface-subtle);
+            padding: 1.15rem 1.4rem;
+        }
+        .mode-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+        }
+        .mention-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.65rem;
+        }
+        .mention-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.28rem 0.58rem;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-heading);
+            cursor: pointer;
+        }
+        .mention-btn:hover {
+            background: var(--accent-lime);
+        }
+        .composer-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        .btn-submit {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.15rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: var(--accent-lime);
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+        }
+        .btn-submit:hover {
+            background: #000000;
+            transform: translate(-1px, -1px);
+        }
+        .api-config-box {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            border: 1px dashed var(--border-color);
+            background: #ffffff;
+            display: none;
+        }
+        .api-config-box.visible {
+            display: block;
+        }
+        .status-toast {
+            margin-top: 0.65rem;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+            background: #fffbeb;
+            color: #78350f;
+            display: none;
+        }
+        .status-toast.visible {
+            display: block;
+        }
+
+        /* Right Rail: Context Packet */
+        .context-list {
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .context-item {
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 0.75rem;
+            background: #ffffff;
+        }
+        .context-item.unchecked {
+            opacity: 0.52;
+            background: #f5f5f3;
+        }
+        .context-item label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1.3;
+        }
+        .context-item input[type="checkbox"] {
+            margin-top: 0.15rem;
+            accent-color: #0a0a0a;
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .context-meta {
+            margin: 0.35rem 0 0 1.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--text-muted);
+        }
+        .context-snippet {
+            margin: 0.45rem 0 0 1.45rem;
+            font-size: 0.76rem;
+            line-height: 1.42;
+            color: var(--text-main);
+            border-left: 2px solid var(--accent-lime);
+            padding-left: 0.5rem;
+            display: none;
+        }
+        .context-snippet.open {
+            display: block;
+        }
+        .guardrail-box {
+            margin: 0 1rem 1rem;
+            padding: 0.75rem;
+            background: #0a0a0a;
+            color: #f6f6f4;
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            line-height: 1.48;
+        }
+
+        /* Instructor Console */
+        .instructor-console {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2.5rem;
+            display: none;
+        }
+        .instructor-console.open {
+            display: block;
+        }
+        .console-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.15rem;
+        }
+        .console-card {
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-subtle);
+            padding: 1.15rem;
+        }
+        .console-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            margin-top: 0.75rem;
+            background: #ffffff;
+        }
+        .metrics-table th, .metrics-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.4rem 0.5rem;
+            text-align: left;
+        }
+        .metrics-table th {
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .blueprint-details {
+            margin-top: 1.25rem;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            padding: 0.85rem 1rem;
+        }
+        .blueprint-details summary {
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .blueprint-pre {
+            margin-top: 0.75rem;
+            padding: 0.85rem;
+            background: #0a0a0a;
+            color: #e5e7eb;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Primary Subpage Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">José Marichal<span class="lime-dot-sm" aria-hidden="true"></span></a>
+            </div>
+            <nav aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="cv.html">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Navigation Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &nbsp;/&nbsp;
+                <a href="projects.html">T&amp;S Working Group</a> &nbsp;/&nbsp;
+                <a href="ecosystem_data_center_resistance.html">Data Center Resistance</a> &nbsp;/&nbsp;
+                <span style="color: var(--text-heading); font-weight: 700;">Seminar Discussion Board [Option 2 Prototype]</span>
+            </div>
+
+            <!-- Prototype Banner -->
+            <section class="prototype-hero">
+                <div class="badge-bar">
+                    <span class="track-tag track-tag-main">OPTION 2 PROTOTYPE MOCKUP</span>
+                    <span class="track-tag track-tag-lime">ZERO STUDENT ACCOUNTS</span>
+                    <span class="track-tag track-tag-privacy">FERPA-FRIENDLIER &bull; DATA STORED LOCALLY IN DEMO</span>
+                    <a href="ecosystem_data_center_resistance.html" class="btn-mini" style="margin-left: auto;">&larr; Back to Ecosystem Portal</a>
+                </div>
+                <h1>Seminar Discussion Board: Rhetoric of Data Centers</h1>
+                <p class="prototype-hero-sub">
+                    A lightweight, instructor-owned discussion board mockup for the <strong>Data Center Resistance</strong> ecosystem. Students join with only a display name and class code (no Slack, Discord, or vendor logins), summon grounded AI seminar peers via <code>@mentions</code>, and debate preloaded ecosystem datasets without vendor lock-in.
+                </p>
+            </section>
+
+            <!-- Identity / Class-Code Bar -->
+            <div class="identity-bar">
+                <div class="identity-left">
+                    <span class="identity-pill">SIGNED IN AS: <strong id="activeUserDisplay">Maya R. (Student)</strong></span>
+                    <span class="identity-pill">CLASS CODE: <strong id="activeCodeDisplay">POLS-DC-2026</strong></span>
+                    <span class="identity-pill" id="storageStatusBadge">BROWSER-LOCAL PROTOTYPE (NO SERVER LOGS)</span>
+                </div>
+                <div class="identity-controls">
+                    <button type="button" class="btn-mini btn-mini-dark" id="toggleSignInBtn">Change Class Code / Name</button>
+                    <div class="role-toggle-group" role="group" aria-label="View Mode">
+                        <button type="button" class="role-btn active" id="roleStudentBtn" onclick="setRoleMode('student')">Student View</button>
+                        <button type="button" class="role-btn" id="roleInstructorBtn" onclick="setRoleMode('instructor')">Instructor View (Dr. Marichal)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inline Class-Code Sign-In Drawer -->
+            <section class="signin-drawer" id="signInDrawer" aria-label="Zero-Account Class Sign-In">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <strong style="font-family: var(--font-mono); font-size: 0.85rem;">// ZERO-ACCOUNT CLASS JOIN (NO EMAIL OR THIRD-PARTY LOGIN)</strong>
+                        <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem;">Enter your first name/handle and course join code to post and trigger <code>@Gemini</code> peers in this seminar prototype.</p>
+                    </div>
+                    <button type="button" class="btn-mini" onclick="toggleSignInDrawer(false)">Close &times;</button>
+                </div>
+                <div class="signin-grid">
+                    <div class="field-group">
+                        <label for="inputDisplayName">Display Name / Handle</label>
+                        <input type="text" id="inputDisplayName" class="field-input" maxlength="48" placeholder="e.g., Maya R.">
+                    </div>
+                    <div class="field-group">
+                        <label for="inputClassCode">Class Code</label>
+                        <input type="text" id="inputClassCode" class="field-input" maxlength="32" placeholder="POLS-DC-2026">
+                    </div>
+                    <div>
+                        <button type="button" class="btn-submit" onclick="saveClassIdentity()">Save Identity</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3-Pane Seminar Workspace -->
+            <div class="forum-workspace">
+                <!-- LEFT PANE: Thread List & New Thread Composer -->
+                <aside class="forum-pane" aria-label="Discussion Threads">
+                    <div class="pane-header">
+                        <span class="pane-title">Seminar Threads (<span id="threadCountBadge">0</span>)</span>
+                        <button type="button" class="btn-mini" style="background: var(--accent-lime);" id="toggleNewThreadBtn">+ New Thread</button>
+                    </div>
+
+                    <div class="new-thread-box" id="newThreadBox">
+                        <div class="field-group" style="margin-bottom: 0.6rem;">
+                            <label for="newThreadTitle">Thread Question / Prompt</label>
+                            <input type="text" id="newThreadTitle" class="field-input" maxlength="160" placeholder="Ask a question about moratoriums, ads, or equity...">
+                        </div>
+                        <div class="field-group" style="margin-bottom: 0.6rem;">
+                            <label for="newThreadTag">Topic Tag</label>
+                            <select id="newThreadTag" class="field-select">
+                                <option value="Causal Stories">Causal Stories</option>
+                                <option value="Environmental Justice">Environmental Justice</option>
+                                <option value="Campaign Ads">Campaign Ads</option>
+                                <option value="Fieldwork &amp; Zine">Fieldwork &amp; Zine</option>
+                            </select>
+                        </div>
+                        <div class="field-group" style="margin-bottom: 0.6rem;">
+                            <label for="newThreadBody">Opening Note (use @Gemini, @StoneAnalyst, @EJAdvocate, or @GridEconomist)</label>
+                            <textarea id="newThreadBody" class="field-textarea" rows="3" placeholder="Example: @StoneAnalyst Why didn't more Tucson or Mesa speakers blame corporate intent?"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                            <button type="button" class="btn-mini" onclick="toggleNewThread(false)">Cancel</button>
+                            <button type="button" class="btn-submit" onclick="createNewThread()">Post Thread</button>
+                        </div>
+                    </div>
+
+                    <div class="thread-controls">
+                        <input type="search" id="threadSearchInput" class="field-input" placeholder="Search threads or speakers..." oninput="renderThreadList()">
+                        <div class="tag-filter-row" id="tagFilterRow">
+                            <button type="button" class="filter-pill active" data-tag="ALL" onclick="setTagFilter('ALL', this)">All</button>
+                            <button type="button" class="filter-pill" data-tag="Causal Stories" onclick="setTagFilter('Causal Stories', this)">Causal Stories</button>
+                            <button type="button" class="filter-pill" data-tag="Environmental Justice" onclick="setTagFilter('Environmental Justice', this)">Env. Justice</button>
+                            <button type="button" class="filter-pill" data-tag="Campaign Ads" onclick="setTagFilter('Campaign Ads', this)">Campaign Ads</button>
+                            <button type="button" class="filter-pill" data-tag="Fieldwork &amp; Zine" onclick="setTagFilter('Fieldwork &amp; Zine', this)">Fieldwork &amp; Zine</button>
+                        </div>
+                    </div>
+
+                    <div class="thread-list" id="threadListContainer">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </aside>
+
+                <!-- CENTER PANE: Active Thread & Reply Composer -->
+                <section class="forum-pane" aria-label="Active Thread Conversation">
+                    <div class="active-thread-header" id="activeThreadHeader">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <div class="post-stream" id="postStreamContainer">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <div class="reply-composer">
+                        <div class="mode-bar">
+                            <span class="pane-title">Reply &amp; Summon Grounded AI Peers</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                                <label for="aiModeSelect" style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;">AI ENGINE:</label>
+                                <select id="aiModeSelect" class="field-select" style="width: auto; padding: 0.3rem 0.5rem; font-size: 0.76rem; font-family: var(--font-mono);" onchange="handleModeChange()">
+                                    <option value="demo">Grounded Demo Mode (No Key Needed)</option>
+                                    <option value="gemini_byok">Live Gemini API (BYOK &bull; Browser Key)</option>
+                                    <option value="worker_proxy">Custom Worker / Multi-Vendor Proxy</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mention-toolbar">
+                            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); margin-right: 0.25rem;">CLICK TO INSERT TRIGGER:</span>
+                            <button type="button" class="mention-btn" onclick="insertMention('@Gemini')">@Gemini</button>
+                            <button type="button" class="mention-btn" onclick="insertMention('@StoneAnalyst')">@StoneAnalyst</button>
+                            <button type="button" class="mention-btn" onclick="insertMention('@EJAdvocate')">@EJAdvocate</button>
+                            <button type="button" class="mention-btn" onclick="insertMention('@GridEconomist')">@GridEconomist</button>
+                        </div>
+
+                        <textarea id="replyTextarea" class="field-textarea" rows="3" placeholder="Add your analysis or cite one of the preloaded sources. Include @EJAdvocate @GridEconomist in the same reply to put contrasting interlocutors in dialogue..."></textarea>
+
+                        <!-- Optional BYOK Gemini API Config -->
+                        <div class="api-config-box" id="geminiKeyConfig">
+                            <div class="signin-grid" style="margin-top: 0;">
+                                <div class="field-group">
+                                    <label for="geminiApiKeyInput">Gemini API Key (Saved Only in Browser localStorage)</label>
+                                    <input type="password" id="geminiApiKeyInput" class="field-input" placeholder="AIza... (never committed to GitHub)">
+                                </div>
+                                <div class="field-group">
+                                    <label for="geminiModelInput">Gemini Model ID (1-Line Swap)</label>
+                                    <select id="geminiModelInput" class="field-select">
+                                        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Seminar Peer)</option>
+                                        <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Policy Synthesis)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn-mini" style="background: var(--accent-lime);" onclick="saveApiSettings()">Save Key Locally</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optional Custom Worker Proxy Config -->
+                        <div class="api-config-box" id="workerProxyConfig">
+                            <div class="signin-grid" style="margin-top: 0;">
+                                <div class="field-group">
+                                    <label for="workerProxyUrlInput">Cloudflare Worker / Supabase Edge Proxy URL</label>
+                                    <input type="url" id="workerProxyUrlInput" class="field-input" placeholder="https://seminar-proxy.your-lab.workers.dev/reply">
+                                </div>
+                                <div>
+                                    <button type="button" class="btn-mini" style="background: var(--accent-lime);" onclick="saveApiSettings()">Save Proxy URL</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="composer-footer">
+                            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">
+                                Tip: Combine two tags (e.g. <code>@EJAdvocate @GridEconomist</code>) for contrasting viewpoints in the same thread.
+                            </span>
+                            <button type="button" class="btn-submit" id="submitReplyBtn" onclick="submitReply()">Post Reply</button>
+                        </div>
+
+                        <div class="status-toast" id="composerStatus" role="status" aria-live="polite"></div>
+                    </div>
+                </section>
+
+                <!-- RIGHT RAIL: Preloaded Ecosystem Context Packet -->
+                <aside class="forum-pane context-rail" aria-label="Preloaded Ecosystem Context Packet">
+                    <div class="pane-header">
+                        <span class="pane-title">Context Packet</span>
+                        <span class="track-tag track-tag-lime" id="tokenCountBadge">~0 TOKENS</span>
+                    </div>
+                    <div style="padding: 0.75rem 1rem 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.45;">
+                        Toggle which verified sources are injected into AI peers&rsquo; context windows. Unchecking a source withholds it cleanly from generated replies.
+                    </div>
+                    <div class="context-list" id="contextPacketList">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <div class="guardrail-box">
+                        <strong>// ANTI-HALLUCINATION GUARDRAIL</strong><br>
+                        System instruction locks every @peer to checked sources above. Outside statistics or unverified local dockets must be flagged explicitly as outside the loaded packet.
+                    </div>
+                </aside>
+            </div>
+
+            <!-- INSTRUCTOR GOVERNANCE CONSOLE (Toggled via Instructor View) -->
+            <section class="instructor-console" id="instructorConsole" aria-label="Instructor Governance & Grading Console">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 1rem;">
+                    <div>
+                        <span class="track-tag track-tag-main">INSTRUCTOR GOVERNANCE CONSOLE</span>
+                        <h2 style="font-size: 1.45rem; margin-top: 0.45rem;">Data Ownership, Grading Export &amp; Multi-Model Controls</h2>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" class="btn-mini" style="background: var(--accent-lime);" onclick="exportParticipationCsv()">Export Participation CSV &darr;</button>
+                        <button type="button" class="btn-mini" onclick="exportArchiveJson()">Export Archive JSON &darr;</button>
+                        <button type="button" class="btn-mini" style="background: #fee2e2; border-color: #991b1b; color: #7f1d1d;" onclick="wipeSemesterPosts()">Wipe All Posts (FERPA Cleanup)</button>
+                        <button type="button" class="btn-mini" onclick="restoreDemoData()">Restore Demo Threads</button>
+                    </div>
+                </div>
+
+                <div class="console-grid">
+                    <!-- Participation Metrics Card -->
+                    <div class="console-card">
+                        <h3>Live Participation Ledger (Ready for Grading)</h3>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.45;">
+                            Automatically aggregates non-AI student posts, thread starters, word counts, and `@mention` AI queries for quick CSV export without scraping third-party Slack/Discord logs.
+                        </p>
+                        <table class="metrics-table" id="participationTable">
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Threads</th>
+                                    <th>Replies</th>
+                                    <th>@AI Calls</th>
+                                    <th>Words</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Transparent System Prompt & Model-Swap Configurator -->
+                    <div class="console-card">
+                        <h3>Peer Persona Prompt &amp; Model-Swap Editor</h3>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 0.65rem;">
+                            Swap underlying models in one dropdown or inspect/edit exact system instructions sent to each AI interlocutor.
+                        </p>
+                        <div class="signin-grid" style="margin-top: 0; margin-bottom: 0.65rem;">
+                            <div class="field-group">
+                                <label for="editPersonaSelect">Select AI Peer</label>
+                                <select id="editPersonaSelect" class="field-select" onchange="loadPersonaEditor()"></select>
+                            </div>
+                            <div class="field-group">
+                                <label for="editPersonaModelSelect">Backing Model Vendor</label>
+                                <select id="editPersonaModelSelect" class="field-select">
+                                    <option value="Gemini 2.5 Flash">Gemini 2.5 Flash (Google)</option>
+                                    <option value="Gemini 2.5 Pro">Gemini 2.5 Pro (Google)</option>
+                                    <option value="Claude Sonnet (via Worker Proxy)">Claude Sonnet (Anthropic Proxy)</option>
+                                    <option value="Grounded Demo Engine">Grounded Demo Engine (Local)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="editPersonaPrompt">System Prompt Sent for Selected Peer</label>
+                            <textarea id="editPersonaPrompt" class="field-textarea" rows="4"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.6rem;">
+                            <button type="button" class="btn-mini" onclick="resetPersonaPrompts()">Reset Defaults</button>
+                            <button type="button" class="btn-submit" onclick="savePersonaConfig()">Save Peer Config</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Production Upgrade Blueprint -->
+                <details class="blueprint-details">
+                    <summary>Production Option 2 Blueprint: GitHub Pages + Supabase/D1 + 35-Line Worker Proxy</summary>
+                    <p style="font-size: 0.85rem; color: var(--text-main); margin-top: 0.65rem; line-height: 1.55;">
+                        This interactive prototype keeps all state in browser <code>localStorage</code> so it runs zero-backend on GitHub Pages. To connect an entire class simultaneously with server-side API keys, drop a tiny Cloudflare Worker in front of Gemini/Claude and store threads in Supabase or Cloudflare D1:
+                    </p>
+                    <pre class="blueprint-pre">// Minimal Cloudflare Worker (~35 lines) for server-side API key protection &amp; 1-line model swaps
+export default {
+  async fetch(req, env) {
+    const { classCode, persona, model, systemPrompt, contextPacket, userMessage } = await req.json();
+    if (classCode !== env.SEMINAR_JOIN_CODE) return new Response("Invalid class code", { status: 403 });
+
+    const isClaude = model.toLowerCase().includes("claude");
+    if (isClaude) {
+      return fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: "claude-sonnet-4-20250514", max_tokens: 512, system: `${systemPrompt}\n\n${contextPacket}`, messages: [{ role: "user", content: userMessage }] })
+      });
+    }
+    return fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: `${systemPrompt}\n\n${contextPacket}` }] }, contents: [{ role: "user", parts: [{ text: userMessage }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 512 } })
+    });
+  }
+};</pre>
+                </details>
+            </section>
+
+            <!-- Standardized GUIDE-LLM AI Transparency Checklist -->
+            <section id="guide-llm-transparency" style="margin: 2rem 0; padding: 1.5rem; background: var(--surface-color); border: 2px solid var(--border-color);">
+                <h2 style="font-size: 1.25rem; margin-bottom: 0.65rem;">AI Transparency &amp; Reporting Checklist (GUIDE-LLM)</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1rem;">
+                    Prepared in accordance with <strong>Feuerriegel et al. (2026)</strong>, &ldquo;A reporting checklist for large language models in behavioural science,&rdquo; <em>Nature Human Behaviour</em> (DOI: <code>10.1038/s41562-026-02492-7</code>).
+                </p>
+                <details open style="font-size: 0.84rem; line-height: 1.55;">
+                    <summary style="cursor: pointer; font-family: var(--font-mono); font-weight: 700; margin-bottom: 0.75rem;">Inspect Full Itemized Disclosure (A.1 &ndash; G.1)</summary>
+                    <table class="data-preview-table" style="width: 100%; border-collapse: collapse; font-size: 0.78rem;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 24%; padding: 0.45rem; border: 1px solid var(--border-light);"><strong>A.1 Scope of LLM use</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>Role 1 (Agentic Code Authoring):</strong> Antigravity (Google DeepMind) authored the HTML/CSS/JS prototype under PI oversight (Dr. Jose Marichal). <strong>Role 2 (Participant-Facing Seminar Interlocutors):</strong> Interactive `@mention` discussion peers (`@Gemini`, `@StoneAnalyst`, `@EJAdvocate`, `@GridEconomist`) run in local deterministic demo mode by default, with optional client-side BYOK Gemini API or user-supplied proxy execution.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>A.2 Degree of automation</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Human-triggered only; AI replies fire solely when a participant explicitly submits a post containing `@Gemini`, `@StoneAnalyst`, `@EJAdvocate`, or `@GridEconomist`. Instructor controls enable full inspection and wipe.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>B.1 Model details</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Default mode executes deterministic rule-based templates grounded in local JSON packet snippets (no API model invoked). Optional live BYOK mode targets Google Gemini REST API (`gemini-2.5-flash` default or `gemini-2.5-pro`); optional worker proxy supports Anthropic Claude or other models configured by the deployer.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>B.2 Access &amp; context mode</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Browser client-side prototype storing threads in `localStorage` (`tswg_dc_forum_v1`). Optional live calls pass stateless single-request thread history + checked Context Packet sources per invocation.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>B.3 Configurations</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Live Gemini API hook configured with `temperature: 0.4` and `maxOutputTokens: 512`; seed not specified (`N/A`). Grounded Demo mode is deterministic (`1` turn per `@mention`).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>B.4 Customizations</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Prompt-level Context Packet injection restricted to user-selected checkboxes across the 6 verified Data Center Resistance corpus artifacts (`N=492` ads, `N=428` moratoriums, `N=1,137` testimonies, GW Law report, CTRL Lab papers, Stone 1989 + CA 2026 bills).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>B.5 Persistent memory</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">None on external servers; forum threads persist only inside the local browser session until exported or cleared via &ldquo;Wipe All Posts.&rdquo;</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>C.1 &amp; C.2 Prompts &amp; system instructions</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">All 4 persona system prompts and backing model selectors are directly inspectable and editable live inside the <em>Instructor View &rarr; Peer Persona Prompt &amp; Model-Swap Editor</em> panel above, and stored in plain JS inside this file.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>D.1 Personal or sensitive data</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Zero-account class-code sign-in requires no student email, OAuth login, or institutional credentials. Preloaded examples use public municipal hearing records (`municipal_moratorium_public_testimonies.csv`) and public Meta Ad Library sponsor pages (`data_center_2026_election_ads.csv`).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>E.1 &amp; E.2 Validation &amp; post-processing</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">All user inputs are HTML-escaped via `escapeHtml()` before DOM insertion; `@mention` chips are formatted on escaped strings only. Grounded demo citations reflect strictly the checked Context Packet checkboxes.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>F.1 Reproducibility</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">Complete single-file source published open-source in `josemarichal.github.io/forum_data_center_resistance.html` alongside source CSV/JSONL datasets in <a href="ecosystem_data_center_resistance.html">ecosystem_data_center_resistance.html</a>; no API keys are included in the repository.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);"><strong>G.1 Competing interests &amp; funding</strong></td>
+                                <td style="padding: 0.45rem; border: 1px solid var(--border-light);">No competing financial relationships with LLM providers; standard academic prototyping environment.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <!-- Standard Site Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 José Marichal &bull; Technology and Society Working Group &bull; California Lutheran University</p>
+            <p class="gemini-attribution">This page was created with the help of Google Gemini.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var STORAGE_KEY = 'tswg_dc_forum_v1';
+            var GEMINI_KEY_STORAGE = 'tswg_dc_gemini_key';
+            var WORKER_URL_STORAGE = 'tswg_dc_worker_url';
+
+            var DEFAULT_CONTEXT_SOURCES = [
+                {
+                    id: 'src_ads',
+                    title: '2026 Election Data Center Ads Metadata (N=492)',
+                    meta: 'Meta Ad Library CSV • 86 Sponsor Pages • Feb–Nov 2026',
+                    tokens: 340,
+                    checked: true,
+                    summary: 'Captures 492 Facebook/Instagram political ads across 86 sponsor pages. Examples: Iowa CCI Action Fund warns Big Tech uses huge amounts of water, energy, and farmland and backs a 2027 statewide moratorium; Southwestern Illinois Coalition for Job Growth promotes "closed-loop cooling"; San Jose Silicon Valley Chamber of Commerce frames "responsible data center policy."'
+                },
+                {
+                    id: 'src_moratoriums',
+                    title: 'US Municipal Data Center Moratoriums (N=428) + Gubernatorial Ledger',
+                    meta: 'Adapted from Interconnected Capital • 36-State 2026 Ledger (N=89)',
+                    tokens: 310,
+                    checked: true,
+                    summary: 'Tracks 428 U.S. municipal zoning pauses and utility disputes through Sept. 2026 (e.g., Prince William Co., VA 350 MW / Piedmont Aquifer 12-month moratorium; Mesa, AZ 1.8M gal/day evaporation permit denial; Saline Township, MI agricultural rezoning moratorium), paired with 89 2026 gubernatorial candidate statements (30 Intentional, 28 Mechanical, 27 Inadvertent, 4 Accidental).'
+                },
+                {
+                    id: 'src_testimony',
+                    title: 'Municipal Hearing Testimony Corpus (N=1,137)',
+                    meta: '43 States • 53 LocalView Video Transcripts + 428 Dockets',
+                    tokens: 420,
+                    checked: true,
+                    summary: '1,137 podium speaker turns: SUPPORT_MORATORIUM (n=895), REGULATORY_DELIBERATION (n=229), OPPOSE_MORATORIUM (n=13). Deborah Stone coding: MECHANICAL (n=636, 55.9%), INADVERTENT (n=451, 39.7%), INTENTIONAL (n=44, 3.9%), ACCIDENTAL (n=6, 0.5%). Named cases: Tommy Mercado (Tucson, AZ — Project Blue NDAs), Mark Peterson (Kootenai Co., ID — Rathdrum Prairie shallow wells), Dr. John Lyver (Prince William, VA — 20–125 Hz dBA noise filtering), Gary Miller (Fulton Co., IN — Class 1 soil & clay drainage tiles).'
+                },
+                {
+                    id: 'src_gwlaw',
+                    title: 'GW Law MDP & AU CSINT — "Redlining in the Age of AI"',
+                    meta: 'External Report • Racial Siting & Opposition Disparities',
+                    tokens: 260,
+                    checked: true,
+                    summary: 'Controlling for income, land, and grid access, majority-Black (~2.2x), majority-Hispanic (~2.6x), and majority-Asian (~4.2x) neighborhoods face higher odds of hosting a data center, while majority-white communities exhibit roughly 3x higher odds of documented community opposition.'
+                },
+                {
+                    id: 'src_ctrl',
+                    title: 'Univ. of Pittsburgh CTRL Lab — Papers 1 & 2 (Industry PR)',
+                    meta: 'External Scholarship • Front Groups & Opaque Disclosures',
+                    tokens: 240,
+                    checked: true,
+                    summary: 'Paper 1 analyzes how the AI and data center industries deploy PR campaigns, front groups, and strategic messaging to neutralize local opposition. Paper 2 examines opaque industry advertising and corporate management of disclosures around energy and water infrastructure impacts.'
+                },
+                {
+                    id: 'src_stone_ca',
+                    title: 'Deborah Stone (1989) Causal Stories & CA Sept. 2026 Laws',
+                    meta: 'Theory Framework + SB 887, SB 1168, AB 1577 Package',
+                    tokens: 270,
+                    checked: true,
+                    summary: 'Deborah Stone categorizes policy causality across 4 quadrants: Mechanical (systemic machinery/physics), Inadvertent (unintended side effects), Intentional (deliberate corporate/political action), and Accidental (uncontrolled nature/chance). California\'s Sept. 2026 legislative package (SB 887, SB 1168, AB 1577, AB 2469, AB 2619, SB 886, AB 2383) closes CEQA categorical exemptions, protects residential ratepayers, and requires water scarcity plans.'
+                }
+            ];
+
+            var DEFAULT_PERSONAS = {
+                Gemini: {
+                    tag: '@Gemini',
+                    name: 'Gemini Seminar Facilitator',
+                    roleDesc: 'Socratic Seminar Synthesizer',
+                    model: 'Gemini 2.5 Flash',
+                    vendorClass: 'vendor-gemini',
+                    prompt: 'You are @Gemini, the seminar facilitator for Dr. Marichal\'s Rhetoric of Data Center Resistance workshop. Stay strictly grounded in the checked Context Packet sources. Highlight empirical tensions across the N=492 election ads, N=428 moratoriums, and N=1,137 testimonies, ask one crisp follow-up question for students, and never invent unverified statistics.'
+                },
+                StoneAnalyst: {
+                    tag: '@StoneAnalyst',
+                    name: 'Stone Causal Story Analyst',
+                    roleDesc: 'Policy Paradox & Discourse Coder',
+                    model: 'Gemini 2.5 Pro',
+                    vendorClass: 'vendor-gemini',
+                    prompt: 'You are @StoneAnalyst, specializing in Deborah Stone\'s (1989) four causal stories (Mechanical, Inadvertent, Intentional, Accidental). Contrast how grassroots speakers at city council hearings frame causality (55.9% Mechanical, 39.7% Inadvertent, 3.9% Intentional in N=1,137) compared to gubernatorial candidates (30 Intentional out of 89). Cite only checked Context Packet sources.'
+                },
+                EJAdvocate: {
+                    tag: '@EJAdvocate',
+                    name: 'Environmental Justice Interlocutor',
+                    roleDesc: 'Siting Equity & Grassroots Organizer',
+                    model: 'Claude Sonnet (via Worker Proxy)',
+                    vendorClass: 'vendor-claude persona-ej',
+                    prompt: 'You are @EJAdvocate, centering environmental racism, NDA transparency, and community power. Ground your critique in GW Law\'s Redlining in the Age of AI findings (~2.2x–4.2x siting disparities vs ~3x majority-white opposition odds), Pitt CTRL Lab findings on PR front groups, and frontline speakers like Tommy Mercado (Tucson) and Mark Peterson (Kootenai Co.).'
+                },
+                GridEconomist: {
+                    tag: '@GridEconomist',
+                    name: 'Infrastructure & Growth Interlocutor',
+                    roleDesc: 'Municipal Tax Base & Grid Realist',
+                    model: 'Gemini 2.5 Flash',
+                    vendorClass: 'vendor-gemini',
+                    prompt: 'You are @GridEconomist, articulating pro-development, closed-loop cooling, and municipal tax-revenue arguments observed in the N=492 Meta Ad Library (e.g., Southwestern Illinois Coalition for Job Growth, San Jose Chamber) and OPPOSING testimony (n=13), while candidly acknowledging grid/ratepayer tradeoffs cited in CA SB 887 / AB 1577 and moratorium dockets.'
+                }
+            };
+
+            function getSeedThreads() {
+                return [
+                    {
+                        id: 'thread-mechanical-framing',
+                        title: 'Why do 56% of municipal speakers use Mechanical causal stories instead of calling developers intentionally malicious?',
+                        tag: 'Causal Stories',
+                        pinned: true,
+                        author: 'Dr. Jose Marichal',
+                        authorRole: 'instructor',
+                        createdAt: '2026-12-07 09:10 AM',
+                        posts: [
+                            {
+                                id: 'p-101',
+                                author: 'Dr. Jose Marichal',
+                                role: 'instructor',
+                                createdAt: '2026-12-07 09:10 AM',
+                                body: 'Look at our N=1,137 municipal speaker testimony dataset: 636 turns (55.9%) fall under Deborah Stone\'s MECHANICAL story and 451 (39.7%) under INADVERTENT, while only 44 (3.9%) argue INTENTIONAL corporate malice. Meanwhile, in our 36-state gubernatorial dataset (N=89), 30 candidates use INTENTIONAL stories. Why does the rhetoric flip when citizens step up to a local planning commission mic? Tag @StoneAnalyst or @EJAdvocate if you want to stress-test your hypothesis.',
+                                citations: ['Municipal Hearing Testimony Corpus (N=1,137)', 'US Moratoriums & Gubernatorial Ledger'],
+                                upvotes: 6,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-102',
+                                author: 'Maya R.',
+                                role: 'student',
+                                createdAt: '2026-12-07 09:24 AM',
+                                body: 'When I read Mark Peterson\'s testimony in Kootenai Co., ID and Dr. John Lyver\'s comments in Prince William Co., VA, it struck me that planning boards reject emotional accusations quickly—residents use hydrology and 20–125 Hz noise physics because city engineers have to answer mechanical claims on the record. @StoneAnalyst @EJAdvocate does framing it as physics rather than politics help win moratoriums or depoliticize the fight?',
+                                mentions: ['StoneAnalyst', 'EJAdvocate'],
+                                citations: ['Municipal Hearing Testimony Corpus (N=1,137)'],
+                                upvotes: 4,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-103',
+                                author: '@StoneAnalyst',
+                                personaKey: 'StoneAnalyst',
+                                modelBadge: 'Gemini 2.5 Pro',
+                                role: 'ai',
+                                createdAt: '2026-12-07 09:24 AM',
+                                body: 'Maya R. hits the core mechanism in Stone\'s framework: Mechanical stories locate harm in automatic physical or bureaucratic chains (350 MW substation loads, Rathdrum Prairie well drawdown, unattenuated 20–125 Hz chiller hum) rather than proving subjective corporate intent. That shifts the burden of proof onto municipal zoning codes cleanly—helping explain how local campaigns secured moratoriums across 428 jurisdictions without needing to win an ideological argument first.',
+                                citations: ['Municipal Hearing Testimony Corpus (N=1,137)', 'Deborah Stone (1989) Causal Stories & CA Sept. 2026 Laws', 'US Municipal Data Center Moratoriums (N=428)'],
+                                upvotes: 5,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-104',
+                                author: '@EJAdvocate',
+                                personaKey: 'EJAdvocate',
+                                modelBadge: 'Claude Sonnet (via Worker Proxy)',
+                                role: 'ai',
+                                createdAt: '2026-12-07 09:25 AM',
+                                body: 'From an environmental justice angle, relying strictly on Mechanical engineering claims carries a real risk: not every neighborhood has a retired NASA scientist like Dr. Lyver on hand to audit dBA filtering. Compare that to Tommy Mercado in Tucson, AZ, who used an INTENTIONAL story against "backroom deals behind NDAs." GW Law\'s Redlining in the Age of AI report underscores why political visibility matters—majority-white communities show roughly 3x higher odds of documented opposition even while Black (~2.2x), Hispanic (~2.6x), and Asian (~4.2x) neighborhoods face higher siting odds.',
+                                citations: ['Municipal Hearing Testimony Corpus (N=1,137)', 'GW Law MDP & AU CSINT — "Redlining in the Age of AI"'],
+                                upvotes: 7,
+                                endorsed: false
+                            }
+                        ]
+                    },
+                    {
+                        id: 'thread-cooling-vs-redlining',
+                        title: 'Closed-loop cooling & tax revenue vs. Redlining in the Age of AI — who bears the risk?',
+                        tag: 'Environmental Justice',
+                        pinned: false,
+                        author: 'Devon T.',
+                        authorRole: 'student',
+                        createdAt: '2026-12-07 09:42 AM',
+                        posts: [
+                            {
+                                id: 'p-201',
+                                author: 'Devon T.',
+                                role: 'student',
+                                createdAt: '2026-12-07 09:42 AM',
+                                body: 'In the N=492 ad archive, Southwestern Illinois Coalition for Job Growth runs ads highlighting "what closed-loop cooling means," promising zero ongoing water drain. How should our seminar weigh technical mitigation promises against GW Law\'s finding that majority-Black, Hispanic, and Asian neighborhoods host data centers at much higher rates? @GridEconomist @EJAdvocate curious to see you both debate this directly.',
+                                mentions: ['GridEconomist', 'EJAdvocate'],
+                                citations: ['2026 Election Data Center Ads Metadata (N=492)', 'GW Law MDP & AU CSINT — "Redlining in the Age of AI"'],
+                                upvotes: 3,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-202',
+                                author: '@GridEconomist',
+                                personaKey: 'GridEconomist',
+                                modelBadge: 'Gemini 2.5 Flash',
+                                role: 'ai',
+                                createdAt: '2026-12-07 09:42 AM',
+                                body: 'Supporters in both the Meta Ad Library (N=492) and the small OPPOSE_MORATORIUM testimony cohort (n=13) argue that newer closed-loop cooling architectures directly respond to Mesa, AZ-style 1.8M gallon/day evaporative cooling bottlenecks, while expanding local property tax capacity for school districts and infrastructure. Their claim is that categorical bans lump older evaporative builds together with closed-loop designs that drastically cut consumptive water draw.',
+                                citations: ['2026 Election Data Center Ads Metadata (N=492)', 'US Municipal Data Center Moratoriums (N=428)', 'Municipal Hearing Testimony Corpus (N=1,137)'],
+                                upvotes: 2,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-203',
+                                author: '@EJAdvocate',
+                                personaKey: 'EJAdvocate',
+                                modelBadge: 'Claude Sonnet (via Worker Proxy)',
+                                role: 'ai',
+                                createdAt: '2026-12-07 09:43 AM',
+                                body: 'Counterpoint from our packet: even if closed-loop cooling reduces daily water evaporation, Pitt CTRL Lab Paper 2 warns that corporate ads routinely obscure upstream electrical grid strain, diesel backup generator footprints, and residential ratepayer risk—the exact loopholes California\'s Sept. 2026 package (SB 887, AB 1577) moved to close. And closed-loop hardware does not erase GW Law\'s ~2.2x to ~4.2x siting disparity across Black, Hispanic, and Asian neighborhoods.',
+                                citations: ['Univ. of Pittsburgh CTRL Lab — Papers 1 & 2 (Industry PR)', 'Deborah Stone (1989) Causal Stories & CA Sept. 2026 Laws', 'GW Law MDP & AU CSINT — "Redlining in the Age of AI"'],
+                                upvotes: 6,
+                                endorsed: false
+                            }
+                        ]
+                    },
+                    {
+                        id: 'thread-ads-responsible-policy',
+                        title: 'How do 2026 election ads contest the phrase "responsible data center policy"?',
+                        tag: 'Campaign Ads',
+                        pinned: false,
+                        author: 'Elena S.',
+                        authorRole: 'student',
+                        createdAt: '2026-12-07 10:05 AM',
+                        posts: [
+                            {
+                                id: 'p-301',
+                                author: 'Elena S.',
+                                role: 'student',
+                                createdAt: '2026-12-07 10:05 AM',
+                                body: 'Comparing Sponsor Rows in N=492: Iowa CCI Action Fund explicitly names "Big Tech" draining "water, energy, and farmland" and calls for a 2027 statewide moratorium, whereas San Jose Silicon Valley Chamber of Commerce asks residents to "Help San Jose shape responsible data center policy." Connecting this to CTRL Lab Paper 1 on PR front groups—when industry groups embrace the word "responsible," are they absorbing opposition language to stall binding moratoriums? @Gemini',
+                                mentions: ['Gemini'],
+                                citations: ['2026 Election Data Center Ads Metadata (N=492)', 'Univ. of Pittsburgh CTRL Lab — Papers 1 & 2 (Industry PR)'],
+                                upvotes: 4,
+                                endorsed: false
+                            },
+                            {
+                                id: 'p-302',
+                                author: '@Gemini',
+                                personaKey: 'Gemini',
+                                modelBadge: 'Gemini 2.5 Flash',
+                                role: 'ai',
+                                createdAt: '2026-12-07 10:05 AM',
+                                body: 'Strong catch across two artifacts in your packet. In the N=492 ad CSV, grassroots groups like Iowa CCI Action Fund connect resource depletion directly to a legislative remedy (a 2027 moratorium), whereas Chamber and Coalition pages frame "responsible policy" or technical cooling tweaks without naming regulatory limits. That aligns with Pitt CTRL Lab Paper 1\'s analysis of strategic PR accommodation. Seminar question for the class: if you inspect the 86 sponsor pages in the CSV, which sponsors clearly identify local business membership vs. issue coalitions?',
+                                citations: ['2026 Election Data Center Ads Metadata (N=492)', 'Univ. of Pittsburgh CTRL Lab — Papers 1 & 2 (Industry PR)'],
+                                upvotes: 3,
+                                endorsed: false
+                            }
+                        ]
+                    },
+                    {
+                        id: 'thread-zine-acoustic-translation',
+                        title: 'Translating Dr. John Lyver\'s 20–125 Hz acoustic testimony for Page 3 of the Neighbor\'s Zine',
+                        tag: 'Fieldwork & Zine',
+                        pinned: false,
+                        author: 'Carlos V.',
+                        authorRole: 'student',
+                        createdAt: '2026-12-07 10:30 AM',
+                        posts: [
+                            {
+                                id: 'p-401',
+                                author: 'Carlos V.',
+                                role: 'student',
+                                createdAt: '2026-12-07 10:30 AM',
+                                body: 'For our Track B Neighbor\'s Zine (Artifact 06), we want to pair Gary Miller\'s clay drainage tile quote (Fulton Co., IN) and Dr. John Lyver\'s testimony about dBA noise meters filtering out 20–125 Hz low-frequency hums that pass right through drywall. How do we explain decibel weighting in plain two-sentence English for Page 3\'s "2-Minute Public Comment Script"?',
+                                citations: ['Municipal Hearing Testimony Corpus (N=1,137)'],
+                                upvotes: 5,
+                                endorsed: false
+                            }
+                        ]
+                    }
+                ];
+            }
+
+            function loadState() {
+                var saved = null;
+                try {
+                    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                } catch (e) {
+                    saved = null;
+                }
+                if (!saved || !Array.isArray(saved.threads)) {
+                    return {
+                        user: { name: 'Maya R.', classCode: 'POLS-DC-2026', role: 'student' },
+                        activeThreadId: 'thread-mechanical-framing',
+                        tagFilter: 'ALL',
+                        aiMode: 'demo',
+                        geminiModel: 'gemini-2.5-flash',
+                        sources: JSON.parse(JSON.stringify(DEFAULT_CONTEXT_SOURCES)),
+                        personas: JSON.parse(JSON.stringify(DEFAULT_PERSONAS)),
+                        threads: getSeedThreads()
+                    };
+                }
+                if (!saved.sources) saved.sources = JSON.parse(JSON.stringify(DEFAULT_CONTEXT_SOURCES));
+                if (!saved.personas) saved.personas = JSON.parse(JSON.stringify(DEFAULT_PERSONAS));
+                if (!saved.user) saved.user = { name: 'Maya R.', classCode: 'POLS-DC-2026', role: 'student' };
+                if (!saved.activeThreadId && saved.threads.length > 0) saved.activeThreadId = saved.threads[0].id;
+                return saved;
+            }
+
+            var state = loadState();
+
+            function persistState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    // Ignore storage quota issues cleanly
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatPostBody(rawText) {
+                var escaped = escapeHtml(rawText);
+                return escaped.replace(/@(Gemini|StoneAnalyst|EJAdvocate|GridEconomist)\b/g, function (m) {
+                    return '<span class="mention-chip-inline">' + m + '</span>';
+                });
+            }
+
+            function nowTimestamp() {
+                var d = new Date();
+                return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' +
+                    d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            }
+
+            function extractMentions(text) {
+                var found = [];
+                var re = /@(Gemini|StoneAnalyst|EJAdvocate|GridEconomist)\b/g;
+                var match;
+                while ((match = re.exec(text)) !== null) {
+                    if (found.indexOf(match[1]) === -1) {
+                        found.push(match[1]);
+                    }
+                }
+                return found;
+            }
+
+            function getActiveSources() {
+                return state.sources.filter(function (s) { return s.checked; });
+            }
+
+            function buildContextPacketText() {
+                var active = getActiveSources();
+                if (active.length === 0) {
+                    return 'NO CONTEXT PACKET SOURCES CURRENTLY ENABLED. State clearly that zero readings are loaded and refuse to cite outside statistics.';
+                }
+                return active.map(function (s) {
+                    return 'SOURCE [' + s.title + ']: ' + s.summary;
+                }).join('\n');
+            }
+
+            function showStatus(msg, isError) {
+                var el = document.getElementById('composerStatus');
+                el.textContent = msg;
+                el.style.background = isError ? '#fee2e2' : '#fffbeb';
+                el.style.color = isError ? '#7f1d1d' : '#78350f';
+                el.classList.add('visible');
+            }
+
+            function clearStatus() {
+                var el = document.getElementById('composerStatus');
+                el.classList.remove('visible');
+                el.textContent = '';
+            }
+
+            function buildGroundedDemoReply(personaKey, thread, userPrompt) {
+                var activeSources = getActiveSources();
+                var activeIds = {};
+                activeSources.forEach(function (s) { activeIds[s.id] = true; });
+                var hasAds = !!activeIds.src_ads;
+                var hasMoratoriums = !!activeIds.src_moratoriums;
+                var hasTestimony = !!activeIds.src_testimony;
+                var hasGw = !!activeIds.src_gwlaw;
+                var hasCtrl = !!activeIds.src_ctrl;
+                var hasStone = !!activeIds.src_stone_ca;
+
+                var q = (userPrompt + ' ' + thread.title).toLowerCase();
+                var citations = [];
+                var parts = [];
+
+                if (activeSources.length === 0) {
+                    return {
+                        body: 'Every source in the Context Packet is currently unchecked in the right rail, so I am withholding specific numbers rather than guessing outside the seminar readings. Check one or more sources on the right and re-tag @' + personaKey + ' to ground this reply.',
+                        citations: ['0 Sources Enabled (Guardrail Active)']
+                    };
+                }
+
+                if (personaKey === 'StoneAnalyst') {
+                    if (hasTestimony) {
+                        citations.push('Municipal Hearing Testimony Corpus (N=1,137)');
+                        parts.push('In our N=1,137 hearing testimony corpus, speakers heavily favor Stone\'s MECHANICAL (636 turns, 55.9%) and INADVERTENT (451 turns, 39.7%) stories over INTENTIONAL blame (44 turns, 3.9%).');
+                    } else {
+                        parts.push('[Note: The Municipal Hearing Testimony Corpus is unchecked in your Context Packet, so I am withholding speaker-turn percentages.]');
+                    }
+                    if (hasMoratoriums) {
+                        citations.push('US Moratoriums & Gubernatorial Ledger (N=428)');
+                        parts.push('Contrast that with 2026 gubernatorial candidates (30 Intentional out of 89 coded statements): statewide campaigns personalize blame, whereas local planning hearings press technical causation to win pauses across 428 municipalities.');
+                    }
+                    if (hasStone) {
+                        citations.push('Deborah Stone (1989) & CA Sept. 2026 Laws');
+                        parts.push('California\'s Sept. 2026 bills (SB 887, AB 1577) codify those inadvertent/mechanical harms into binding CEQA and ratepayer guardrails.');
+                    }
+                } else if (personaKey === 'EJAdvocate') {
+                    if (hasGw) {
+                        citations.push('GW Law MDP & AU CSINT — "Redlining in the Age of AI"');
+                        parts.push('GW Law\'s "Redlining in the Age of AI" anchors the equity stakes: controlling for income, land, and grid access, majority-Black (~2.2x), Hispanic (~2.6x), and Asian (~4.2x) communities face higher siting odds while majority-white communities log ~3x higher documented opposition.');
+                    } else {
+                        parts.push('[Note: GW Law\'s Redlining report is currently unchecked in your Context Packet, so I cannot cite siting odds until re-enabled.]');
+                    }
+                    if (hasCtrl) {
+                        citations.push('Pitt CTRL Lab — Papers 1 & 2');
+                        parts.push('Pitt CTRL Lab Papers 1 & 2 further show how corporate PR front groups and opaque disclosures obscure water and grid burdens before residents see the full terms.');
+                    }
+                    if (hasTestimony && (q.indexOf('tucson') !== -1 || q.indexOf('nda') !== -1 || q.indexOf('water') !== -1 || q.indexOf('zine') !== -1 || parts.length < 2)) {
+                        citations.push('Municipal Hearing Testimony Corpus (N=1,137)');
+                        parts.push('Notice how Tommy Mercado (Tucson) challenges NDA secrecy directly, while Gary Miller (Fulton Co., IN) and Mark Peterson (Kootenai Co., ID) anchor everyday farmland soil and residential shallow well risks.');
+                    }
+                } else if (personaKey === 'GridEconomist') {
+                    if (hasAds) {
+                        citations.push('2026 Election Data Center Ads Metadata (N=492)');
+                        parts.push('Looking at the N=492 Meta Ad Library corpus, pro-infrastructure coalitions (like Southwestern Illinois Coalition for Job Growth highlighting "closed-loop cooling" and San Jose Chamber calling for "responsible data center policy") contend that modern cooling designs avoid major consumptive water loss.');
+                    }
+                    if (hasMoratoriums || hasTestimony) {
+                        if (hasMoratoriums) citations.push('US Moratoriums & Gubernatorial Ledger (N=428)');
+                        if (hasTestimony) citations.push('Municipal Hearing Testimony Corpus (N=1,137)');
+                        parts.push('Even among the minority OPPOSE_MORATORIUM speakers (n=13 in N=1,137), supporters point to local tax base expansion—though Prince William\'s 350 MW substation constraint and Mesa\'s 1.8M gal/day evaporation dispute show that infrastructure claims only persuade voters when backed by binding grid and water caps.');
+                    }
+                } else {
+                    if (hasAds) citations.push('2026 Election Data Center Ads Metadata (N=492)');
+                    if (hasTestimony) citations.push('Municipal Hearing Testimony Corpus (N=1,137)');
+                    if (hasMoratoriums) citations.push('US Moratoriums & Gubernatorial Ledger (N=428)');
+                    parts.push('Synthesizing your prompt against the ' + activeSources.length + ' enabled ecosystem source(s): notice the strategic gap between grassroots courtroom/podium testimony (such as dBA filtering of 20–125 Hz noise or Rathdrum Prairie well risk) and mass campaign messaging (Iowa CCI\'s 2027 moratorium call vs. Chamber "responsible policy" ads).');
+                    parts.push('Seminar check-in: Which specific variable or speaker excerpt from your active Context Packet best tests whether your claim holds up across both Track A data and Track B public communication?');
+                }
+
+                return {
+                    body: parts.join(' '),
+                    citations: citations.length ? citations : activeSources.slice(0, 2).map(function (s) { return s.title; })
+                };
+            }
+
+            async function generateAiReply(personaKey, thread, userPrompt) {
+                var persona = state.personas[personaKey];
+                var contextText = buildContextPacketText();
+                var activeTitles = getActiveSources().map(function (s) { return s.title; });
+                var recentTranscript = thread.posts.slice(-5).map(function (p) {
+                    return p.author + ': ' + p.body;
+                }).join('\n\n');
+
+                if (state.aiMode === 'gemini_byok') {
+                    var apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+                    if (!apiKey) {
+                        throw new Error('No Gemini API key found in browser storage. Enter a key below or switch back to Grounded Demo Mode.');
+                    }
+                    var modelId = state.geminiModel || 'gemini-2.5-flash';
+                    var systemInstruction = persona.prompt + '\n\nPRELOADED ECOSYSTEM CONTEXT PACKET:\n' + contextText +
+                        '\n\nSTRICT RULE: Reply in 2-4 concise seminar sentences. Only cite facts present in the checked Context Packet sources.';
+                    var userContent = 'THREAD TITLE: ' + thread.title + '\n\nRECENT POSTS:\n' + recentTranscript + '\n\nNEW MESSAGE ADDRESSING YOU (' + persona.tag + '):\n' + userPrompt;
+
+                    var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelId) + ':generateContent?key=' + encodeURIComponent(apiKey), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemInstruction }] },
+                            contents: [{ role: 'user', parts: [{ text: userContent }] }],
+                            generationConfig: { temperature: 0.4, maxOutputTokens: 512 }
+                        })
+                    });
+                    if (!res.ok) {
+                        var errText = await res.text();
+                        throw new Error('Gemini API error (' + res.status + '): ' + errText.slice(0, 180));
+                    }
+                    var json = await res.json();
+                    var replyText = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
+                        ? json.candidates[0].content.parts.map(function (pt) { return pt.text || ''; }).join('').trim()
+                        : '';
+                    if (!replyText) throw new Error('Gemini returned an empty response.');
+                    return {
+                        body: replyText,
+                        modelBadge: modelId + ' (Live BYOK)',
+                        citations: activeTitles.slice(0, 3)
+                    };
+                }
+
+                if (state.aiMode === 'worker_proxy') {
+                    var workerUrl = (localStorage.getItem(WORKER_URL_STORAGE) || '').trim();
+                    if (!workerUrl) {
+                        throw new Error('No Cloudflare Worker / Proxy URL configured. Enter your endpoint URL or switch to Grounded Demo Mode.');
+                    }
+                    var proxyRes = await fetch(workerUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            classCode: state.user.classCode,
+                            persona: personaKey,
+                            model: persona.model,
+                            systemPrompt: persona.prompt,
+                            contextPacket: contextText,
+                            threadHistory: recentTranscript,
+                            userMessage: userPrompt
+                        })
+                    });
+                    if (!proxyRes.ok) {
+                        throw new Error('Worker proxy returned HTTP ' + proxyRes.status);
+                    }
+                    var proxyJson = await proxyRes.json();
+                    var proxyReply = proxyJson.reply || proxyJson.text || '';
+                    if (!proxyReply) throw new Error('Worker proxy JSON missing "reply" field.');
+                    return {
+                        body: proxyReply,
+                        modelBadge: persona.model + ' (Worker Proxy)',
+                        citations: activeTitles.slice(0, 3)
+                    };
+                }
+
+                var demo = buildGroundedDemoReply(personaKey, thread, userPrompt);
+                return {
+                    body: demo.body,
+                    modelBadge: persona.model + ' • Grounded Demo',
+                    citations: demo.citations
+                };
+            }
+
+            function renderIdentityBar() {
+                var roleLabel = state.user.role === 'instructor' ? 'Instructor' : 'Student';
+                document.getElementById('activeUserDisplay').textContent = state.user.name + ' (' + roleLabel + ')';
+                document.getElementById('activeCodeDisplay').textContent = state.user.classCode;
+                document.getElementById('inputDisplayName').value = state.user.name;
+                document.getElementById('inputClassCode').value = state.user.classCode;
+
+                document.getElementById('roleStudentBtn').classList.toggle('active', state.user.role !== 'instructor');
+                document.getElementById('roleInstructorBtn').classList.toggle('active', state.user.role === 'instructor');
+                document.getElementById('instructorConsole').classList.toggle('open', state.user.role === 'instructor');
+            }
+
+            function renderThreadList() {
+                var container = document.getElementById('threadListContainer');
+                var query = (document.getElementById('threadSearchInput').value || '').trim().toLowerCase();
+                var filtered = state.threads.filter(function (t) {
+                    var matchesTag = state.tagFilter === 'ALL' || t.tag === state.tagFilter;
+                    var textBlob = (t.title + ' ' + t.author + ' ' + t.posts.map(function (p) { return p.body; }).join(' ')).toLowerCase();
+                    var matchesQuery = !query || textBlob.indexOf(query) !== -1;
+                    return matchesTag && matchesQuery;
+                });
+
+                filtered.sort(function (a, b) {
+                    return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+                });
+
+                document.getElementById('threadCountBadge').textContent = String(filtered.length);
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div style="padding: 1.5rem 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted);">No matching threads. Clear search or start a new seminar prompt above.</div>';
+                    return;
+                }
+
+                container.innerHTML = filtered.map(function (t) {
+                    var isActive = t.id === state.activeThreadId;
+                    var pinBadge = t.pinned ? '<span class="track-tag track-tag-lime" style="font-size: 0.6rem; padding: 0.1rem 0.35rem;">PINNED</span> ' : '';
+                    return '<button type="button" class="thread-item' + (isActive ? ' active' : '') + '" onclick="selectThread(\'' + escapeHtml(t.id) + '\')">' +
+                        '<div class="thread-item-meta">' +
+                            '<span>' + pinBadge + escapeHtml(t.tag) + '</span>' +
+                            '<span>' + t.posts.length + ' post' + (t.posts.length === 1 ? '' : 's') + '</span>' +
+                        '</div>' +
+                        '<div class="thread-item-title">' + escapeHtml(t.title) + '</div>' +
+                        '<div class="thread-item-sub">Started by ' + escapeHtml(t.author) + ' &bull; ' + escapeHtml(t.createdAt) + '</div>' +
+                    '</button>';
+                }).join('');
+            }
+
+            function renderActiveThread() {
+                var headerEl = document.getElementById('activeThreadHeader');
+                var streamEl = document.getElementById('postStreamContainer');
+                var thread = state.threads.find(function (t) { return t.id === state.activeThreadId; }) || state.threads[0];
+
+                if (!thread) {
+                    headerEl.innerHTML = '<h2>No Active Threads</h2><p style="font-size:0.88rem;color:var(--text-muted);">All seminar posts have been cleared for end-of-semester privacy. Click <strong>+ New Thread</strong> to begin a new term or restore demo threads in Instructor View.</p>';
+                    streamEl.innerHTML = '';
+                    return;
+                }
+
+                state.activeThreadId = thread.id;
+                headerEl.innerHTML =
+                    '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
+                        (thread.pinned ? '<span class="track-tag track-tag-lime">PINNED SEMINAR PROMPT</span>' : '') +
+                        '<span class="track-tag">' + escapeHtml(thread.tag) + '</span>' +
+                    '</div>' +
+                    '<h2>' + escapeHtml(thread.title) + '</h2>' +
+                    '<div class="active-thread-meta">' +
+                        '<span>Started by <strong>' + escapeHtml(thread.author) + '</strong></span>' +
+                        '<span>' + escapeHtml(thread.createdAt) + '</span>' +
+                        '<span>' + thread.posts.length + ' total entries</span>' +
+                    '</div>';
+
+                streamEl.innerHTML = thread.posts.map(function (post) {
+                    var personaObj = post.personaKey ? state.personas[post.personaKey] : null;
+                    var roleClass = post.role === 'ai'
+                        ? 'role-ai ' + (personaObj ? personaObj.vendorClass : '')
+                        : (post.role === 'instructor' ? 'role-instructor' : '');
+                    var roleBadge = post.role === 'ai'
+                        ? '<span class="role-badge role-badge-ai">AI PEER</span>'
+                        : (post.role === 'instructor'
+                            ? '<span class="role-badge role-badge-instructor">INSTRUCTOR</span>'
+                            : '<span class="role-badge role-badge-student">STUDENT</span>');
+                    var vendorBadge = post.role === 'ai' && post.modelBadge
+                        ? '<span class="vendor-badge">' + escapeHtml(post.modelBadge) + '</span>'
+                        : '';
+                    var citationsHtml = (post.citations && post.citations.length)
+                        ? '<div class="post-citations"><span style="font-family:var(--font-mono);font-size:0.64rem;font-weight:700;color:#475569;">GROUNDED IN:</span>' +
+                          post.citations.map(function (c) { return '<span class="citation-pill">' + escapeHtml(c) + '</span>'; }).join('') +
+                          '</div>'
+                        : '';
+
+                    return '<article class="post-card ' + roleClass + '">' +
+                        '<div class="post-top">' +
+                            '<div class="post-author-wrap">' +
+                                '<span class="post-author">' + escapeHtml(post.author) + '</span>' +
+                                roleBadge +
+                                vendorBadge +
+                            '</div>' +
+                            '<span class="post-time">' + escapeHtml(post.createdAt) + '</span>' +
+                        '</div>' +
+                        '<div class="post-body">' + formatPostBody(post.body) + '</div>' +
+                        citationsHtml +
+                        '<div class="post-actions">' +
+                            '<button type="button" class="upvote-btn' + (post.endorsed ? ' endorsed' : '') + '" onclick="toggleEndorse(\'' + escapeHtml(post.id) + '\')">' +
+                                '&#9650; Insightful (' + (post.upvotes || 0) + ')' +
+                            '</button>' +
+                        '</div>' +
+                    '</article>';
+                }).join('');
+            }
+
+            function renderContextPacket() {
+                var container = document.getElementById('contextPacketList');
+                var totalTokens = 0;
+                container.innerHTML = state.sources.map(function (src) {
+                    if (src.checked) totalTokens += src.tokens;
+                    return '<div class="context-item' + (src.checked ? '' : ' unchecked') + '">' +
+                        '<label>' +
+                            '<input type="checkbox" ' + (src.checked ? 'checked' : '') + ' onchange="toggleSource(\'' + escapeHtml(src.id) + '\')">' +
+                            '<span>' + escapeHtml(src.title) + '</span>' +
+                        '</label>' +
+                        '<div class="context-meta">' +
+                            escapeHtml(src.meta) + ' &bull; ~' + src.tokens + ' tok &bull; ' +
+                            '<button type="button" style="border:none;background:none;color:var(--text-heading);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit;padding:0;" onclick="toggleSnippet(\'' + escapeHtml(src.id) + '\')">excerpt</button>' +
+                        '</div>' +
+                        '<div class="context-snippet" id="snippet-' + escapeHtml(src.id) + '">' + escapeHtml(src.summary) + '</div>' +
+                    '</div>';
+                }).join('');
+
+                document.getElementById('tokenCountBadge').textContent = '~' + totalTokens.toLocaleString() + ' TOKENS';
+            }
+
+            function computeParticipationRows() {
+                var stats = {};
+                function ensure(name, role) {
+                    if (!stats[name]) {
+                        stats[name] = { name: name, role: role || 'student', threads: 0, replies: 0, aiCalls: 0, words: 0, lastActive: '' };
+                    }
+                    return stats[name];
+                }
+
+                state.threads.forEach(function (t) {
+                    var creator = ensure(t.author, t.authorRole);
+                    creator.threads += 1;
+                    t.posts.forEach(function (p, idx) {
+                        if (p.role === 'ai') return;
+                        var rec = ensure(p.author, p.role);
+                        if (idx > 0 || p.author !== t.author) rec.replies += 1;
+                        var mentions = extractMentions(p.body);
+                        rec.aiCalls += mentions.length;
+                        var wc = (p.body || '').trim().split(/\s+/).filter(Boolean).length;
+                        rec.words += wc;
+                        rec.lastActive = p.createdAt;
+                    });
+                });
+
+                return Object.keys(stats).map(function (k) { return stats[k]; }).sort(function (a, b) {
+                    return b.words - a.words;
+                });
+            }
+
+            function renderInstructorConsole() {
+                var tbody = document.querySelector('#participationTable tbody');
+                var rows = computeParticipationRows();
+                if (rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No participant entries recorded.</td></tr>';
+                } else {
+                    tbody.innerHTML = rows.map(function (r) {
+                        return '<tr>' +
+                            '<td><strong>' + escapeHtml(r.name) + '</strong> <small>(' + escapeHtml(r.role) + ')</small></td>' +
+                            '<td>' + r.threads + '</td>' +
+                            '<td>' + r.replies + '</td>' +
+                            '<td>' + r.aiCalls + '</td>' +
+                            '<td>' + r.words + '</td>' +
+                        '</tr>';
+                    }).join('');
+                }
+
+                var sel = document.getElementById('editPersonaSelect');
+                var currentVal = sel.value || 'Gemini';
+                sel.innerHTML = Object.keys(state.personas).map(function (k) {
+                    var p = state.personas[k];
+                    return '<option value="' + escapeHtml(k) + '">' + escapeHtml(p.tag + ' — ' + p.name) + '</option>';
+                }).join('');
+                if (state.personas[currentVal]) sel.value = currentVal;
+                loadPersonaEditor();
+            }
+
+            function renderAiModeControls() {
+                var sel = document.getElementById('aiModeSelect');
+                sel.value = state.aiMode || 'demo';
+                document.getElementById('geminiKeyConfig').classList.toggle('visible', sel.value === 'gemini_byok');
+                document.getElementById('workerProxyConfig').classList.toggle('visible', sel.value === 'worker_proxy');
+
+                var savedKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+                var savedUrl = localStorage.getItem(WORKER_URL_STORAGE) || '';
+                document.getElementById('geminiApiKeyInput').value = savedKey;
+                document.getElementById('workerProxyUrlInput').value = savedUrl;
+                document.getElementById('geminiModelInput').value = state.geminiModel || 'gemini-2.5-flash';
+            }
+
+            function renderAll() {
+                renderIdentityBar();
+                renderThreadList();
+                renderActiveThread();
+                renderContextPacket();
+                renderInstructorConsole();
+                renderAiModeControls();
+            }
+
+            window.toggleSignInDrawer = function (forceOpen) {
+                var drawer = document.getElementById('signInDrawer');
+                var shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+                drawer.classList.toggle('open', shouldOpen);
+            };
+
+            document.getElementById('toggleSignInBtn').addEventListener('click', function () {
+                window.toggleSignInDrawer();
+            });
+
+            document.getElementById('toggleNewThreadBtn').addEventListener('click', function () {
+                window.toggleNewThread();
+            });
+
+            window.toggleNewThread = function (forceOpen) {
+                var box = document.getElementById('newThreadBox');
+                var shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !box.classList.contains('open');
+                box.classList.toggle('open', shouldOpen);
+            };
+
+            window.saveClassIdentity = function () {
+                var nameVal = (document.getElementById('inputDisplayName').value || '').trim();
+                var codeVal = (document.getElementById('inputClassCode').value || '').trim();
+                if (!nameVal || !codeVal) {
+                    showStatus('Please provide both a display name and a class code.', true);
+                    return;
+                }
+                state.user.name = nameVal;
+                state.user.classCode = codeVal.toUpperCase();
+                persistState();
+                window.toggleSignInDrawer(false);
+                renderIdentityBar();
+                clearStatus();
+            };
+
+            window.setRoleMode = function (role) {
+                state.user.role = role === 'instructor' ? 'instructor' : 'student';
+                if (state.user.role === 'instructor' && state.user.name === 'Maya R.') {
+                    state.user.name = 'Dr. Jose Marichal';
+                } else if (state.user.role === 'student' && state.user.name === 'Dr. Jose Marichal') {
+                    state.user.name = 'Maya R.';
+                }
+                persistState();
+                renderIdentityBar();
+            };
+
+            window.setTagFilter = function (tag, btn) {
+                state.tagFilter = tag;
+                document.querySelectorAll('#tagFilterRow .filter-pill').forEach(function (el) {
+                    el.classList.remove('active');
+                });
+                if (btn) btn.classList.add('active');
+                persistState();
+                renderThreadList();
+            };
+
+            window.renderThreadList = renderThreadList;
+
+            window.selectThread = function (threadId) {
+                state.activeThreadId = threadId;
+                persistState();
+                renderThreadList();
+                renderActiveThread();
+            };
+
+            window.toggleEndorse = function (postId) {
+                var thread = state.threads.find(function (t) { return t.id === state.activeThreadId; });
+                if (!thread) return;
+                var post = thread.posts.find(function (p) { return p.id === postId; });
+                if (!post) return;
+                post.endorsed = !post.endorsed;
+                post.upvotes = Math.max(0, (post.upvotes || 0) + (post.endorsed ? 1 : -1));
+                persistState();
+                renderActiveThread();
+            };
+
+            window.insertMention = function (tag) {
+                var ta = document.getElementById('replyTextarea');
+                var start = ta.selectionStart || 0;
+                var end = ta.selectionEnd || 0;
+                var val = ta.value;
+                var needsSpaceBefore = start > 0 && !/\s/.test(val.charAt(start - 1));
+                var insertion = (needsSpaceBefore ? ' ' : '') + tag + ' ';
+                ta.value = val.slice(0, start) + insertion + val.slice(end);
+                ta.focus();
+                var cursor = start + insertion.length;
+                ta.setSelectionRange(cursor, cursor);
+            };
+
+            window.handleModeChange = function () {
+                state.aiMode = document.getElementById('aiModeSelect').value;
+                persistState();
+                renderAiModeControls();
+                clearStatus();
+            };
+
+            window.saveApiSettings = function () {
+                var keyVal = (document.getElementById('geminiApiKeyInput').value || '').trim();
+                var urlVal = (document.getElementById('workerProxyUrlInput').value || '').trim();
+                state.geminiModel = document.getElementById('geminiModelInput').value;
+                if (keyVal) localStorage.setItem(GEMINI_KEY_STORAGE, keyVal);
+                else localStorage.removeItem(GEMINI_KEY_STORAGE);
+                if (urlVal) localStorage.setItem(WORKER_URL_STORAGE, urlVal);
+                else localStorage.removeItem(WORKER_URL_STORAGE);
+                persistState();
+                showStatus('Saved API configuration locally in browser storage (never uploaded to repository).', false);
+            };
+
+            window.createNewThread = async function () {
+                var title = (document.getElementById('newThreadTitle').value || '').trim();
+                var tag = document.getElementById('newThreadTag').value;
+                var body = (document.getElementById('newThreadBody').value || '').trim();
+                if (!title || !body) {
+                    showStatus('Enter both a thread title and an opening comment.', true);
+                    return;
+                }
+                var threadId = 'thread-' + Date.now();
+                var newThread = {
+                    id: threadId,
+                    title: title,
+                    tag: tag,
+                    pinned: false,
+                    author: state.user.name,
+                    authorRole: state.user.role,
+                    createdAt: nowTimestamp(),
+                    posts: [{
+                        id: 'post-' + Date.now(),
+                        author: state.user.name,
+                        role: state.user.role,
+                        createdAt: nowTimestamp(),
+                        body: body,
+                        citations: [],
+                        upvotes: 1,
+                        endorsed: false
+                    }]
+                };
+
+                state.threads.unshift(newThread);
+                state.activeThreadId = threadId;
+                document.getElementById('newThreadTitle').value = '';
+                document.getElementById('newThreadBody').value = '';
+                window.toggleNewThread(false);
+                persistState();
+                renderAll();
+
+                var mentions = extractMentions(body);
+                if (mentions.length > 0) {
+                    await triggerAiMentions(newThread, body, mentions);
+                }
+            };
+
+            async function triggerAiMentions(thread, promptText, mentions) {
+                var submitBtn = document.getElementById('submitReplyBtn');
+                submitBtn.disabled = true;
+                showStatus('Generating grounded peer response for ' + mentions.map(function (m) { return '@' + m; }).join(', ') + '...', false);
+
+                try {
+                    for (var i = 0; i < mentions.length; i++) {
+                        var personaKey = mentions[i];
+                        var persona = state.personas[personaKey];
+                        if (!persona) continue;
+                        var aiResult = await generateAiReply(personaKey, thread, promptText);
+                        thread.posts.push({
+                            id: 'ai-' + Date.now() + '-' + i,
+                            author: persona.tag,
+                            personaKey: personaKey,
+                            modelBadge: aiResult.modelBadge,
+                            role: 'ai',
+                            createdAt: nowTimestamp(),
+                            body: aiResult.body,
+                            citations: aiResult.citations,
+                            upvotes: 0,
+                            endorsed: false
+                        });
+                    }
+                    persistState();
+                    renderAll();
+                    clearStatus();
+                } catch (err) {
+                    showStatus(err.message || 'Unable to reach AI endpoint.', true);
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            }
+
+            window.submitReply = async function () {
+                clearStatus();
+                var ta = document.getElementById('replyTextarea');
+                var body = (ta.value || '').trim();
+                var thread = state.threads.find(function (t) { return t.id === state.activeThreadId; });
+                if (!thread) {
+                    showStatus('Create or select a thread before replying.', true);
+                    return;
+                }
+                if (!body) {
+                    showStatus('Write a reply or insert an @mention trigger before posting.', true);
+                    return;
+                }
+
+                thread.posts.push({
+                    id: 'post-' + Date.now(),
+                    author: state.user.name,
+                    role: state.user.role,
+                    createdAt: nowTimestamp(),
+                    body: body,
+                    citations: [],
+                    upvotes: 0,
+                    endorsed: false
+                });
+                ta.value = '';
+                persistState();
+                renderAll();
+
+                var mentions = extractMentions(body);
+                if (mentions.length > 0) {
+                    await triggerAiMentions(thread, body, mentions);
+                }
+            };
+
+            window.toggleSource = function (sourceId) {
+                var src = state.sources.find(function (s) { return s.id === sourceId; });
+                if (!src) return;
+                src.checked = !src.checked;
+                persistState();
+                renderContextPacket();
+            };
+
+            window.toggleSnippet = function (sourceId) {
+                var el = document.getElementById('snippet-' + sourceId);
+                if (el) el.classList.toggle('open');
+            };
+
+            window.loadPersonaEditor = function () {
+                var key = document.getElementById('editPersonaSelect').value || 'Gemini';
+                var p = state.personas[key];
+                if (!p) return;
+                document.getElementById('editPersonaModelSelect').value = p.model;
+                document.getElementById('editPersonaPrompt').value = p.prompt;
+            };
+
+            window.savePersonaConfig = function () {
+                var key = document.getElementById('editPersonaSelect').value;
+                var p = state.personas[key];
+                if (!p) return;
+                p.model = document.getElementById('editPersonaModelSelect').value;
+                p.prompt = (document.getElementById('editPersonaPrompt').value || '').trim() || DEFAULT_PERSONAS[key].prompt;
+                p.vendorClass = p.model.toLowerCase().indexOf('claude') !== -1
+                    ? 'vendor-claude' + (key === 'EJAdvocate' ? ' persona-ej' : '')
+                    : 'vendor-gemini' + (key === 'EJAdvocate' ? ' persona-ej' : '');
+                persistState();
+                renderAll();
+                showStatus('Updated ' + p.tag + ' backing model to "' + p.model + '" and saved system prompt.', false);
+            };
+
+            window.resetPersonaPrompts = function () {
+                state.personas = JSON.parse(JSON.stringify(DEFAULT_PERSONAS));
+                persistState();
+                renderAll();
+            };
+
+            function triggerDownload(filename, content, mime) {
+                var blob = new Blob([content], { type: mime });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            window.exportParticipationCsv = function () {
+                var rows = computeParticipationRows();
+                var header = 'participant,role,threads_started,replies_posted,ai_triggers,total_words,last_active';
+                var lines = rows.map(function (r) {
+                    return [r.name, r.role, r.threads, r.replies, r.aiCalls, r.words, r.lastActive].map(function (v) {
+                        return '"' + String(v).replace(/"/g, '""') + '"';
+                    }).join(',');
+                });
+                triggerDownload('data_center_seminar_participation.csv', [header].concat(lines).join('\n'), 'text/csv;charset=utf-8;');
+            };
+
+            window.exportArchiveJson = function () {
+                var payload = {
+                    exportedAt: new Date().toISOString(),
+                    classCode: state.user.classCode,
+                    enabledSources: getActiveSources().map(function (s) { return s.title; }),
+                    threads: state.threads
+                };
+                triggerDownload('data_center_seminar_archive.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;');
+            };
+
+            window.wipeSemesterPosts = function () {
+                if (!window.confirm('FERPA End-of-Semester Wipe: Remove all student and AI discussion threads from this seminar board?')) {
+                    return;
+                }
+                state.threads = [];
+                state.activeThreadId = null;
+                persistState();
+                renderAll();
+                showStatus('All seminar threads wiped locally for end-of-semester cleanup.', false);
+            };
+
+            window.restoreDemoData = function () {
+                state.threads = getSeedThreads();
+                state.sources = JSON.parse(JSON.stringify(DEFAULT_CONTEXT_SOURCES));
+                state.activeThreadId = state.threads[0].id;
+                persistState();
+                renderAll();
+                showStatus('Restored demo Data Center Resistance seminar threads and full 6-source Context Packet.', false);
+            };
+
+            renderAll();
+        })();
+    </script>
+</body>
+
+</html>
