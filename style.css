@@ -1971,6 +1971,15 @@ footer {
     font-size: 0.9rem;
 }
 
+footer p.gemini-attribution,
+.gemini-attribution {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    opacity: 0.65;
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
 .footer-social-links {
     display: flex;
     align-items: center;
