@@ -39,6 +39,10 @@
             <i data-lucide="book-open"></i>
             <span>All Disciplines</span>
           </button>
+          <button class="nav-btn" data-tab="adaptive" id="nav-adaptive">
+            <i data-lucide="sparkles"></i>
+            <span>Adaptive Guide</span>
+          </button>
           <button class="nav-btn" data-tab="grecoroman" id="nav-grecoroman">
             <i data-lucide="compass"></i>
             <span>Greco-Roman</span>
@@ -390,6 +394,144 @@
         </div>
       </section>
 
+      <!-- TAB 9: ADAPTIVE GUIDE (CONTEXTUAL BANDIT + PAIRWISE RLHF) -->
+      <section class="tab-view" id="tab-adaptive">
+        <div class="adaptive-container">
+          <div class="adaptive-hero-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+              <div>
+                <h2 class="section-title" style="margin-bottom:0.35rem;">
+                  <i data-lucide="sparkles" style="color: var(--accent-gold);"></i>
+                  Adaptive Orthopraxis Guide
+                </h2>
+                <p style="color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; max-width: 780px;">
+                  A local Reinforcement Learning companion blending a <strong>Contextual Bandit (UCB)</strong> with <strong>Pairwise Preference RLHF (Elo)</strong>. Every post-practice reflection, journal entry, and head-to-head comparison updates your personal preference policy privately on your device to shape a balanced Rule of Life.
+                </p>
+              </div>
+              <span class="badge-gold" id="rl-hero-status">Local On-Device Policy</span>
+            </div>
+          </div>
+
+          <!-- Panel 1: State Check-In & Contextual Bandit Recommendations -->
+          <div class="adaptive-panel">
+            <div class="adaptive-panel-head">
+              <div>
+                <h3 class="adaptive-panel-title">1. Check-In &amp; Recommended Practices (2 Best Fit + 1 Discovery)</h3>
+                <p class="adaptive-panel-sub">Select your current state and time budget. The policy balances proven high-value practices against light exploration across unfamiliar traditions.</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.6rem; min-width: 230px;">
+                <label for="rl-explore-slider" style="font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; white-space: nowrap;">Discovery (&alpha;): <span id="rl-explore-val">0.65</span></label>
+                <input type="range" id="rl-explore-slider" min="0.1" max="1.5" step="0.05" value="0.65" style="flex:1; accent-color: var(--accent-gold);">
+              </div>
+            </div>
+
+            <div class="rl-context-bar">
+              <div class="rl-context-group">
+                <span class="rl-context-label">State / Mood:</span>
+                <div class="context-pill-row" id="rl-mood-pills">
+                  <button type="button" class="chip-btn active" data-mood="grounded">Grounded</button>
+                  <button type="button" class="chip-btn" data-mood="scattered">Scattered</button>
+                  <button type="button" class="chip-btn" data-mood="anxious">Anxious</button>
+                  <button type="button" class="chip-btn" data-mood="depleted">Depleted</button>
+                  <button type="button" class="chip-btn" data-mood="seeking">Seeking</button>
+                </div>
+              </div>
+
+              <div class="rl-context-group">
+                <span class="rl-context-label">Time Budget:</span>
+                <div class="context-pill-row" id="rl-time-pills">
+                  <button type="button" class="chip-btn" data-time="10">Quick &le;10m</button>
+                  <button type="button" class="chip-btn active" data-time="20">Balanced &le;20m</button>
+                  <button type="button" class="chip-btn" data-time="45">Deep 20m+</button>
+                </div>
+              </div>
+
+              <div class="rl-context-group">
+                <span class="rl-context-label">Time of Day:</span>
+                <div class="context-pill-row" id="rl-tod-pills">
+                  <button type="button" class="chip-btn" data-tod="morning">Morning</button>
+                  <button type="button" class="chip-btn" data-tod="midday">Midday</button>
+                  <button type="button" class="chip-btn" data-tod="evening">Evening</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rl-rec-grid" id="adaptive-recs-grid"></div>
+          </div>
+
+          <!-- Panel 2: Pairwise RLHF Trainer + Weekly Delayed Credit Boost -->
+          <div class="adaptive-grid-2">
+            <div class="adaptive-panel">
+              <div class="adaptive-panel-head">
+                <div>
+                  <h3 class="adaptive-panel-title">2. Pairwise Reflection Trainer (RLHF)</h3>
+                  <p class="adaptive-panel-sub">Head-to-head comparisons train the Bradley&ndash;Terry / Elo model faster and more reliably than numerical scales alone.</p>
+                </div>
+              </div>
+              <div id="rl-pairwise-box"></div>
+            </div>
+
+            <div class="adaptive-panel">
+              <div class="adaptive-panel-head">
+                <div>
+                  <h3 class="adaptive-panel-title">3. Delayed-Value Boost &amp; Feedback History</h3>
+                  <p class="adaptive-panel-sub">Boost practices whose insight lingered days later&mdash;rewarding lasting growth over easy comfort.</p>
+                </div>
+              </div>
+              <div id="rl-weekly-box"></div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Constrained Personalized Rule of Life Builder -->
+          <div class="adaptive-panel">
+            <div class="adaptive-panel-head">
+              <div>
+                <h3 class="adaptive-panel-title">4. Personalized Rule of Life (Constrained Policy Synthesis)</h3>
+                <p class="adaptive-panel-sub">Synthesizes your top morning, midday, evening, and night anchors from learned weights while enforcing holistic balance.</p>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn-secondary" id="btn-rl-regen-rule">
+                  <i data-lucide="refresh-cw"></i>
+                  Regenerate Rule
+                </button>
+                <button type="button" class="btn-primary" id="btn-rl-apply-rule">
+                  <i data-lucide="check-square"></i>
+                  Apply to My Rule of Life
+                </button>
+              </div>
+            </div>
+
+            <div class="rl-rule-constraints">
+              <label class="rl-checkbox-label">
+                <input type="checkbox" id="rl-rule-diverse" checked>
+                <span>Require Mind / Body / Ethics Category Balance</span>
+              </label>
+              <label class="rl-checkbox-label">
+                <input type="checkbox" id="rl-rule-discovery" checked>
+                <span>Reserve 1 Daily Discovery Slot (Explore Untried Traditions)</span>
+              </label>
+            </div>
+
+            <div class="rl-rule-grid" id="rl-rule-grid"></div>
+          </div>
+
+          <!-- Panel 4: White-Box Policy Inspector -->
+          <div class="adaptive-panel">
+            <div class="adaptive-panel-head">
+              <div>
+                <h3 class="adaptive-panel-title">5. White-Box Policy Inspector</h3>
+                <p class="adaptive-panel-sub">Inspect every learned tradition affinity, category weight, and Elo preference stored in your browser.</p>
+              </div>
+              <button type="button" class="btn-secondary" id="btn-rl-reset-policy" style="border-color: rgba(244, 63, 94, 0.45); color: var(--accent-rose);">
+                <i data-lucide="rotate-ccw"></i>
+                Reset Learned Policy
+              </button>
+            </div>
+            <div id="rl-inspector-wrap"></div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- TOAST CONTAINER -->
@@ -576,23 +718,60 @@
       </div>
     </div>
 
-    <!-- Modal 4: Post-Practice Celebration Modal -->
+    <!-- Modal 4: Post-Practice Celebration & RL Training Modal -->
     <div class="modal-overlay" id="modal-post-practice">
-      <div class="modal-content" style="text-align: center; max-width: 520px;">
-        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--badge-bg); border: 1px solid var(--border-color); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1rem;">
+      <div class="modal-content" style="text-align: center; max-width: 560px;">
+        <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--badge-bg); border: 1px solid var(--border-color); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 0.85rem;">
           <i data-lucide="check-circle-2"></i>
         </div>
-        <h2 id="post-practice-title" style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.5rem;">
+        <h2 id="post-practice-title" style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--text-primary); margin-bottom: 0.4rem;">
           Session Complete
         </h2>
-        <p id="post-practice-subtext" style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem;"></p>
+        <p id="post-practice-subtext" style="color: var(--text-secondary); line-height: 1.55; font-size: 0.92rem; margin-bottom: 1.1rem;"></p>
 
-        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-          <button class="btn-primary" id="btn-post-practice-journal" style="justify-content: center;">
-            <i data-lucide="pen-tool"></i>
-            Log Reflection in Journal
+        <div class="post-rl-box">
+          <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem;">
+            Train Your Adaptive Guide
+          </div>
+
+          <div class="post-rl-row">
+            <span class="post-rl-label">Value / Meaning Added (1–5):</span>
+            <div class="rl-rating-row" id="post-rl-value-group">
+              <button type="button" class="rl-rate-btn" data-val="1">1</button>
+              <button type="button" class="rl-rate-btn" data-val="2">2</button>
+              <button type="button" class="rl-rate-btn" data-val="3">3</button>
+              <button type="button" class="rl-rate-btn active" data-val="4">4</button>
+              <button type="button" class="rl-rate-btn" data-val="5">5</button>
+            </div>
+          </div>
+
+          <div class="post-rl-row">
+            <span class="post-rl-label">Difficulty / Discipline Effort (1–5):</span>
+            <div class="rl-rating-row" id="post-rl-challenge-group">
+              <button type="button" class="rl-rate-btn" data-val="1">1</button>
+              <button type="button" class="rl-rate-btn" data-val="2">2</button>
+              <button type="button" class="rl-rate-btn active" data-val="3">3</button>
+              <button type="button" class="rl-rate-btn" data-val="4">4</button>
+              <button type="button" class="rl-rate-btn" data-val="5">5</button>
+            </div>
+          </div>
+
+          <div style="text-align: left; margin-top: 0.65rem;">
+            <label class="form-label" for="post-rl-note" style="font-size: 0.8rem;">One-line Takeaway (optional)</label>
+            <input type="text" id="post-rl-note" class="form-input" placeholder="e.g., Clarified my priorities before work..." style="padding: 0.55rem 0.75rem; font-size: 0.88rem;">
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.15rem;">
+          <button type="button" class="btn-primary" id="btn-post-rl-save" style="justify-content: center;">
+            <i data-lucide="sparkles"></i>
+            Save Reflection &amp; Update Policy
           </button>
-          <button class="btn-secondary" id="btn-post-practice-skip" style="justify-content: center;">
+          <button type="button" class="btn-secondary" id="btn-post-practice-journal" style="justify-content: center;">
+            <i data-lucide="pen-tool"></i>
+            Log Full Entry in Journal
+          </button>
+          <button type="button" class="btn-secondary" id="btn-post-practice-skip" style="justify-content: center;">
             Return in Peace
           </button>
         </div>

@@ -2471,7 +2471,8 @@
     SESSION_LOGS: "orthopraxis_session_logs",
     JOURNAL_ENTRIES: "orthopraxis_journal_entries",
     HORARIUM: "orthopraxis_horarium",
-    SETTINGS: "orthopraxis_settings"
+    SETTINGS: "orthopraxis_settings",
+    RL_POLICY: "orthopraxis_rl_policy"
   };
 
   const DEFAULT_SETTINGS = {
@@ -2777,10 +2778,30 @@
     getHorarium() {
       try {
         const data = localStorage.getItem(STORAGE_KEYS.HORARIUM);
-        return data ? JSON.parse(data) : CANONICAL_HOURS;
+        return data ? JSON.parse(data) : CANONICAL_HOURS.map(h => ({ ...h }));
       } catch (e) {
-        return CANONICAL_HOURS;
+        return CANONICAL_HOURS.map(h => ({ ...h }));
       }
+    }
+
+    saveHorarium(hours) {
+      if (!Array.isArray(hours)) return false;
+      localStorage.setItem(STORAGE_KEYS.HORARIUM, JSON.stringify(hours));
+      return true;
+    }
+
+    getRLPolicy() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEYS.RL_POLICY);
+        return data ? JSON.parse(data) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    saveRLPolicy(policy) {
+      localStorage.setItem(STORAGE_KEYS.RL_POLICY, JSON.stringify(policy));
+      return policy;
     }
 
     getSettings() {
@@ -2801,14 +2822,15 @@
 
     exportAllData() {
       return {
-        version: "1.0",
+        version: "1.1",
         exportDate: new Date().toISOString(),
         customDisciplines: this.getCustomDisciplines(),
         history: this.getHistory(),
         sessionLogs: this.getSessionLogs(),
         journalEntries: this.getJournalEntries(),
         horarium: this.getHorarium(),
-        settings: this.getSettings()
+        settings: this.getSettings(),
+        rlPolicy: this.getRLPolicy()
       };
     }
 
@@ -2833,6 +2855,12 @@
         if (data.settings && typeof data.settings === "object" && !Array.isArray(data.settings)) {
           this.saveSettings(data.settings);
         }
+        if (data.rlPolicy && typeof data.rlPolicy === "object" && !Array.isArray(data.rlPolicy)) {
+          localStorage.setItem(STORAGE_KEYS.RL_POLICY, JSON.stringify(data.rlPolicy));
+        }
+        if (window.rlEngine && typeof window.rlEngine.reload === "function") {
+          window.rlEngine.reload();
+        }
         return true;
       } catch (e) {
         return false;
@@ -2842,6 +2870,9 @@
     clearAllData() {
       Object.values(STORAGE_KEYS).forEach(key => localStorage.removeItem(key));
       this.init();
+      if (window.rlEngine && typeof window.rlEngine.reload === "function") {
+        window.rlEngine.reload();
+      }
     }
   }
 
@@ -3138,6 +3169,516 @@
   const horarium = new HorariumManager();
 
   // =========================================================================
+  // 5B. ADAPTIVE POLICY ENGINE (CONTEXTUAL BANDIT + PAIRWISE RLHF)
+  // =========================================================================
+
+  const MOOD_PRIORS = {
+    anxious: { "spiritual-practices": 0.25, "philosophical-audit": 0.2 },
+    scattered: { "philosophical-audit": 0.25, "foundational-practices": 0.18 },
+    depleted: { "embodied-ascetic": 0.22, "spiritual-practices": 0.2 },
+    seeking: { "ethical-social": 0.25, "philosophical-audit": 0.18 },
+    grounded: { "foundational-disciplines": 0.22, "ethical-social": 0.18 }
+  };
+
+  class AdaptivePolicyEngine {
+    constructor() {
+      this.state = this.loadState();
+    }
+
+    defaultState() {
+      return {
+        totalUpdates: 0,
+        sessionsRated: 0,
+        pairwiseVotes: 0,
+        weeklyBoosts: 0,
+        explorationAlpha: 0.65,
+        weights: {
+          tradition: {},
+          category: {},
+          moodCategory: {},
+          timeCategory: {}
+        },
+        elo: {},
+        pulls: {},
+        feedbackLog: []
+      };
+    }
+
+    loadState() {
+      const def = this.defaultState();
+      const saved = storage.getRLPolicy();
+      if (!saved || typeof saved !== "object") return def;
+      return {
+        totalUpdates: Number(saved.totalUpdates) || 0,
+        sessionsRated: Number(saved.sessionsRated) || 0,
+        pairwiseVotes: Number(saved.pairwiseVotes) || 0,
+        weeklyBoosts: Number(saved.weeklyBoosts) || 0,
+        explorationAlpha: typeof saved.explorationAlpha === "number" ? saved.explorationAlpha : 0.65,
+        weights: {
+          tradition: (saved.weights && saved.weights.tradition) || {},
+          category: (saved.weights && saved.weights.category) || {},
+          moodCategory: (saved.weights && saved.weights.moodCategory) || {},
+          timeCategory: (saved.weights && saved.weights.timeCategory) || {}
+        },
+        elo: saved.elo || {},
+        pulls: saved.pulls || {},
+        feedbackLog: Array.isArray(saved.feedbackLog) ? saved.feedbackLog.slice(0, 60) : []
+      };
+    }
+
+    reload() {
+      this.state = this.loadState();
+      return this.state;
+    }
+
+    saveState() {
+      storage.saveRLPolicy(this.state);
+      return this.state;
+    }
+
+    resetPolicy() {
+      this.state = this.defaultState();
+      this.saveState();
+      return this.state;
+    }
+
+    setExplorationAlpha(val) {
+      const num = parseFloat(val);
+      if (!Number.isNaN(num)) {
+        this.state.explorationAlpha = Math.max(0.1, Math.min(1.5, num));
+        this.saveState();
+      }
+      return this.state.explorationAlpha;
+    }
+
+    detectTimeOfDay() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 11) return "morning";
+      if (h >= 11 && h < 17) return "midday";
+      return "evening";
+    }
+
+    priorMoodCategoryBoost(mood, category) {
+      return (MOOD_PRIORS[mood] && MOOD_PRIORS[mood][category]) ? MOOD_PRIORS[mood][category] : 0;
+    }
+
+    regMean(bucket, key) {
+      const entry = bucket && bucket[key];
+      if (!entry) return 0;
+      return entry.sum / (entry.n + 2);
+    }
+
+    updateBucket(bucket, key, reward) {
+      if (!key) return;
+      if (!bucket[key]) bucket[key] = { sum: 0, n: 0 };
+      bucket[key].sum += reward;
+      bucket[key].n += 1;
+    }
+
+    scoreDiscipline(disc, ctx = {}) {
+      const st = this.state;
+      const mood = ctx.mood || "grounded";
+      const timeOfDay = ctx.timeOfDay || this.detectTimeOfDay();
+      const timeBudget = Number(ctx.timeBudget) || 20;
+
+      const tScore = this.regMean(st.weights.tradition, disc.tradition);
+      const cScore = this.regMean(st.weights.category, disc.category);
+      const mcScore = this.regMean(st.weights.moodCategory, `${mood}::${disc.category}`);
+      const tcScore = this.regMean(st.weights.timeCategory, `${timeOfDay}::${disc.category}`);
+
+      const elo = st.elo[disc.id] != null ? st.elo[disc.id] : 1500;
+      const eloTerm = 0.45 * ((elo - 1500) / 200);
+
+      const durMin = disc.durationMin || 15;
+      const durFit = durMin <= timeBudget ? 0.25 : (durMin <= timeBudget * 1.5 ? 0 : -0.35);
+
+      const rawPrior = this.priorMoodCategoryBoost(mood, disc.category);
+      const prior = rawPrior * (2 / (st.totalUpdates + 2));
+
+      const pulls = st.pulls[disc.id] || 0;
+      const exploreBonus = st.explorationAlpha * Math.sqrt(Math.log(st.totalUpdates + 2) / (pulls + 1));
+
+      const exploitScore = (tScore * 0.9) + (cScore * 0.9) + (mcScore * 1.15) + (tcScore * 0.85) + eloTerm + durFit + prior;
+      const totalScore = exploitScore + exploreBonus;
+
+      const reasons = [];
+      if (elo >= 1515) {
+        reasons.push(`high pairwise preference (Elo ${Math.round(elo)})`);
+      }
+      if (mcScore > 0.12 || tScore > 0.12 || cScore > 0.12 || tcScore > 0.12) {
+        reasons.push(`learned fit for ${mood} / ${timeOfDay} ${disc.categoryLabel || disc.category}`);
+      } else if (rawPrior > 0 && st.totalUpdates < 8) {
+        reasons.push(`contextual prior for ${mood} state`);
+      }
+      if (durMin <= timeBudget) {
+        reasons.push(`fits ${durMin}m budget`);
+      }
+      if (reasons.length === 0) {
+        reasons.push(`${disc.traditionLabel || disc.tradition} (${durMin}m)`);
+      }
+
+      const reason = reasons.join(" · ");
+      const capitalizedReason = reason.charAt(0).toUpperCase() + reason.slice(1);
+
+      return {
+        discipline: disc,
+        totalScore,
+        exploitScore,
+        exploreBonus,
+        elo,
+        pulls,
+        reason: capitalizedReason
+      };
+    }
+
+    getRecommendations(ctx = {}) {
+      const all = storage.getAllDisciplines();
+      const scored = all.map(d => this.scoreDiscipline(d, ctx));
+      const byExploit = [...scored].sort((a, b) => b.exploitScore - a.exploitScore || a.discipline.name.localeCompare(b.discipline.name));
+
+      const exploit = [];
+      if (byExploit.length > 0) {
+        exploit.push(byExploit[0]);
+      }
+      if (byExploit.length > 1) {
+        const firstTrad = byExploit[0].discipline.tradition;
+        const distinctAlt = byExploit.slice(1).find(item =>
+          item.discipline.tradition !== firstTrad &&
+          (byExploit[1].exploitScore - item.exploitScore) <= 0.3
+        );
+        exploit.push(distinctAlt || byExploit[1]);
+      }
+
+      const chosenIds = new Set(exploit.map(x => x.discipline.id));
+      const explorePool = scored
+        .filter(x => !chosenIds.has(x.discipline.id))
+        .sort((a, b) => {
+          const scoreA = a.exploreBonus + (0.5 * a.exploitScore);
+          const scoreB = b.exploreBonus + (0.5 * b.exploitScore);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return a.pulls - b.pulls;
+        });
+
+      const explore = [];
+      if (explorePool.length > 0) {
+        const pick = { ...explorePool[0] };
+        const tLabel = pick.discipline.traditionLabel || pick.discipline.tradition;
+        pick.reason = `High discovery bonus — ${pick.pulls === 0 ? "untried" : "lightly explored"} ${tLabel} practice`;
+        explore.push(pick);
+      }
+
+      const allRanked = [...scored].sort((a, b) => b.totalScore - a.totalScore);
+      return { exploit, explore, allRanked };
+    }
+
+    recordSessionFeedback({ disciplineId, value = 4, challenge = 3, mood = "grounded", timeOfDay = null, note = "", isWeeklyBoost = false } = {}) {
+      const disc = storage.getDisciplineById(disciplineId);
+      if (!disc) return false;
+
+      const st = this.state;
+      const tod = timeOfDay || this.detectTimeOfDay();
+      const valNum = Math.max(1, Math.min(5, Number(value) || 4));
+      const chNum = Math.max(1, Math.min(5, Number(challenge) || 3));
+      const cleanNote = (note || "").trim();
+
+      let reward = isWeeklyBoost ? 0.85 : ((valNum - 3) / 2);
+      if (cleanNote.length >= 12) reward += 0.1;
+
+      this.updateBucket(st.weights.tradition, disc.tradition, reward);
+      this.updateBucket(st.weights.category, disc.category, reward);
+      this.updateBucket(st.weights.moodCategory, `${mood}::${disc.category}`, reward);
+      this.updateBucket(st.weights.timeCategory, `${tod}::${disc.category}`, reward);
+
+      const curElo = st.elo[disciplineId] != null ? st.elo[disciplineId] : 1500;
+      st.elo[disciplineId] = Math.round((curElo + reward * 24) * 10) / 10;
+      st.pulls[disciplineId] = (st.pulls[disciplineId] || 0) + 1;
+      st.totalUpdates += 1;
+
+      if (isWeeklyBoost) {
+        st.weeklyBoosts += 1;
+      } else {
+        st.sessionsRated += 1;
+      }
+
+      st.feedbackLog.unshift({
+        id: "fb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        disciplineId,
+        disciplineName: disc.name,
+        type: isWeeklyBoost ? "weekly_boost" : "session",
+        value: valNum,
+        challenge: chNum,
+        mood,
+        timeOfDay: tod,
+        note: cleanNote,
+        timestamp: Date.now(),
+        dateStr: storage.getTodayStr()
+      });
+      if (st.feedbackLog.length > 60) st.feedbackLog.length = 60;
+
+      this.saveState();
+      return true;
+    }
+
+    recordPairwiseChoice(winnerId, loserId, ctx = {}) {
+      if (!winnerId || !loserId || winnerId === loserId) return false;
+      const win = storage.getDisciplineById(winnerId);
+      const lose = storage.getDisciplineById(loserId);
+      if (!win || !lose) return false;
+
+      const st = this.state;
+      const mood = ctx.mood || "grounded";
+      const tod = ctx.timeOfDay || this.detectTimeOfDay();
+
+      const eloW = st.elo[winnerId] != null ? st.elo[winnerId] : 1500;
+      const eloL = st.elo[loserId] != null ? st.elo[loserId] : 1500;
+      const expW = 1 / (1 + Math.pow(10, (eloL - eloW) / 400));
+      const K = 36;
+      const delta = K * (1 - expW);
+
+      st.elo[winnerId] = Math.round((eloW + delta) * 10) / 10;
+      st.elo[loserId] = Math.round((eloL - delta) * 10) / 10;
+
+      this.updateBucket(st.weights.tradition, win.tradition, 0.35);
+      this.updateBucket(st.weights.category, win.category, 0.35);
+      this.updateBucket(st.weights.moodCategory, `${mood}::${win.category}`, 0.35);
+      this.updateBucket(st.weights.timeCategory, `${tod}::${win.category}`, 0.35);
+
+      this.updateBucket(st.weights.tradition, lose.tradition, -0.35);
+      this.updateBucket(st.weights.category, lose.category, -0.35);
+      this.updateBucket(st.weights.moodCategory, `${mood}::${lose.category}`, -0.35);
+      this.updateBucket(st.weights.timeCategory, `${tod}::${lose.category}`, -0.35);
+
+      st.pulls[winnerId] = (st.pulls[winnerId] || 0) + 1;
+      st.pulls[loserId] = (st.pulls[loserId] || 0) + 1;
+      st.totalUpdates += 1;
+      st.pairwiseVotes += 1;
+
+      st.feedbackLog.unshift({
+        id: "pw_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        disciplineId: winnerId,
+        disciplineName: win.name,
+        loserId,
+        loserName: lose.name,
+        type: "pairwise",
+        value: 5,
+        challenge: 3,
+        mood,
+        timeOfDay: tod,
+        note: `Preferred over ${lose.name}`,
+        timestamp: Date.now(),
+        dateStr: storage.getTodayStr()
+      });
+      if (st.feedbackLog.length > 60) st.feedbackLog.length = 60;
+
+      this.saveState();
+      return true;
+    }
+
+    recordJournalSignal(disciplineId, moodLabel = "Contemplative", contentLength = 0) {
+      const disc = storage.getDisciplineById(disciplineId);
+      if (!disc) return false;
+
+      const lower = String(moodLabel || "").toLowerCase();
+      let mappedMood = "grounded";
+      if (lower.includes("struggl") || lower.includes("dry") || lower.includes("han")) mappedMood = "anxious";
+      else if (lower.includes("audit") || lower.includes("contemplat")) mappedMood = "seeking";
+
+      const st = this.state;
+      const reward = contentLength >= 80 ? 0.45 : 0.25;
+      const tod = this.detectTimeOfDay();
+
+      this.updateBucket(st.weights.tradition, disc.tradition, reward);
+      this.updateBucket(st.weights.category, disc.category, reward);
+      this.updateBucket(st.weights.moodCategory, `${mappedMood}::${disc.category}`, reward);
+      this.updateBucket(st.weights.timeCategory, `${tod}::${disc.category}`, reward);
+
+      const curElo = st.elo[disciplineId] != null ? st.elo[disciplineId] : 1500;
+      st.elo[disciplineId] = Math.round((curElo + reward * 16) * 10) / 10;
+      st.pulls[disciplineId] = (st.pulls[disciplineId] || 0) + 1;
+      st.totalUpdates += 1;
+
+      st.feedbackLog.unshift({
+        id: "jr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        disciplineId,
+        disciplineName: disc.name,
+        type: "journal",
+        value: contentLength >= 80 ? 5 : 4,
+        challenge: 3,
+        mood: mappedMood,
+        timeOfDay: tod,
+        note: `Journal reflection (${contentLength} chars)`,
+        timestamp: Date.now(),
+        dateStr: storage.getTodayStr()
+      });
+      if (st.feedbackLog.length > 60) st.feedbackLog.length = 60;
+
+      this.saveState();
+      return true;
+    }
+
+    getNextPairwiseMatchup(excludeKey = null) {
+      const all = storage.getAllDisciplines();
+      if (all.length < 2) return null;
+
+      const st = this.state;
+      const historyIds = new Set();
+      Object.values(storage.getHistory()).forEach(arr => {
+        if (Array.isArray(arr)) arr.forEach(id => historyIds.add(id));
+      });
+
+      const anchors = all.filter(d => (st.pulls[d.id] || 0) > 0 || historyIds.has(d.id));
+      const poolA = anchors.length > 0 ? anchors : all;
+      const shuffledA = [...poolA].sort(() => Math.random() - 0.5);
+      const discA = shuffledA[0];
+      const eloA = st.elo[discA.id] != null ? st.elo[discA.id] : 1500;
+
+      const candidatesB = all
+        .filter(d => d.id !== discA.id)
+        .map(d => {
+          const eloB = st.elo[d.id] != null ? st.elo[d.id] : 1500;
+          const pairKey = [discA.id, d.id].sort().join("::");
+          const penalty = pairKey === excludeKey ? 1000 : 0;
+          const tradBonus = d.tradition !== discA.tradition ? -80 : 0;
+          const eloGap = Math.abs(eloA - eloB);
+          return { d, score: penalty + tradBonus + eloGap + (Math.random() * 65) };
+        })
+        .sort((a, b) => a.score - b.score);
+
+      const discB = candidatesB[0].d;
+      return [discA, discB];
+    }
+
+    generatePersonalizedRule(options = {}) {
+      const timeBudget = Number(options.timeBudgetPerSlot) || 20;
+      const enforceDiversity = options.enforceDiversity !== false;
+      const includeDiscovery = options.includeDiscovery !== false;
+      const all = storage.getAllDisciplines();
+
+      const slotSpecs = [
+        { id: "lauds", name: "Lauds (Morning)", hourTime: "07:00", timeOfDay: "morning", mood: "scattered" },
+        { id: "sext", name: "Sext (Midday)", hourTime: "12:00", timeOfDay: "midday", mood: "grounded" },
+        { id: "vespers", name: "Vespers (Evening)", hourTime: "18:00", timeOfDay: "evening", mood: "depleted" },
+        { id: "compline", name: "Compline (Night Audit)", hourTime: "21:30", timeOfDay: "evening", mood: "anxious" }
+      ];
+
+      const usedIds = new Set();
+      const usedCategories = new Set();
+      const slots = [];
+
+      slotSpecs.forEach((spec, idx) => {
+        const isDiscoverySlot = includeDiscovery && idx === 2;
+        const scored = all
+          .filter(d => !usedIds.has(d.id))
+          .map(d => this.scoreDiscipline(d, { mood: spec.mood, timeOfDay: spec.timeOfDay, timeBudget }));
+
+        let pool = scored;
+        if (enforceDiversity) {
+          const unusedCatPool = scored.filter(s => !usedCategories.has(s.discipline.category));
+          if (unusedCatPool.length > 0) pool = unusedCatPool;
+        }
+
+        if (isDiscoverySlot) {
+          pool.sort((a, b) => (b.exploreBonus + 0.45 * b.exploitScore) - (a.exploreBonus + 0.45 * a.exploitScore));
+        } else {
+          pool.sort((a, b) => b.exploitScore - a.exploitScore || a.discipline.name.localeCompare(b.discipline.name));
+        }
+
+        const chosen = pool[0];
+        if (chosen) {
+          usedIds.add(chosen.discipline.id);
+          usedCategories.add(chosen.discipline.category);
+          slots.push({
+            id: spec.id,
+            name: spec.name,
+            hourTime: spec.hourTime,
+            isDiscovery: isDiscoverySlot,
+            discipline: chosen.discipline,
+            elo: chosen.elo,
+            rationale: isDiscoverySlot
+              ? `Discovery slot: ${chosen.discipline.traditionLabel || chosen.discipline.tradition} widens your weekly horizons`
+              : chosen.reason
+          });
+        }
+      });
+
+      return {
+        slots,
+        diverseCategories: usedCategories.size
+      };
+    }
+
+    applyRuleToHorarium(ruleSlots) {
+      if (!Array.isArray(ruleSlots) || ruleSlots.length === 0) return false;
+      const hours = storage.getHorarium().map(h => ({ ...h }));
+      const slotMap = new Map(ruleSlots.map(s => [s.id, s]));
+
+      const updated = hours.map(h => {
+        const match = slotMap.get(h.id);
+        if (!match || !match.discipline) return h;
+        return {
+          ...h,
+          disciplineId: match.discipline.id,
+          desc: `${match.discipline.name} (${match.isDiscovery ? "Discovery" : "Adaptive Rule"})`
+        };
+      });
+
+      return storage.saveHorarium(updated);
+    }
+
+    getInspectorSummary() {
+      const st = this.state;
+      const all = storage.getAllDisciplines();
+      const exploredCount = all.filter(d => (st.pulls[d.id] || 0) > 0).length;
+
+      const traditionAffinities = TRADITIONS
+        .filter(t => t.id !== "all")
+        .map(t => ({
+          id: t.id,
+          label: t.label,
+          score: this.regMean(st.weights.tradition, t.id),
+          count: (st.weights.tradition[t.id] && st.weights.tradition[t.id].n) || 0
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const categoryAffinities = CATEGORIES
+        .filter(c => c.id !== "all")
+        .map(c => ({
+          id: c.id,
+          label: c.label,
+          score: this.regMean(st.weights.category, c.id),
+          count: (st.weights.category[c.id] && st.weights.category[c.id].n) || 0
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const topPractices = all
+        .map(d => ({
+          discipline: d,
+          elo: st.elo[d.id] != null ? st.elo[d.id] : 1500,
+          pulls: st.pulls[d.id] || 0,
+          score: this.scoreDiscipline(d, { mood: "grounded", timeOfDay: this.detectTimeOfDay(), timeBudget: 25 }).exploitScore
+        }))
+        .sort((a, b) => (b.elo - a.elo) || (b.score - a.score))
+        .slice(0, 6);
+
+      return {
+        totalUpdates: st.totalUpdates,
+        sessionsRated: st.sessionsRated,
+        pairwiseVotes: st.pairwiseVotes,
+        weeklyBoosts: st.weeklyBoosts,
+        explorationAlpha: st.explorationAlpha,
+        exploredCount,
+        totalDisciplines: all.length,
+        traditionAffinities,
+        categoryAffinities,
+        topPractices,
+        recentFeedback: st.feedbackLog.slice(0, 8)
+      };
+    }
+  }
+
+  const rlEngine = new AdaptivePolicyEngine();
+
+  // =========================================================================
   // 6. MAIN APPLICATION ORCHESTRATOR
   // =========================================================================
 
@@ -3148,6 +3689,14 @@
       this.activeCategory = "all";
       this.searchQuery = "";
       this.selectedDiscipline = null;
+
+      this.rlMood = "grounded";
+      this.rlTimeBudget = 20;
+      this.rlTimeOfDay = rlEngine.detectTimeOfDay();
+      this.rlCurrentPair = null;
+      this.rlDraftRule = null;
+      this.postRlValue = 4;
+      this.postRlChallenge = 3;
 
       this.init();
     }
@@ -3197,7 +3746,9 @@
         view.classList.toggle("active", view.id === `tab-${tabId}`);
       });
 
-      if (tabId === "grecoroman") {
+      if (tabId === "adaptive") {
+        this.renderAdaptive();
+      } else if (tabId === "grecoroman") {
         this.renderGrecoRoman();
       } else if (tabId === "liberation") {
         this.renderLiberation();
@@ -3342,6 +3893,98 @@
         else sound.playTibetanBowl();
       });
 
+      // Adaptive Guide Controls
+      document.getElementById("rl-mood-pills")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mood]");
+        if (!btn) return;
+        this.rlMood = btn.dataset.mood;
+        document.querySelectorAll("#rl-mood-pills .chip-btn").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        this.renderAdaptiveRecs();
+      });
+
+      document.getElementById("rl-time-pills")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-time]");
+        if (!btn) return;
+        this.rlTimeBudget = parseInt(btn.dataset.time, 10) || 20;
+        document.querySelectorAll("#rl-time-pills .chip-btn").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        this.rlDraftRule = null;
+        this.renderAdaptiveRecs();
+        this.renderAdaptiveRule();
+      });
+
+      document.getElementById("rl-tod-pills")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tod]");
+        if (!btn) return;
+        this.rlTimeOfDay = btn.dataset.tod;
+        document.querySelectorAll("#rl-tod-pills .chip-btn").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        this.renderAdaptiveRecs();
+      });
+
+      document.getElementById("rl-explore-slider")?.addEventListener("input", (e) => {
+        const alpha = rlEngine.setExplorationAlpha(e.target.value);
+        const valEl = document.getElementById("rl-explore-val");
+        if (valEl) valEl.textContent = alpha.toFixed(2);
+        this.rlDraftRule = null;
+        this.renderAdaptiveRecs();
+        this.renderAdaptiveRule();
+        this.renderAdaptiveInspector();
+      });
+
+      document.getElementById("btn-rl-regen-rule")?.addEventListener("click", () => {
+        this.rlDraftRule = null;
+        this.renderAdaptiveRule();
+        this.showToast("Generated a fresh personalized Rule of Life!");
+      });
+
+      document.getElementById("btn-rl-apply-rule")?.addEventListener("click", () => {
+        if (!this.rlDraftRule) {
+          this.rlDraftRule = this.buildDraftRuleFromUi();
+        }
+        if (this.rlDraftRule && rlEngine.applyRuleToHorarium(this.rlDraftRule.slots)) {
+          this.renderHorarium();
+          this.showToast("Personalized Rule applied to Rule of Life (Horarium)!");
+        }
+      });
+
+      document.getElementById("rl-rule-diverse")?.addEventListener("change", () => {
+        this.rlDraftRule = null;
+        this.renderAdaptiveRule();
+      });
+
+      document.getElementById("rl-rule-discovery")?.addEventListener("change", () => {
+        this.rlDraftRule = null;
+        this.renderAdaptiveRule();
+      });
+
+      document.getElementById("btn-rl-reset-policy")?.addEventListener("click", () => {
+        if (confirm("Reset all learned Adaptive Guide preferences, Elo rankings, and feedback signals?")) {
+          rlEngine.resetPolicy();
+          this.rlCurrentPair = null;
+          this.rlDraftRule = null;
+          this.renderAdaptive();
+          this.showToast("Adaptive Guide policy reset.");
+        }
+      });
+
+      document.getElementById("post-rl-value-group")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-val]");
+        if (!btn) return;
+        this.postRlValue = parseInt(btn.dataset.val, 10) || 4;
+        document.querySelectorAll("#post-rl-value-group .rl-rate-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+
+      document.getElementById("post-rl-challenge-group")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-val]");
+        if (!btn) return;
+        this.postRlChallenge = parseInt(btn.dataset.val, 10) || 3;
+        document.querySelectorAll("#post-rl-challenge-group .rl-rate-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+
       // Keyboard Shortcuts
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") this.closeAllModals();
@@ -3367,6 +4010,369 @@
         this.renderCatalog();
         this.openPostPracticeReflection(discipline, durationSec);
       };
+    }
+
+    syncAdaptiveContextPills() {
+      document.querySelectorAll("#rl-mood-pills .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mood === this.rlMood);
+      });
+      document.querySelectorAll("#rl-time-pills .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.time, 10) === this.rlTimeBudget);
+      });
+      document.querySelectorAll("#rl-tod-pills .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tod === this.rlTimeOfDay);
+      });
+      const slider = document.getElementById("rl-explore-slider");
+      const valEl = document.getElementById("rl-explore-val");
+      const alpha = rlEngine.state.explorationAlpha || 0.65;
+      if (slider) slider.value = String(alpha);
+      if (valEl) valEl.textContent = alpha.toFixed(2);
+    }
+
+    buildDraftRuleFromUi() {
+      const divEl = document.getElementById("rl-rule-diverse");
+      const discEl = document.getElementById("rl-rule-discovery");
+      return rlEngine.generatePersonalizedRule({
+        timeBudgetPerSlot: this.rlTimeBudget,
+        enforceDiversity: divEl ? divEl.checked !== false : true,
+        includeDiscovery: discEl ? discEl.checked !== false : true
+      });
+    }
+
+    renderAdaptive() {
+      const heroBadge = document.getElementById("rl-hero-status");
+      if (heroBadge) {
+        const n = rlEngine.state.totalUpdates;
+        heroBadge.textContent = n > 0 ? `${n} Reflection Signal${n === 1 ? "" : "s"} Learned` : "Cold-Start Policy Ready";
+      }
+      this.syncAdaptiveContextPills();
+      this.renderAdaptiveRecs();
+      this.renderAdaptivePairwise();
+      this.renderAdaptiveWeekly();
+      this.renderAdaptiveRule();
+      this.renderAdaptiveInspector();
+      this.refreshLucideIcons();
+    }
+
+    renderAdaptiveRecs() {
+      const grid = document.getElementById("adaptive-recs-grid");
+      if (!grid) return;
+
+      const { exploit, explore } = rlEngine.getRecommendations({
+        mood: this.rlMood,
+        timeOfDay: this.rlTimeOfDay,
+        timeBudget: this.rlTimeBudget
+      });
+
+      const cards = [
+        ...exploit.map(item => ({ ...item, mode: "exploit" })),
+        ...explore.map(item => ({ ...item, mode: "explore" }))
+      ];
+
+      grid.innerHTML = cards.map(item => {
+        const d = item.discipline;
+        const isExplore = item.mode === "explore";
+        const badgeCls = isExplore ? "rl-badge-explore" : "rl-badge-exploit";
+        const badgeLabel = isExplore ? "Discovery Pick (Explore)" : "Best Fit (Exploit)";
+        return `
+          <div class="rl-rec-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span class="${badgeCls}">${badgeLabel}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Elo ${Math.round(item.elo)} &middot; ${d.durationMin || 15}m</span>
+            </div>
+
+            <div>
+              <h4 style="font-family:var(--font-serif); font-size:1.08rem; color:var(--text-primary); margin-bottom:0.2rem;">${this.escapeHtml(d.name)}</h4>
+              <div style="font-size:0.78rem; color:var(--accent-gold);">${this.escapeHtml(d.traditionLabel || d.tradition)} &middot; ${this.escapeHtml(d.categoryLabel || d.category)}</div>
+            </div>
+
+            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.45; margin:0;">${this.escapeHtml(d.shortDesc || "")}</p>
+
+            <div class="rl-rec-reason">
+              <strong>Why selected:</strong> ${this.escapeHtml(item.reason)}
+            </div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" data-action="rl-start" data-id="${this.escapeHtml(d.id)}" style="flex:1; justify-content:center; padding:0.45rem 0.7rem; font-size:0.82rem;">
+                <i data-lucide="play"></i>
+                Start Practice
+              </button>
+              <button type="button" class="btn-secondary" data-action="rl-details" data-id="${this.escapeHtml(d.id)}" style="padding:0.45rem 0.7rem; font-size:0.82rem;">
+                Guide
+              </button>
+            </div>
+
+            <div style="border-top:1px solid var(--border-subtle); padding-top:0.55rem; display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              <span style="font-size:0.73rem; color:var(--text-muted); font-weight:600;">Quick Value Rate:</span>
+              <div class="rl-rating-row">
+                ${[1, 2, 3, 4, 5].map(v => `<button type="button" class="rl-rate-btn" data-action="rl-quick-rate" data-id="${this.escapeHtml(d.id)}" data-val="${v}" title="Rate value ${v}/5">${v}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-action='rl-start']").forEach(btn => {
+        btn.addEventListener("click", () => this.launchPractice(btn.dataset.id));
+      });
+      grid.querySelectorAll("[data-action='rl-details']").forEach(btn => {
+        btn.addEventListener("click", () => this.openDisciplineDetail(btn.dataset.id));
+      });
+      grid.querySelectorAll("[data-action='rl-quick-rate']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = parseInt(btn.dataset.val, 10) || 4;
+          rlEngine.recordSessionFeedback({
+            disciplineId: btn.dataset.id,
+            value: val,
+            challenge: 3,
+            mood: this.rlMood,
+            timeOfDay: this.rlTimeOfDay
+          });
+          this.rlDraftRule = null;
+          this.renderAdaptive();
+          this.showToast(`Recorded value rating (${val}/5) — policy updated!`);
+        });
+      });
+    }
+
+    renderAdaptivePairwise() {
+      const box = document.getElementById("rl-pairwise-box");
+      if (!box) return;
+
+      if (!this.rlCurrentPair || !this.rlCurrentPair[0] || !this.rlCurrentPair[1]) {
+        this.rlCurrentPair = rlEngine.getNextPairwiseMatchup();
+      }
+      if (!this.rlCurrentPair) {
+        box.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Add at least two disciplines to train pairwise preferences.</p>`;
+        return;
+      }
+
+      const [a, b] = this.rlCurrentPair;
+      const eloA = Math.round(rlEngine.state.elo[a.id] != null ? rlEngine.state.elo[a.id] : 1500);
+      const eloB = Math.round(rlEngine.state.elo[b.id] != null ? rlEngine.state.elo[b.id] : 1500);
+
+      box.innerHTML = `
+        <div class="rl-pairwise-grid">
+          <div class="rl-vs-card">
+            <div>
+              <div style="font-size:0.74rem; color:var(--accent-gold); font-weight:700; margin-bottom:0.25rem;">${this.escapeHtml(a.traditionLabel || a.tradition)} &middot; Elo ${eloA}</div>
+              <h4 style="font-family:var(--font-serif); font-size:1.02rem; color:var(--text-primary); margin-bottom:0.35rem;">${this.escapeHtml(a.name)}</h4>
+              <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">${this.escapeHtml(a.shortDesc || "")}</p>
+            </div>
+            <button type="button" class="btn-primary" data-action="rl-vote-pair" data-winner="${this.escapeHtml(a.id)}" data-loser="${this.escapeHtml(b.id)}" style="justify-content:center; width:100%;">
+              Prefer This Practice
+            </button>
+          </div>
+
+          <div class="rl-vs-card">
+            <div>
+              <div style="font-size:0.74rem; color:var(--accent-gold); font-weight:700; margin-bottom:0.25rem;">${this.escapeHtml(b.traditionLabel || b.tradition)} &middot; Elo ${eloB}</div>
+              <h4 style="font-family:var(--font-serif); font-size:1.02rem; color:var(--text-primary); margin-bottom:0.35rem;">${this.escapeHtml(b.name)}</h4>
+              <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">${this.escapeHtml(b.shortDesc || "")}</p>
+            </div>
+            <button type="button" class="btn-primary" data-action="rl-vote-pair" data-winner="${this.escapeHtml(b.id)}" data-loser="${this.escapeHtml(a.id)}" style="justify-content:center; width:100%;">
+              Prefer This Practice
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span style="font-size:0.78rem; color:var(--text-muted);">Votes update Bradley&ndash;Terry Elo &amp; tradition weights immediately.</span>
+          <button type="button" class="btn-secondary" id="btn-rl-skip-pair" style="padding:0.35rem 0.75rem; font-size:0.8rem;">
+            Skip / New Pair
+          </button>
+        </div>
+      `;
+
+      const pairKey = [a.id, b.id].sort().join("::");
+      box.querySelectorAll("[data-action='rl-vote-pair']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          rlEngine.recordPairwiseChoice(btn.dataset.winner, btn.dataset.loser, {
+            mood: this.rlMood,
+            timeOfDay: this.rlTimeOfDay
+          });
+          this.rlCurrentPair = rlEngine.getNextPairwiseMatchup(pairKey);
+          this.rlDraftRule = null;
+          this.renderAdaptive();
+          this.showToast("Preference recorded — Elo ratings & policy updated!");
+        });
+      });
+
+      document.getElementById("btn-rl-skip-pair")?.addEventListener("click", () => {
+        this.rlCurrentPair = rlEngine.getNextPairwiseMatchup(pairKey);
+        this.renderAdaptivePairwise();
+      });
+    }
+
+    renderAdaptiveWeekly() {
+      const box = document.getElementById("rl-weekly-box");
+      if (!box) return;
+
+      const candidateIds = [];
+      const seen = new Set();
+      storage.getSessionLogs().forEach(log => {
+        if (log.disciplineId && !seen.has(log.disciplineId)) {
+          seen.add(log.disciplineId);
+          candidateIds.push(log.disciplineId);
+        }
+      });
+      rlEngine.state.feedbackLog.forEach(fb => {
+        if (fb.disciplineId && !seen.has(fb.disciplineId)) {
+          seen.add(fb.disciplineId);
+          candidateIds.push(fb.disciplineId);
+        }
+      });
+      Object.values(storage.getHistory()).forEach(arr => {
+        if (Array.isArray(arr)) {
+          arr.forEach(id => {
+            if (!seen.has(id)) {
+              seen.add(id);
+              candidateIds.push(id);
+            }
+          });
+        }
+      });
+
+      const recentDiscs = candidateIds.slice(0, 4).map(id => storage.getDisciplineById(id)).filter(Boolean);
+      const logs = rlEngine.state.feedbackLog.slice(0, 4);
+
+      const boostHtml = recentDiscs.length > 0
+        ? recentDiscs.map(d => `
+            <div class="rl-weekly-item">
+              <div style="min-width:0;">
+                <div style="font-weight:600; color:var(--text-primary); font-size:0.86rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${this.escapeHtml(d.name)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${this.escapeHtml(d.traditionLabel || d.tradition)}</div>
+              </div>
+              <button type="button" class="btn-secondary" data-action="rl-weekly-boost" data-id="${this.escapeHtml(d.id)}" style="padding:0.3rem 0.65rem; font-size:0.76rem; flex-shrink:0;">
+                + Lasting Value
+              </button>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.5rem;">Complete a practice session or quick-rate one to unlock delayed retrospective boosts.</p>`;
+
+      const historyHtml = logs.length > 0
+        ? `
+          <div style="margin-top:0.9rem; border-top:1px solid var(--border-subtle); padding-top:0.75rem;">
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); font-weight:700; margin-bottom:0.45rem;">Recent Training Signals</div>
+            ${logs.map(fb => `
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.35rem; line-height:1.35;">
+                <strong style="color:var(--text-primary);">${this.escapeHtml(fb.disciplineName || fb.disciplineId)}</strong>
+                &middot; ${this.escapeHtml(fb.type.replace("_", " "))}
+                ${fb.note ? `— <em>${this.escapeHtml(fb.note)}</em>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `
+        : "";
+
+      box.innerHTML = `<div class="rl-weekly-list">${boostHtml}</div>${historyHtml}`;
+
+      box.querySelectorAll("[data-action='rl-weekly-boost']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          rlEngine.recordSessionFeedback({
+            disciplineId: btn.dataset.id,
+            value: 5,
+            challenge: 4,
+            mood: this.rlMood,
+            timeOfDay: this.rlTimeOfDay,
+            note: "Delayed retrospective boost",
+            isWeeklyBoost: true
+          });
+          this.rlDraftRule = null;
+          this.renderAdaptive();
+          this.showToast("Delayed value boost applied to your policy!");
+        });
+      });
+    }
+
+    renderAdaptiveRule() {
+      const grid = document.getElementById("rl-rule-grid");
+      if (!grid) return;
+
+      if (!this.rlDraftRule) {
+        this.rlDraftRule = this.buildDraftRuleFromUi();
+      }
+      const { slots } = this.rlDraftRule;
+
+      grid.innerHTML = slots.map(slot => `
+        <div class="rl-rule-slot">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong style="font-size:0.84rem; color:var(--accent-gold);">${this.escapeHtml(slot.name)} &middot; ${this.escapeHtml(slot.hourTime)}</strong>
+            <span class="${slot.isDiscovery ? "rl-badge-explore" : "rl-badge-exploit"}">${slot.isDiscovery ? "Discovery" : "Anchor"}</span>
+          </div>
+          <h4 style="font-family:var(--font-serif); font-size:1.05rem; color:var(--text-primary); margin:0.15rem 0;">${this.escapeHtml(slot.discipline.name)}</h4>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${this.escapeHtml(slot.discipline.traditionLabel || "")} &middot; ${this.escapeHtml(slot.discipline.categoryLabel || "")} &middot; ${slot.discipline.durationMin || 15}m</div>
+          <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.4; margin:0.25rem 0;">${this.escapeHtml(slot.rationale)}</p>
+          <div style="margin-top:auto; padding-top:0.35rem; display:flex; gap:0.5rem;">
+            <button type="button" class="btn-secondary" data-action="rule-practice" data-id="${this.escapeHtml(slot.discipline.id)}" style="padding:0.35rem 0.75rem; font-size:0.78rem;">
+              <i data-lucide="play"></i>
+              Practice Now
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-action='rule-practice']").forEach(btn => {
+        btn.addEventListener("click", () => this.launchPractice(btn.dataset.id));
+      });
+    }
+
+    renderAdaptiveInspector() {
+      const wrap = document.getElementById("rl-inspector-wrap");
+      if (!wrap) return;
+
+      const sum = rlEngine.getInspectorSummary();
+      const renderAffinityBars = (list) => list.slice(0, 6).map(item => {
+        const pct = Math.max(8, Math.min(100, Math.round(((item.score + 1) / 2) * 100)));
+        const sign = item.score >= 0 ? "+" : "";
+        return `
+          <div class="rl-bar-row">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-secondary);" title="${this.escapeHtml(item.label)}">${this.escapeHtml(item.label)}</span>
+            <div class="rl-bar-track"><div class="rl-bar-fill" style="width:${pct}%;"></div></div>
+            <span style="text-align:right; color:var(--text-primary); font-weight:700;">${sign}${item.score.toFixed(2)}</span>
+          </div>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="rl-stat-strip">
+          <div class="rl-stat-tile">
+            <div style="font-size:1.35rem; font-weight:700; color:var(--accent-gold);">${sum.totalUpdates}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Total Training Signals</div>
+          </div>
+          <div class="rl-stat-tile">
+            <div style="font-size:1.35rem; font-weight:700; color:var(--text-primary);">${sum.sessionsRated}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Sessions Rated</div>
+          </div>
+          <div class="rl-stat-tile">
+            <div style="font-size:1.35rem; font-weight:700; color:var(--text-primary);">${sum.pairwiseVotes}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Pairwise Votes</div>
+          </div>
+          <div class="rl-stat-tile">
+            <div style="font-size:1.35rem; font-weight:700; color:#38BDF8;">${sum.exploredCount} / ${sum.totalDisciplines}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Disciplines Explored</div>
+          </div>
+        </div>
+
+        <div class="rl-inspector-grid">
+          <div>
+            <h4 style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.65rem;">Tradition Affinities</h4>
+            ${renderAffinityBars(sum.traditionAffinities)}
+          </div>
+          <div>
+            <h4 style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.65rem;">Category Weights</h4>
+            ${renderAffinityBars(sum.categoryAffinities)}
+          </div>
+          <div>
+            <h4 style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.65rem;">Top Learned Practices (Elo)</h4>
+            ${sum.topPractices.map(p => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; font-size:0.8rem; padding:0.32rem 0; border-bottom:1px solid var(--border-subtle);">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-primary);">${this.escapeHtml(p.discipline.name)}</span>
+                <span style="color:var(--accent-gold); font-weight:700; flex-shrink:0;">Elo ${Math.round(p.elo)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
 
     renderCatalog() {
@@ -4371,6 +5377,12 @@
         content
       });
 
+      if (disciplineId) {
+        rlEngine.recordJournalSignal(disciplineId, mood, content.length);
+        this.rlDraftRule = null;
+        this.renderAdaptive();
+      }
+
       this.closeAllModals();
       this.showToast("Spiritual reflection saved! 📖");
       this.renderJournal();
@@ -4383,14 +5395,54 @@
       document.getElementById("post-practice-title").textContent = `Session Complete: ${discipline.name}`;
       document.getElementById("post-practice-subtext").textContent = `You dedicated ${Math.round(durationSec / 60)} minutes to ${discipline.name} (${discipline.latinName || ""}). Take a moment to capture what was revealed.`;
 
-      document.getElementById("btn-post-practice-journal")?.addEventListener("click", () => {
-        this.closeAllModals();
-        this.openJournalModal(discipline.id, `Reflection on ${discipline.name}`);
-      }, { once: true });
+      this.postRlValue = 4;
+      this.postRlChallenge = 3;
+      document.querySelectorAll("#post-rl-value-group .rl-rate-btn").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.val, 10) === 4);
+      });
+      document.querySelectorAll("#post-rl-challenge-group .rl-rate-btn").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.val, 10) === 3);
+      });
+      const noteInput = document.getElementById("post-rl-note");
+      if (noteInput) noteInput.value = "";
 
-      document.getElementById("btn-post-practice-skip")?.addEventListener("click", () => {
-        this.closeAllModals();
-      }, { once: true });
+      const recordFeedback = () => {
+        rlEngine.recordSessionFeedback({
+          disciplineId: discipline.id,
+          value: this.postRlValue,
+          challenge: this.postRlChallenge,
+          mood: this.rlMood,
+          timeOfDay: this.rlTimeOfDay,
+          note: noteInput ? noteInput.value : ""
+        });
+        this.rlDraftRule = null;
+        this.renderAdaptive();
+      };
+
+      const saveBtn = document.getElementById("btn-post-rl-save");
+      if (saveBtn) {
+        saveBtn.onclick = () => {
+          recordFeedback();
+          this.closeAllModals();
+          this.showToast("Reflection recorded — Adaptive Guide updated!");
+        };
+      }
+
+      const journalBtn = document.getElementById("btn-post-practice-journal");
+      if (journalBtn) {
+        journalBtn.onclick = () => {
+          recordFeedback();
+          this.closeAllModals();
+          this.openJournalModal(discipline.id, `Reflection on ${discipline.name}`);
+        };
+      }
+
+      const skipBtn = document.getElementById("btn-post-practice-skip");
+      if (skipBtn) {
+        skipBtn.onclick = () => {
+          this.closeAllModals();
+        };
+      }
 
       this.openModal("modal-post-practice");
     }
@@ -4589,6 +5641,7 @@
 
     renderAll() {
       this.renderCatalog();
+      this.renderAdaptive();
       this.renderGrecoRoman();
       this.renderLiberation();
       this.renderPhilosophy();
@@ -4607,6 +5660,7 @@
   window.sound = sound;
   window.practice = practice;
   window.horarium = horarium;
+  window.rlEngine = rlEngine;
 
   // Boot on DOM Ready
   if (document.readyState === "loading") {
