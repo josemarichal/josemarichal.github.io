@@ -34,6 +34,7 @@
 | **TikTok, Instagram & Anti-Immigration Sentiment** | [`projects/tiktok_instagram_anti_immigration/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/tiktok_instagram_anti_immigration/AGENTS.md) | `ecosystem_tiktok_instagram_anti_immigration.html` | Scoping |
 | **Campus AI Governing Regimes & Frame Evolution** | [`projects/campus_ai_regimes/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/campus_ai_regimes/AGENTS.md) | `ecosystem_campus_ai_regimes.html` | Scoping |
 | **Systemic Bias in LLMs** | [`projects/systemic_bias_llms/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/systemic_bias_llms/AGENTS.md) | `ecosystem_systemic_bias_llms.html` & `invisible_knapsack_llm.html` | Active |
+| **AI for Good** | [`projects/ai_for_good/AGENTS.md`](file:///c:/Users/jfmar/josemarichal/github.io/projects/ai_for_good/AGENTS.md) | `ecosystem_ai_for_good.html` | Active |
 
 ---
 

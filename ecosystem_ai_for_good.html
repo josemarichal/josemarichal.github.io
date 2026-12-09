@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for Good &mdash; Research Ecosystem | Jose Marichal</title>
+    <meta name="description" content="An interlocking research ecosystem examining how UN Sustainable Development AI for Good presentations define 'the good' using Computational Grounded Theory across 417 transcripts.">
+    <link rel="stylesheet" href="style.css?v=20261116">
+    <style>
+        .breadcrumb-strip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-strip a {
+            color: var(--text-heading);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .ecosystem-hero {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            padding: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .ecosystem-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--accent-lime);
+        }
+        .ecosystem-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .track-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--border-color);
+        }
+        .track-tag-main {
+            background: var(--text-heading);
+            color: #ffffff;
+        }
+        .track-tag-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .ecosystem-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+        .ecosystem-thesis-box {
+            background: var(--surface-subtle);
+            border: 1.5px solid var(--border-color);
+            padding: 1.5rem 1.75rem;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .ecosystem-thesis-box strong {
+            color: var(--text-heading);
+        }
+        .flow-architecture {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+        .flow-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        .flow-node {
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            background: var(--bg-color);
+        }
+        .flow-node.track-a { border-top: 4px solid var(--text-heading); }
+        .flow-node.track-b { border-top: 4px solid #1a73e8; }
+        .flow-node.track-creative { border-top: 4px solid #e37400; }
+        .flow-node.track-civic { border-top: 4px solid #137333; }
+        .flow-node-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .flow-node h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-node p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .flow-arrow-text {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            background: var(--surface-color);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+        }
+        .ecosystem-section-title {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .ecosystem-section-title span.sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .artifacts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .artifact-card-wide {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-ambient);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+        }
+        @media (max-width: 900px) {
+            .artifact-card-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+        .artifact-aside {
+            background: var(--surface-subtle);
+            border-right: 1.5px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 900px) {
+            .artifact-aside {
+                border-right: none;
+                border-bottom: 1.5px solid var(--border-color);
+            }
+        }
+        .artifact-main {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .artifact-type-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: inline-block;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .artifact-card-wide h3 {
+            font-size: 1.45rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .artifact-lead {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        .interactive-embed-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            padding: 1.25rem;
+            margin: 0.75rem 0 1.5rem;
+            overflow-x: auto;
+        }
+        .data-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .data-preview-table th {
+            text-align: left;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.55rem 0.7rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .data-preview-table td {
+            padding: 0.55rem 0.7rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+        .artifact-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .artifact-meta-list li {
+            padding: 0.45rem 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .artifact-meta-list li span.meta-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+        }
+        .artifact-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .btn-brutalist {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.15rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--text-heading);
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .btn-brutalist:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-ambient);
+            background: #000000;
+        }
+        .btn-brutalist-lime {
+            background: var(--accent-lime);
+            color: var(--text-heading);
+        }
+        .btn-brutalist-lime:hover {
+            background: #cbf520;
+        }
+        .btn-brutalist-outline {
+            background: transparent;
+            color: var(--text-heading);
+        }
+        .btn-brutalist-outline:hover {
+            background: var(--surface-subtle);
+            color: var(--text-heading);
+        }
+        .eco-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .eco-tab-btn {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.55rem 0.95rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-heading);
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: all var(--transition-fast);
+        }
+        .eco-tab-btn:hover,
+        .eco-tab-btn.active {
+            background: var(--text-heading);
+            color: var(--accent-lime);
+        }
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-light);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .guide-table th {
+            background: var(--surface-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Jose Marichal</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="cv.html">CV</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" class="active">T&amp;S Working Group</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="invited_talks.html">Invited Talks</a></li>
+                    <li><a href="ai_tools.html">AI Tools</a></li>
+                    <li><a href="mental_models.html">Mental Models</a></li>
+                    <li><a href="just_for_fun.html">Just for Fun</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumb-strip">
+                <a href="index.html">Home</a> &rarr;
+                <a href="projects.html">T&amp;S Working Group</a> &rarr;
+                <span>Research Ecosystem: AI for Good</span>
+            </div>
+
+            <!-- Ecosystem Hero -->
+            <section class="ecosystem-hero">
+                <div class="ecosystem-badge-bar">
+                    <span class="track-tag track-tag-main">Research Ecosystem</span>
+                    <span class="track-tag track-tag-lime">3 Core Artifacts</span>
+                    <span class="track-tag">UN SDGs &amp; Critical AI</span>
+                    <span class="track-tag">Computational Grounded Theory</span>
+                </div>
+                <h1>AI for Good</h1>
+                <div class="ecosystem-thesis-box">
+                    <strong>Core Ecosystem Thesis:</strong> Linking an AI application to the United Nations&rsquo; 17 Sustainable Development Goals (SDGs) leaves &ldquo;the good&rdquo; loosely defined&mdash;creating space for <em>technosolutionism</em>, <em>nonhuman humanitarianism</em>, and &ldquo;solutions looking for problems.&rdquo; Using <strong>Computational Grounded Theory</strong> (Nelson, 2020) across <strong>N = 417</strong> UN International Telecommunication Union (ITU) <em>AI for Good</em> YouTube presentation transcripts (July 5, 2021 &ndash; April 14, 2024), Jose Marichal (California Lutheran University), Maya Goehner (California Lutheran University), and Tyler Haug (University of Colorado-Boulder) map the discursive communities behind humanitarian AI, uncover how presenters justify automation over human labor, and develop human-in-the-loop NLP pipelines that avoid qualitative &ldquo;epistemic collapse.&rdquo;
+                </div>
+            </section>
+
+            <!-- Flow Architecture -->
+            <section class="flow-architecture">
+                <div class="flow-header">
+                    <h3>// INTERLOCKING RESEARCH ARCHITECTURE</h3>
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                        Working Paper, Conference Presentations &amp; Normative Horizons
+                    </span>
+                </div>
+                <div class="flow-diagram-grid">
+                    <div class="flow-node track-a">
+                        <div class="flow-node-num">TRACK A // WORKING PAPER</div>
+                        <h4>Good for Whom?</h4>
+                        <p>Applies BERTopic contextual embeddings (<code>all-MiniLM-L6-v2</code>) and inductive close reading to 417 UN <em>AI for Good</em> transcripts across agriculture, wind energy, and disease surveillance.</p>
+                        <span class="flow-arrow-text">Full Manuscript</span>
+                    </div>
+                    <div class="flow-node track-b">
+                        <div class="flow-node-num">TRACK B // WPSA 2025 DECK</div>
+                        <h4>Mapping Technosolutionism</h4>
+                        <p>Seattle conference deck contrasting official SDG categories against emergent discourse communities, spotlighting <em>Info-solutionism</em>, <em>Auto-solutionism</em>, and SDG 8 labor trade-offs.</p>
+                        <span class="flow-arrow-text">Seattle, WA &bull; Apr 2025</span>
+                    </div>
+                    <div class="flow-node track-creative">
+                        <div class="flow-node-num">TRACK C // R.I.S.E. AI 2025 DECK</div>
+                        <h4>Unpacking the &ldquo;Good&rdquo; in QDA</h4>
+                        <p>Notre Dame presentation tackling zero-shot LLM &ldquo;epistemic collapse,&rdquo; refining categories to <em>Auto-solutionism</em>, <em>Info-solutionism</em>, and <em>Discovery</em> with a <code>DistilBERT</code> pilot.</p>
+                        <span class="flow-arrow-text">Notre Dame &bull; Oct 2025</span>
+                    </div>
+                    <div class="flow-node track-civic">
+                        <div class="flow-node-num">TRACK D // ECOSYSTEM BRIDGE</div>
+                        <h4>Phronesis &amp; Apocaloptimism</h4>
+                        <p>Connects Crawford&rsquo;s <em>metabolic technology</em>, Eisikovits &amp; Feldman&rsquo;s civic <em>phronesis</em>, and Vallor&rsquo;s virtue ethics to adjacent Working Group portals.</p>
+                        <span class="flow-arrow-text">Cross-Project Synthesis</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interlocking Artifacts -->
+            <section>
+                <div class="ecosystem-section-title">
+                    <span>Interlocking Artifacts &amp; Conference Presentations</span>
+                    <span class="sub">Working Paper, WPSA 2025 Deck, R.I.S.E. AI 2025 Deck &amp; Related Hubs</span>
+                </div>
+
+                <div class="eco-tab-bar" role="tablist" aria-label="Ecosystem Artifact Tabs">
+                    <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Tracks (4)</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('paper', this)">Working Paper</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('wpsa', this)">WPSA 2025 Slides</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('rise', this)">R.I.S.E. AI 2025 Slides</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('bridge', this)">Related Ecosystems</button>
+                </div>
+
+                <div class="artifacts-container">
+                    <!-- Artifact 1: AI for Good Working Paper -->
+                    <article class="artifact-card-wide" id="artifact-paper" data-tab-group="paper">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="background: #0a0a0a; color: #fff;">Track A &bull; Working Paper</span>
+                                <h3>AI for Good: Good for Whom? Identifying Predictors of Participatory AI among UN Sustainable Development AI For Good Projects</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Mixed-method Computational Grounded Theory study interrogating how UN <em>AI for Good</em> presenters define social problems and technical remedies.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Authors</span><span>Jose Marichal (CLU), Maya Goehner (CLU), Tyler Haug (CU-Boulder)</span></li>
+                                <li><span class="meta-label">Corpus</span><span>N = 417 UN AI for Good YouTube transcripts (Jul 5, 2021 &ndash; Apr 14, 2024)</span></li>
+                                <li><span class="meta-label">Stage 1 Model</span><span>BERTopic (<code>all-MiniLM-L6-v2</code>) across 3 hyperparameter sweeps</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Running three BERTopic models across 417 cleaned transcripts reveals discursive communities that diverge from the 17 UN SDGs (such as fusion energy, cybersecurity, the 5G Challenge, the AIVI artistic initiative, Trustworthy AI, and a siloed <em>Equity</em> cluster). Close reading across agricultural robotics, wind energy robotics, and public health surveillance then surfaces three recurring &ldquo;solutions looking for problems&rdquo;:
+                                </p>
+                                <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 22%;">Close-Reading Frame</th>
+                                                <th style="width: 44%;">Core Logic &amp; Cases Documented</th>
+                                                <th style="width: 34%;">Critical Trade-Offs Identified</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Info-solutionism</strong></td>
+                                                <td>Treats mass data collection (&ldquo;disease weather map,&rdquo; <em>Thermia</em> smart thermometers, seabed/weather telemetry) as sufficient to solve social problems.</td>
+                                                <td>Information overload (van Knippenberg et al., 2015), ground-truth bias (Crawford, 2021), and downstream insurer or credit harms (Stahl et al., 2022).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Auto-solutionism</strong></td>
+                                                <td>Frames inefficiency and &ldquo;labor scarcity&rdquo; as solvable by automation (Bear Flag tractor automation; crawler robots/drones replacing wind rope technicians).</td>
+                                                <td>Undermines SDG 8 decent work (~11,400 U.S. wind technicians; \$61,770 BLS May 2023 median wage) and sidelines non-AI practices like no-till agriculture.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Skilling</strong></td>
+                                                <td>Attributes low adoption to stakeholder lack of STEM/robotics literacy (&ldquo;get children to like the robots&rdquo;).</td>
+                                                <td>Overlooks structural barriers such as farmland ownership concentration (8% full ownership under age 34 vs. 43% over age 65, USDA ERS 2025).</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://docs.google.com/document/d/e/2PACX-1vSVKAbeaXu0p_K1cwX19OgMrVxNJaQRkdb2aquvU8R5dsfseXe2sFMp5r9UFj2rHgRhgFfbRCxtkNAz/pub" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Read Working Paper: AI for Good &nearr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 2: WPSA 2025 Presentation -->
+                    <article class="artifact-card-wide" id="artifact-wpsa" data-tab-group="wpsa">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="border-color: #1a73e8; color: #1a73e8;">Track B &bull; WPSA 2025 Slides</span>
+                                <h3>Good for Whom? Identifying Predictors of Participatory AI among UN Sustainable Development AI For Good Projects</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Conference slide deck synthesizing critical ICT4D/technosolutionism literature, BERTopic clustering, and grounded theory findings.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Conference</span><span>2025 Western Political Science Association Annual Conference</span></li>
+                                <li><span class="meta-label">Location &amp; Date</span><span>Seattle, WA &bull; April 17&ndash;19, 2025</span></li>
+                                <li><span class="meta-label">Authors</span><span>Jose Marichal, Maya Goehner, Tyler Haug</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Presents the theoretical stakes of leaving &ldquo;the good&rdquo; intentionally vague (Aula &amp; Bowles, 2023) alongside critiques of <em>technopolitics</em> (Li, 2007), <em>technosolutionism</em> (Morozov, 2013), <em>nonhuman humanitarianism</em> (Madianou, 2021), and <em>helicopter research</em> (Haelewaters et al., 2021). Walks through the three-stage Computational Grounded Theory pipeline and contrasts efficiency optimization against Aristotelian <em>phronesis</em> (civic wisdom), meaningful labor, and <em>apocaloptimism</em>&mdash;hopeful realism attentive to trade-offs and community co-definition of flourishing.
+                                </p>
+                                <div class="interactive-embed-box">
+                                    <p style="margin: 0; font-size: 0.88rem; line-height: 1.6;">
+                                        <strong>Core Question on the Deck:</strong> Are there isolated pockets of technosolutionism across UN <em>AI for Good</em> discourse communities, or is problem-framing dominated by efficiency and automation&mdash;leaving equity and participatory AI siloed at the margins?
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://docs.google.com/presentation/d/e/2PACX-1vQGm0qmLUkAEQR87zkrYa8XuPMG-s4AO_24nexMefz-8hxQoPcIVYl2TdsoJRvCUUb7xSkXtfLFMjvZ/pub?start=false&loop=false&delayms=3000" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Open WPSA 2025 Presentation &nearr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 3: R.I.S.E. AI 2025 Presentation -->
+                    <article class="artifact-card-wide" id="artifact-rise" data-tab-group="rise">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="border-color: #e37400; color: #b45309;">Track C &bull; R.I.S.E. AI 2025 Slides</span>
+                                <h3>R.I.S.E. AI &mdash; Marichal: Unpacking the &ldquo;Good&rdquo; in UN AI for Good Projects Using Computational Grounded Theory</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Methodological presentation examining human-in-the-loop LLM integration and supervised transformer classification in qualitative data analysis.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Conference</span><span>2025 R.I.S.E. AI Conference &bull; Lucy Family Institute for Data &amp; Society</span></li>
+                                <li><span class="meta-label">Location &amp; Date</span><span>University of Notre Dame &bull; October 7, 2025</span></li>
+                                <li><span class="meta-label">Stage 3 Pipeline</span><span>20 hand-coded exemplars/category + <code>DistilBERT-base-uncased</code> pilot</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Addresses the central methodological tension in computational qualitative data analysis (QDA): hand-coding large corpora (such as 15,000 tweets across 500 accounts in prior work) is slow, yet out-of-the-box zero-shot LLMs risk <strong>&ldquo;epistemic collapse&rdquo;</strong> due to hallucination, training biases, knowledge cutoffs, and opaque analytical choices (Nguyen &amp; Welch, 2025). Using Computational Grounded Theory to anchor a 3-category coding scheme, the team pairs human close reading with 20 hand-coded exemplars per category and an exploratory Hugging Face <code>DistilBERT-base-uncased</code> text-classification pipeline.
+                                </p>
+                                <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 28%;">Refined QDA Category</th>
+                                                <th style="width: 44%;">Operational Definition in Deck</th>
+                                                <th style="width: 28%;">Stage 3 Testing Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Auto-solutionism</strong></td>
+                                                <td>Framing inefficiency as the core problem, solvable via automation (often displacing human labor).</td>
+                                                <td rowspan="3">20 human-coded exemplars/category; dynamic exemplar selection (Liu &amp; Shi, 2025) vs. <code>DistilBERT-base-uncased</code> probability scoring (early pilot flagged as needing improvement).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Info-solutionism</strong></td>
+                                                <td>Belief that more data and better analytical pipelines independently produce better decisions and solutions.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Discovery</strong></td>
+                                                <td>Framing AI as inspiring imagination, unleashing creativity, and offering alternative perspectives.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="https://docs.google.com/presentation/d/e/2PACX-1vRoDfZoIuPK-S-YKgooublQOrQxO1R_CHLGuK8ISpwOUsfvyy61sj5Wo4aSh054IxXz9QaY3hyxlAyq/pub?start=false&loop=false&delayms=3000" target="_blank" rel="noopener noreferrer" class="btn-brutalist btn-brutalist-lime">Open R.I.S.E. AI 2025 Presentation &nearr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artifact 4: Cross-Ecosystem Bridge -->
+                    <article class="artifact-card-wide" id="artifact-bridge" data-tab-group="bridge">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="border-color: #137333; color: #137333;">Track D &bull; Related Ecosystems</span>
+                                <h3>Situating &ldquo;AI for Good&rdquo; Across Working Group Inquiry</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Connecting global SDG technosolutionism to parallel Working Group investigations of pluralist AI design, institutional accountability, and techno-pessimism.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Adjacent Ecosystems</span><span>Pluralist AI &bull; Unaccountable AI &bull; Techno-Pessimism</span></li>
+                                <li><span class="meta-label">Normative Anchors</span><span>Vallor (2016) &bull; Crawford (2021) &bull; Eisikovits &amp; Feldman (2022)</span></li>
+                                <li><span class="meta-label">Status</span><span>Active Cross-Project Bridge</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Critiques of UN <em>AI for Good</em> converge with the broader agenda of the Technology and Society Working Group: how do we preserve civic judgment (<em>phronesis</em>), democratic plurality, and human meaning against optimization-first defaults? Explore our companion ecosystems extending these questions into civic infrastructure and democratic theory.
+                                </p>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="ecosystem_pluralist_ai.html" class="btn-brutalist btn-brutalist-lime">Pluralist AI Ecosystem &rarr;</a>
+                                <a href="ecosystem_unaccountable_ai.html" class="btn-brutalist btn-brutalist-outline">Unaccountable AI Ecosystem &rarr;</a>
+                                <a href="ecosystem_techno_pessimism.html" class="btn-brutalist btn-brutalist-outline">Techno-Pessimism Ecosystem &rarr;</a>
+                                <a href="projects.html" class="btn-brutalist btn-brutalist-outline">&larr; T&amp;S Working Group</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- GUIDE-LLM Transparency Checklist -->
+            <section id="guide-llm-transparency" style="background: var(--surface-color); border: 2px solid var(--border-color); padding: 2.5rem; margin-bottom: 5rem; box-shadow: var(--shadow-ambient);">
+                <div class="ecosystem-section-title" style="margin-bottom: 1rem;">
+                    <span>GUIDE-LLM AI Transparency Checklist</span>
+                    <span class="sub">Nature Human Behaviour (Feuerriegel et al., 2026)</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    In compliance with the Technology and Society Working Group AI Transparency Protocol (Feuerriegel et al., 2026, <em>Nature Human Behaviour</em>, DOI: <a href="https://doi.org/10.1038/s41562-026-02492-7" target="_blank" rel="noopener noreferrer">10.1038/s41562-026-02492-7</a>), this disclosure strictly separates agentic web portal authoring from the NLP and transformer models documented in the manuscript and conference presentations.
+                </p>
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">GUIDE-LLM Item</th>
+                            <th style="width: 38%;">Verified Specification</th>
+                            <th style="width: 38%;">Scope &amp; Verification Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A.1&ndash;A.2 &bull; Scope &amp; AI Roles</strong></td>
+                            <td>
+                                <strong>Role 1 (Agentic Web Authoring):</strong> Google Antigravity IDE Agent under PI Dr. Jose Marichal supervision.<br>
+                                <strong>Role 2 (Empirical NLP / Research):</strong> Transformer topic modeling &amp; classification in the study.
+                            </td>
+                            <td>Role 1 limited to HTML portal scaffolding and faithful synthesis of verified Doc/Slides content. Role 2 reflects only methods documented in the working paper and R.I.S.E. AI deck; no synthetic data or fabricated scores added.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B.1&ndash;B.2 &bull; Models &amp; Parameters</strong></td>
+                            <td>
+                                <code>all-MiniLM-L6-v2</code> (via <code>BERTopic</code>: <code>nr_topics</code> = 100, 70, 50; <code>min_cluster_size</code> = 5, 10, 20; <code>min_samples</code> = 5, 15, 25);<br>
+                                <code>DistilBERT-base-uncased</code> (Hugging Face <code>text-classification</code>).
+                            </td>
+                            <td>Encoder-only transformer architectures; generative LLM decoding settings (<code>temperature</code>, <code>top_p</code>) are <code>N/A</code> for BERTopic/DistilBERT. Model IDs/parameters for exploratory few-shot LLM prompting discussed in R.I.S.E. AI slides: <em>Not specified in manuscript/slides</em>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C.1&ndash;C.2 &bull; Prompts &amp; Exemplars</strong></td>
+                            <td>20 hand-coded human exemplars per category (<em>Auto-solutionism</em>, <em>Info-solutionism</em>, <em>Discovery</em>) reported in R.I.S.E. AI 2025 slides.</td>
+                            <td>Verbatim few-shot prompt templates and underlying Python notebook/scripts are not hosted in this repository (<em>Not specified in published Doc/Slides</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D.1&ndash;D.2 &bull; Data &amp; Preprocessing</strong></td>
+                            <td><strong>N = 417</strong> UN ITU <em>AI for Good</em> YouTube presentation transcripts (July 5, 2021 &ndash; April 14, 2024) via YouTube API + <code>youtube-transcript-api</code>.</td>
+                            <td>Cleaned by stripping low-value domain terms (e.g., <code>AI</code>, <code>machine learning</code>, <code>UN</code>), researcher names/locations, and non-verbal YouTube transcript tags (music, applause).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>E.1&ndash;E.2 &bull; Human Validation</strong></td>
+                            <td>Three-researcher independent qualitative close reading (Marichal, Goehner, Haug) anchored in Glaser &amp; Strauss (1967) &amp; Nelson (2020) CGT.</td>
+                            <td>Human-in-the-loop design explicitly safeguards against QDA &ldquo;epistemic collapse&rdquo; (Nguyen &amp; Welch, 2025). R.I.S.E. AI slides candidly report preliminary <code>DistilBERT</code> classification performance as needing refinement.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>F.1&ndash;F.2 &bull; Privacy &amp; Access</strong></td>
+                            <td>Publicly broadcast UN <em>AI for Good</em> YouTube videos only; zero private human-subjects PII.</td>
+                            <td>Working paper and both conference slide decks are publicly accessible via published Google Docs/Slides links above.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>G.1 &bull; Competing Interests</strong></td>
+                            <td>Zero competing financial interests disclosed.</td>
+                            <td>Website layout &amp; transparency table authored with Google Antigravity / Google Gemini assistance under PI approval.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jose Marichal. Technology and Society Working Group &bull; California Lutheran University.</p>
+            <p class="gemini-attribution">This page was created with the help of Google Gemini.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterEcoTab(group, btn) {
+            document.querySelectorAll('.eco-tab-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            document.querySelectorAll('.artifact-card-wide').forEach(function (card) {
+                if (group === 'all' || card.getAttribute('data-tab-group') === group) {
+                    card.style.display = 'grid';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
