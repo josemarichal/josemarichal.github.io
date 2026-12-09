@@ -392,7 +392,7 @@
             <section class="ecosystem-hero">
                 <div class="ecosystem-badge-bar">
                     <span class="track-tag track-tag-main">Research Ecosystem</span>
-                    <span class="track-tag track-tag-lime">3 Core Artifacts</span>
+                    <span class="track-tag track-tag-lime">4 Core Artifacts</span>
                     <span class="track-tag">UN SDGs &amp; Critical AI</span>
                     <span class="track-tag">Computational Grounded Theory</span>
                 </div>
@@ -430,10 +430,10 @@
                         <span class="flow-arrow-text">Notre Dame &bull; Oct 2025</span>
                     </div>
                     <div class="flow-node track-civic">
-                        <div class="flow-node-num">TRACK D // ECOSYSTEM BRIDGE</div>
-                        <h4>Phronesis &amp; Apocaloptimism</h4>
-                        <p>Connects Crawford&rsquo;s <em>metabolic technology</em>, Eisikovits &amp; Feldman&rsquo;s civic <em>phronesis</em>, and Vallor&rsquo;s virtue ethics to adjacent Working Group portals.</p>
-                        <span class="flow-arrow-text">Cross-Project Synthesis</span>
+                        <div class="flow-node-num">TRACK D // INTERACTIVE NETWORK</div>
+                        <h4>SDG Network &amp; Catalog (N=408)</h4>
+                        <p>Links <code>qwen2.5:7b</code> SDG classifications and 25,539 aligned idea units into an interactive 17-SDG tile grid, co-occurrence graph, and Frames &harr; SDGs map.</p>
+                        <span class="flow-arrow-text">Live Network Portal</span>
                     </div>
                 </div>
             </section>
@@ -446,7 +446,8 @@
                 </div>
 
                 <div class="eco-tab-bar" role="tablist" aria-label="Ecosystem Artifact Tabs">
-                    <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Tracks (4)</button>
+                    <button type="button" class="eco-tab-btn active" onclick="filterEcoTab('all', this)">All Tracks (5)</button>
+                    <button type="button" class="eco-tab-btn" onclick="filterEcoTab('network', this)">SDG Network &amp; Catalog</button>
                     <button type="button" class="eco-tab-btn" onclick="filterEcoTab('paper', this)">Working Paper</button>
                     <button type="button" class="eco-tab-btn" onclick="filterEcoTab('wpsa', this)">WPSA 2025 Slides</button>
                     <button type="button" class="eco-tab-btn" onclick="filterEcoTab('rise', this)">R.I.S.E. AI 2025 Slides</button>
@@ -454,6 +455,80 @@
                 </div>
 
                 <div class="artifacts-container">
+                    <!-- Artifact 0: Interactive SDG Network & Video Catalog -->
+                    <article class="artifact-card-wide" id="artifact-network" data-tab-group="network" style="border-left: 6px solid var(--accent-lime);">
+                        <div class="artifact-aside">
+                            <div>
+                                <span class="artifact-type-badge" style="background: var(--accent-lime); color: #0a0a0a;">Track D &bull; Interactive Data Portal</span>
+                                <h3>UN <em>AI for Good</em> SDG Network &amp; Video Catalog (N=408)</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                    Synchronized 17-SDG tile grid, SDG co-occurrence network, and Discourse Frames &harr; SDGs bipartite map linking 408 videos to 5,255 aligned substantive transcript quotes.
+                                </p>
+                            </div>
+                            <ul class="artifact-meta-list">
+                                <li><span class="meta-label">Alignment Rate</span><span>25,539 / 28,204 total units (90.55%) &bull; 5,255 / 5,564 substantive (94.45%)</span></li>
+                                <li><span class="meta-label">Local Classifier</span><span>Ollama <code>qwen2.5:7b</code> (<code>temp=0.0</code> SDGs; <code>temp=0.01</code> idea units)</span></li>
+                                <li><span class="meta-label">Validation Sheet</span><span>Stratified 50-video human audit CSV ready for coder review</span></li>
+                            </ul>
+                        </div>
+                        <div class="artifact-main">
+                            <div>
+                                <p class="artifact-lead">
+                                    Operationalizing Option <strong>M1 + 3A</strong> across 408 UN <em>AI for Good</em> presentations (383 with transcripts, 2021&ndash;2024), this interactive portal empirically confirms both sectoral skew and meta-AI dominance: <strong>201 of 408 primary videos (49.3%)</strong> fall under <em>Cross-Cutting / Meta-AI</em> rather than a specific SDG, while top sectoral goals diverge sharply in their share of substantive coded quotes (<strong>Metric 3A</strong>):
+                                </p>
+                                <div class="interactive-embed-box" style="padding: 0.75rem;">
+                                    <table class="data-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Goal / Category</th>
+                                                <th>Videos (Pri / Tot)</th>
+                                                <th>Aligned Substantive Units</th>
+                                                <th>3A Rhetoric Mix (Info / Auto / Idea)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Cross-Cutting / Meta-AI</strong></td>
+                                                <td>201 / 201</td>
+                                                <td>2,226</td>
+                                                <td>35.5% Info &bull; 31.8% Auto &bull; 32.7% Idea gen</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>SDG 13: Climate Action</strong></td>
+                                                <td>51 / 92</td>
+                                                <td>579</td>
+                                                <td><strong>50.3% Info</strong> &bull; 29.4% Auto &bull; 20.4% Idea gen</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>SDG 3: Good Health</strong></td>
+                                                <td>45 / 49</td>
+                                                <td>849</td>
+                                                <td>42.6% Info &bull; 40.8% Auto &bull; 16.6% Idea gen</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>SDG 7: Clean Energy</strong></td>
+                                                <td>17 / 58</td>
+                                                <td>215</td>
+                                                <td>39.5% Info &bull; <strong>46.0% Auto</strong> &bull; 14.4% Idea gen</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>SDG 8: Decent Work</strong></td>
+                                                <td>14 / 19</td>
+                                                <td>221</td>
+                                                <td>20.8% Info &bull; <strong>48.0% Auto</strong> &bull; 31.2% Idea gen</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="artifact-actions">
+                                <a href="ai_for_good_network_catalog.html" class="btn-brutalist btn-brutalist-lime">Open SDG Network &amp; Video Catalog &rarr;</a>
+                                <a href="projects/ai_for_good/data/aiforgood_sdg_catalog_n408.csv" class="btn-brutalist btn-brutalist-outline" download>Catalog CSV (N=408) &darr;</a>
+                                <a href="projects/ai_for_good/data/aiforgood_validation_sample_50.csv" class="btn-brutalist btn-brutalist-outline" download>Validation CSV (N=50) &darr;</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- Artifact 1: AI for Good Working Paper -->
                     <article class="artifact-card-wide" id="artifact-paper" data-tab-group="paper">
                         <div class="artifact-aside">
@@ -660,9 +735,10 @@
                             <td><strong>B.1&ndash;B.2 &bull; Models &amp; Parameters</strong></td>
                             <td>
                                 <code>all-MiniLM-L6-v2</code> (via <code>BERTopic</code>: <code>nr_topics</code> = 100, 70, 50; <code>min_cluster_size</code> = 5, 10, 20; <code>min_samples</code> = 5, 15, 25);<br>
-                                <code>DistilBERT-base-uncased</code> (Hugging Face <code>text-classification</code>).
+                                <code>DistilBERT-base-uncased</code> (Hugging Face <code>text-classification</code>);<br>
+                                <strong>Network Portal:</strong> Local Ollama <code>qwen2.5:7b</code> (<code>temp=0.01</code> idea units; <code>temp=0.0</code>, <code>num_predict=300</code> SDGs).
                             </td>
-                            <td>Encoder-only transformer architectures; generative LLM decoding settings (<code>temperature</code>, <code>top_p</code>) are <code>N/A</code> for BERTopic/DistilBERT. Model IDs/parameters for exploratory few-shot LLM prompting discussed in R.I.S.E. AI slides: <em>Not specified in manuscript/slides</em>.</td>
+                            <td>Full item-by-item disclosure for the <code>N=408</code> SDG &amp; quote-alignment pipeline (90.55% total / 94.45% substantive alignment; confidence: 387 high, 20 medium, 1 low) is published in <a href="ai_for_good_network_catalog.html#guide-llm-transparency">SDG Network &amp; Video Catalog</a>.</td>
                         </tr>
                         <tr>
                             <td><strong>C.1&ndash;C.2 &bull; Prompts &amp; Exemplars</strong></td>
