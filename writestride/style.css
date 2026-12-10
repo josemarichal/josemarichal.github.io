@@ -57,6 +57,21 @@ html, body {
     gap: 0.75rem;
 }
 
+.brand-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.brand-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1.5px solid var(--lime);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
 .brand-title {
     font-weight: 800;
     font-size: 1.15rem;
