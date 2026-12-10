@@ -7,18 +7,18 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0b0f14">
-    <title>WriteStride RLVR — Book Manuscript Sprint</title>
+    <title>WriteStride RLVR — Machine Liberalism Sprint</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <meta property="og:title" content="WriteStride RLVR — Book Manuscript Sprint">
+    <meta property="og:title" content="WriteStride RLVR — Machine Liberalism Sprint">
     <meta property="og:description" content="Daily binary RLVR writing verifier and Mountain Ascent tracker for finishing your book manuscript by January 31.">
     <meta property="og:image" content="https://josemarichal.github.io/writestride/icon-512.png">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -48,6 +48,15 @@
                 <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">&rarr;</button>
             </div>
 
+            <!-- Book Habit Lens (Daily Pragmatist / Citizen-Habit Anchor) -->
+            <section class="lens-banner" id="bookLensCard">
+                <div class="lens-top">
+                    <span class="lens-tag" id="lensTag">Book Habit Lens</span>
+                    <button type="button" class="lens-btn" id="nextLensBtn">Next Lens &#8635;</button>
+                </div>
+                <div class="lens-text" id="lensText"></div>
+            </section>
+
             <!-- 4 Core Binary Verifiers -->
             <section class="card">
                 <div class="card-header-row">
@@ -76,6 +85,12 @@
                 </div>
                 <div class="rolling-mini" id="rollingMiniSummary">
                     7-Day Pace: <strong>--</strong> &bull; Log your end-of-session manuscript word count.
+                </div>
+
+                <div class="pillar-row" id="pillarSelector" aria-label="Optional Active Manuscript Part">
+                    <button type="button" class="pillar-btn" data-pillar="Part I">Part I: Public Reason</button>
+                    <button type="button" class="pillar-btn" data-pillar="Part II">Part II: Habit &amp; Nudge</button>
+                    <button type="button" class="pillar-btn" data-pillar="Part III">Part III: Machine Lib.</button>
                 </div>
 
                 <div class="guardrail-row">
@@ -174,27 +189,41 @@
             <section class="card">
                 <div class="card-header-row">
                     <h2>Failure Trace Diagnostics</h2>
-                    <span class="mono-hint">TOP ENVIRONMENT BUGS</span>
+                    <span class="mono-hint">S-FRAME VS. I-FRAME</span>
                 </div>
-                <p class="helper-note">Ranked root causes across failed (<code>0</code>) writing unit tests. Fix the #1 recurring distraction or bottleneck first.</p>
+                <p class="helper-note">Ranked root causes across failed (<code>0</code>) writing unit tests. Stop blaming <code>i-frame</code> willpower&mdash;diagnose and fix the #1 structural bug.</p>
                 <div id="traceBreakdownList" class="trace-breakdown">
                     <!-- Rendered dynamically -->
+                </div>
+                <div class="pillar-summary-strip" id="pillarSummaryStrip">
+                    <span>Sessions Tagged:</span>
+                    <span>Part I: 0</span>
+                    <span>Part II: 0</span>
+                    <span>Part III: 0</span>
                 </div>
             </section>
 
             <section class="card">
                 <div class="card-header-row">
                     <h2>Active Writing Policy Patches</h2>
-                    <span class="mono-hint">SUNDAY UPDATE</span>
+                    <span class="mono-hint">DEWEYAN S-FRAME UPDATE</span>
                 </div>
-                <p class="helper-note">Concrete environmental rules deployed to prevent future <code>0</code>s (e.g., <em>&ldquo;Drop [TK] instead of checking citations mid-draft&rdquo;</em>).</p>
+                <p class="helper-note">Concrete structural (<code>s-frame</code>) rules deployed to protect reflective authorship (e.g., <em>&ldquo;Drop [TK] instead of checking citations mid-draft&rdquo;</em>).</p>
                 <div class="patch-input-row">
-                    <input type="text" id="newPatchInput" placeholder="Add a concrete writing environment patch...">
+                    <input type="text" id="newPatchInput" placeholder="Add a concrete structural (s-frame) environment patch...">
                     <button type="button" class="btn-primary" id="addPatchBtn">Add</button>
                 </div>
                 <ul class="patch-list" id="policyPatchList">
                     <!-- Rendered dynamically -->
                 </ul>
+            </section>
+
+            <section class="card">
+                <details class="lens-drawer">
+                    <summary>Book Framing Matrix: 6 Citizen-Habit Traditions</summary>
+                    <p class="helper-note" style="margin-top:0.5rem; margin-bottom:0.25rem;">Reference map from <em>Liberalism and Citizen Habits</em> anchoring <em>Machine Liberalism</em>.</p>
+                    <div class="matrix-list" id="bookMatrixList"></div>
+                </details>
             </section>
         </main>
 
@@ -295,7 +324,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
 </body>
 
 </html>

@@ -3,14 +3,76 @@
     const STORAGE_KEY = "writestride_rlvr_v1";
 
     const FAILURE_TAGS = [
+        "Algorithmic Capture (Feeds/Phone)",
+        "Email / Bureaucratic Creep",
         "Research Rabbit Hole",
-        "Email / Admin Creep",
         "Perfectionism / Line-Editing",
         "Teaching / Grading Overload",
-        "Cold-Start Blank Page",
-        "Phone / Social Media Pull",
+        "Missing Context Cue (Cold Start)",
         "Poor Sleep (<7h) / Fatigue",
         "Unclear Section Outline"
+    ];
+
+    const BOOK_LENSES = [
+        {
+            tag: "Dewey (1922) • Intelligent Habit",
+            text: "Habit is not blind routine; it is adaptive conduct embedded in formative environments. Redesign the desk, not willpower."
+        },
+        {
+            tag: "Chater & Loewenstein (2022) • s-Frame vs. i-Frame",
+            text: "Individual willpower nudges (i-frame) fade fast. Use the Policy tab for structural environment fixes (s-frame)."
+        },
+        {
+            tag: "Frey (1997) • Avoiding Crowding Out",
+            text: "Constitutions for knaves crowd out intrinsic virtue. Treat binary unit tests as self-authored scaffolding—not surveillance."
+        },
+        {
+            tag: "Chun (2016) & Williams (2018) • Attention Defense",
+            text: "Every notification is proprietary habit capture competing against reflective authorship. Defend higher-order attention."
+        },
+        {
+            tag: "Gardner & Rebar (2016) / Wood • Context Cues",
+            text: "Habits fire from stable context cues, not heroics. Your Hemingway runway sentence is tomorrow's cue."
+        },
+        {
+            tag: "Pedwell (2021) • Revolutionary Routines",
+            text: "Transformation happens at the infrastructural level of minor, repeated everyday routines—750 words at a time."
+        },
+        {
+            tag: "Anderson (2016) • Bleak Liberalism",
+            text: "Writing a book under deadline isn't triumphalism—it's a sober, lived ethical habit sustained between skepticism and hope."
+        },
+        {
+            tag: "Allen (2004) & Stitzlein (2014) • Inquiry as Practice",
+            text: "Civic and scholarly dispositions grow through daily associative practice—touching the manuscript even on hard days."
+        }
+    ];
+
+    const BOOK_MATRIX = [
+        {
+            title: "1. Liberal Virtues & Political Liberalism (Galston, Macedo, Rawls)",
+            detail: "Habit = moral/epistemic dispositions for public reasonableness. Mechanism: civic associations & education. Vulnerability: neutrality vs. formative necessity."
+        },
+        {
+            title: "2. Post-Liberal & Communitarian Critiques (Tocqueville, Deneen, Sandel)",
+            detail: "Habit = embodied 'habits of the heart' in moral communities. Vulnerability: privatized market individualism & administrative 'democratic despotism.'"
+        },
+        {
+            title: "3. Deweyan Pragmatism (Dewey, Stitzlein, Ansell, Pedwell)",
+            detail: "Habit = intelligent, plastic, socially transacted conduct linking impulse and inquiry—never inert routine. Change happens by redesigning environments."
+        },
+        {
+            title: "4. Empirical Political Behavior & Psychology (Green & Shachar, Wood, Palmer & Toff)",
+            detail: "Habit = context-cued automaticity ('consuetude') strengthened in stable cues; breaks when environmental cues shift."
+        },
+        {
+            title: "5. Behavioral Choice Architecture (Sunstein, Sugden, Chater & Loewenstein)",
+            detail: "Habit = System-1 defaults steered via nudges. Critique: i-frame nudging delivers modest gains while diverting reform away from structural s-frame solutions."
+        },
+        {
+            title: "6. Governmentality & Algorithmic Capture (Foucault, Rose, Chun, Susser et al.)",
+            detail: "Habit = micro-governed attentional routines captured for machine legibility inside recommender feeds & AI personalization (Machine Liberalism)."
+        }
     ];
 
     function todayISO() {
@@ -65,10 +127,16 @@
             .replace(/"/g, "&quot;");
     }
 
+    function dayOfYearIndex() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        return Math.floor((now - start) / 86400000);
+    }
+
     function defaultState() {
         return {
             config: {
-                projectTitle: "Book Manuscript",
+                projectTitle: "Machine Liberalism",
                 startDate: todayISO(),
                 deadlineDate: defaultDeadlineISO(),
                 startWords: 20000,
@@ -89,6 +157,7 @@
 
     let state = loadState();
     let activeDate = todayISO();
+    let lensIndex = dayOfYearIndex() % BOOK_LENSES.length;
     let mountainImg = new Image();
     mountainImg.src = "mountain_bg.jpg";
     let confetti = [];
@@ -120,10 +189,13 @@
             state.days[iso] = {
                 tests: { block: null, words: null, noedit: null, runway: null },
                 words: null,
+                pillar: null,
                 guards: { prose: false, researchSep: false, noPhone: false, backup: false },
                 traces: [],
                 note: ""
             };
+        } else if (typeof state.days[iso].pillar === "undefined") {
+            state.days[iso].pillar = null;
         }
         return state.days[iso];
     }
@@ -246,6 +318,10 @@
     }
 
     function renderToday() {
+        const lens = BOOK_LENSES[lensIndex % BOOK_LENSES.length];
+        document.getElementById("lensTag").textContent = lens.tag;
+        document.getElementById("lensText").textContent = `"${lens.text}"`;
+
         const day = getDay(activeDate);
         document.getElementById("activeDateLabel").textContent = formatDateHuman(activeDate);
 
@@ -334,6 +410,11 @@
                 `Needed Pace: <strong>${pace.neededPace.toLocaleString()} words/day</strong>`;
         }
 
+        // Pillar selector pills
+        document.querySelectorAll("#pillarSelector .pillar-btn").forEach((btn) => {
+            btn.classList.toggle("active", day.pillar === btn.dataset.pillar);
+        });
+
         // Failure Tags
         const tagGrid = document.getElementById("failureTagGrid");
         tagGrid.innerHTML = FAILURE_TAGS.map((tag) => {
@@ -363,9 +444,9 @@
         const dlLabel = formatDeadlineShort(state.config.deadlineDate);
         return [
             { x: 0.15, y: 0.85, label: "BASE" },
-            { x: 0.85, y: 0.65, label: "DRAFT" },
-            { x: 0.45, y: 0.50, label: "MIDPOINT" },
-            { x: 0.80, y: 0.35, label: "REVISION" },
+            { x: 0.85, y: 0.65, label: "PART I" },
+            { x: 0.45, y: 0.50, label: "PART II" },
+            { x: 0.80, y: 0.35, label: "PART III" },
             { x: 0.35, y: 0.15, label: dlLabel }
         ];
     }
@@ -539,9 +620,9 @@
 
         const campName =
             score >= c4 ? `${formatDeadlineShort(cfg.deadlineDate)} SUMMIT` :
-            score >= c3 ? `REVISION (${c3}+)` :
-            score >= c2 ? `MIDPOINT (${c2}+)` :
-            score >= c1 ? `DRAFT (${c1}+)` : "BASE CAMP";
+            score >= c3 ? `PART III (${c3}+)` :
+            score >= c2 ? `PART II (${c2}+)` :
+            score >= c1 ? `PART I (${c1}+)` : "BASE CAMP";
 
         const nextTarget = meta.camps.find((c) => score < c);
         const nextCamp = nextTarget ? `${nextTarget - score} pts` : "DONE";
@@ -676,6 +757,26 @@
                 renderPolicy();
             });
         });
+
+        // Pillar session counts
+        const pillarCounts = { "Part I": 0, "Part II": 0, "Part III": 0 };
+        Object.values(state.days).forEach((d) => {
+            if (d.pillar && pillarCounts[d.pillar] !== undefined) pillarCounts[d.pillar]++;
+        });
+        document.getElementById("pillarSummaryStrip").innerHTML = `
+            <span>Sessions Tagged:</span>
+            <span>Part I: <strong>${pillarCounts["Part I"]}</strong></span>
+            <span>Part II: <strong>${pillarCounts["Part II"]}</strong></span>
+            <span>Part III: <strong>${pillarCounts["Part III"]}</strong></span>
+        `;
+
+        // Book Framing Matrix
+        document.getElementById("bookMatrixList").innerHTML = BOOK_MATRIX.map((m) => `
+            <div class="matrix-item">
+                <strong>${escapeHtml(m.title)}</strong>
+                <div>${escapeHtml(m.detail)}</div>
+            </div>
+        `).join("");
     }
 
     // --- RENDER: SPRINT SCOREBOARD & SETTINGS ---
@@ -751,6 +852,21 @@
         renderAll();
     });
 
+    document.getElementById("nextLensBtn").addEventListener("click", () => {
+        lensIndex = (lensIndex + 1) % BOOK_LENSES.length;
+        renderToday();
+    });
+
+    document.querySelectorAll("#pillarSelector .pillar-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const day = getDay(activeDate);
+            day.pillar = day.pillar === btn.dataset.pillar ? null : btn.dataset.pillar;
+            saveState();
+            renderToday();
+            renderPolicy();
+        });
+    });
+
     document.getElementById("saveWordsBtn").addEventListener("click", () => {
         const val = parseInt(document.getElementById("manuscriptWordsInput").value, 10);
         const day = getDay(activeDate);
@@ -796,7 +912,7 @@
         const startDate = document.getElementById("cfgStartDate").value || todayISO();
         const deadlineDate = document.getElementById("cfgDeadlineDate").value || defaultDeadlineISO();
         state.config = {
-            projectTitle: document.getElementById("cfgProjectTitle").value.trim() || "Book Manuscript",
+            projectTitle: document.getElementById("cfgProjectTitle").value.trim() || "Machine Liberalism",
             startDate,
             deadlineDate: deadlineDate >= startDate ? deadlineDate : addDaysISO(startDate, 30),
             startWords: parseInt(document.getElementById("cfgStartWords").value, 10) || 0,

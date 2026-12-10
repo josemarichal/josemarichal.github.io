@@ -680,3 +680,128 @@ input[type="date"] {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+/* Book Habit Lens & Machine Liberalism Framing */
+.lens-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.lens-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.lens-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.lens-btn {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.lens-btn:hover {
+    color: var(--lime);
+    border-color: var(--lime);
+}
+
+.lens-text {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.42;
+}
+
+.pillar-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+}
+
+.pillar-btn {
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.48rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pillar-btn.active {
+    background: var(--lime-dim);
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+.pillar-summary-strip {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+}
+
+.lens-drawer {
+    margin-top: 0.35rem;
+}
+
+.lens-drawer summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--lime);
+}
+
+.matrix-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+}
+
+.matrix-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.matrix-item strong {
+    color: var(--text);
+    display: block;
+    margin-bottom: 0.15rem;
+}
