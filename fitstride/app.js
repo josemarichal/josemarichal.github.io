@@ -268,8 +268,8 @@
             },
             {
                 key: "nopain",
-                title: "3. Joint-Respect / Zero-Pain Lock",
-                rule: "Finished with zero sharp joint pain (1–2 RIR; scaled back at any twinge)"
+                title: "3. Dead Hangs & Alexander Reset",
+                rule: "Completed dead hangs (≥ 60s total) or Alexander Technique alignment (constructive rest / neck-spine release)"
             },
             {
                 key: "sleepfuel",
@@ -594,7 +594,7 @@
                     `<strong>GREEN LIGHT TO PROGRESS:</strong> Pass rate is ${stats.rate}% and 7-day Readiness is strong (${latest.rolling.toFixed(1)} / 5). Safe to nudge one lever (+1% incline, +5 min rowing, or +2.5&ndash;5 lbs).`;
             } else {
                 calBox.innerHTML =
-                    `<strong>STEADY &amp; SUSTAINABLE:</strong> Pass rate is ${stats.rate}% with 7-day Readiness at ${latest.rolling.toFixed(1)} / 5. Keep honoring Mobility, RIR, and your C1 sleep fuel cutoff.`;
+                    `<strong>STEADY &amp; SUSTAINABLE:</strong> Pass rate is ${stats.rate}% with 7-day Readiness at ${latest.rolling.toFixed(1)} / 5. Keep honoring Mobility, Dead Hangs/Alexander reset, and your C1 sleep fuel cutoff.`;
             }
         } else {
             calBox.textContent = "Keep logging! After 3+ readiness ratings and 8+ binary tests, RLVR diagnoses overreaching vs. safe progression.";
