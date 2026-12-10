@@ -54,7 +54,7 @@
                     <h2>Daily Writing Unit Test Suite</h2>
                     <span class="mono-hint">BINARY 1 / 0 &bull; NO PARTIAL CREDIT</span>
                 </div>
-                <p class="helper-note">Check your manuscript word count and session timer, then verify strictly. Almost finishing a block is a <strong>0</strong>.</p>
+                <p class="helper-note">Verify each binary test strictly&mdash;any <strong>0</strong> is a signal to tag the friction below and troubleshoot your environment.</p>
 
                 <div class="verifier-list" id="verifierList">
                     <!-- Rendered dynamically from app.js -->
@@ -89,7 +89,7 @@
                     </label>
                     <label class="guard-chip">
                         <input type="checkbox" id="guardNoPhone">
-                        <span>Phone / Email Off in Block</span>
+                        <span>Draft-First [TK] Rule Used</span>
                     </label>
                     <label class="guard-chip">
                         <input type="checkbox" id="guardBackup">
@@ -242,12 +242,12 @@
                         <input type="number" step="50" id="cfgDailyWords">
                     </div>
                     <div class="input-group">
-                        <label for="cfgBlockMinutes">Writing Block Floor (min)</label>
-                        <input type="number" step="15" id="cfgBlockMinutes">
+                        <label for="cfgTouchMinutes">Touch Floor (min)</label>
+                        <input type="number" step="5" id="cfgTouchMinutes" placeholder="15">
                     </div>
                     <div class="input-group" style="grid-column: 1 / -1;">
-                        <label for="cfgBlockCutoff">Protected Block Complete-Before Time</label>
-                        <input type="text" id="cfgBlockCutoff" placeholder="12:00 PM">
+                        <label for="cfgTouchWords">Touch Floor Alt (words)</label>
+                        <input type="number" step="50" id="cfgTouchWords" placeholder="200">
                     </div>
                 </div>
                 <button type="button" class="btn-primary full-width" id="saveSettingsBtn" style="margin-top: 1rem;">Save Calibration</button>
@@ -295,7 +295,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=1"></script>
+    <script src="app.js?v=2"></script>
 </body>
 
 </html>

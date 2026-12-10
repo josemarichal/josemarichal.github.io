@@ -74,14 +74,14 @@
                 startWords: 20000,
                 targetWords: 65000,
                 dailyWords: 750,
-                blockMinutes: 90,
-                blockCutoff: "12:00 PM"
+                touchMinutes: 15,
+                touchWords: 200
             },
             days: {},
             patches: [
                 { id: "p1", text: "Drop a [TK] placeholder instead of opening a browser tab to check a citation." },
-                { id: "p2", text: "Write the first 2 sentences of tomorrow's paragraph before closing the doc (Hemingway bridge)." },
-                { id: "p3", text: "Leave phone in another room until the morning writing block passes 1." }
+                { id: "p2", text: "Write 1-2 starter sentences for tomorrow's paragraph before closing the doc (Hemingway bridge)." },
+                { id: "p3", text: "On busy teaching days, run a 15-minute phone-away timer just to clear Touch the Manuscript (1)." }
             ],
             lastCelebratedCamp: 0
         };
@@ -260,23 +260,23 @@
         const defs = [
             {
                 key: "block",
-                title: "1. Protected Writing Block",
-                rule: `≥ ${cfg.blockMinutes} min pure manuscript drafting finished before ${cfg.blockCutoff}`
+                title: "1. Touch the Manuscript",
+                rule: `Opened the doc & wrote ≥ ${cfg.touchMinutes} min (or ≥ ${Number(cfg.touchWords).toLocaleString()} words) anytime today`
             },
             {
                 key: "words",
                 title: "2. Net Words Floor",
-                rule: `≥ ${Number(cfg.dailyWords).toLocaleString()} net new or revised manuscript words shipped today`
+                rule: `Shipped ≥ ${Number(cfg.dailyWords).toLocaleString()} net new or revised manuscript words today`
             },
             {
                 key: "noedit",
-                title: "3. Draft-First Lock ([TK] Rule)",
-                rule: "Zero mid-draft line-editing or citation rabbit holes ([TK] tags used instead)"
+                title: "3. Advance 1 Outline Unit",
+                rule: "Moved 1 concrete subsection/argument forward (use [TK] to avoid editing/citation stalls)"
             },
             {
                 key: "runway",
                 title: "4. Tomorrow's Runway Set",
-                rule: "Wrote 2-sentence Hemingway bridge for tomorrow + saved manuscript backup"
+                rule: "Left 1–2 starter sentences for tomorrow (Hemingway bridge) + saved backup"
             }
         ];
 
@@ -619,7 +619,7 @@
         if (pace.series.length >= 3 && stats.logged >= 8) {
             if (stats.rate >= 85 && pace.rolling7Pace < pace.neededPace * 0.85) {
                 calBox.innerHTML =
-                    `<strong>CALIBRATION ALERT:</strong> Your daily pass rate is high (${stats.rate}%), but your 7-day rolling pace (${pace.rolling7Pace.toLocaleString()} words/day) trails the ${pace.neededPace.toLocaleString()} words/day needed for ${dlShort}. Raise your <strong>Daily Net Words Floor</strong> on the Sprint tab or tighten the Draft-First lock.`;
+                    `<strong>CALIBRATION ALERT:</strong> Your daily pass rate is high (${stats.rate}%), but your 7-day rolling pace (${pace.rolling7Pace.toLocaleString()} words/day) trails the ${pace.neededPace.toLocaleString()} words/day needed for ${dlShort}. Raise your <strong>Daily Net Words Floor</strong> on the Sprint tab or tighten your [TK] drafting discipline.`;
             } else if (stats.rate < 75) {
                 calBox.innerHTML =
                     `<strong>POLICY UPDATE NEEDED:</strong> Your daily writing pass rate is ${stats.rate}%. Don&rsquo;t raise your word quota yet&mdash;open the <strong>Policy</strong> tab and patch your #1 recurring failure trace first.`;
@@ -716,8 +716,8 @@
         document.getElementById("cfgStartWords").value = c.startWords;
         document.getElementById("cfgTargetWords").value = c.targetWords;
         document.getElementById("cfgDailyWords").value = c.dailyWords;
-        document.getElementById("cfgBlockMinutes").value = c.blockMinutes;
-        document.getElementById("cfgBlockCutoff").value = c.blockCutoff;
+        document.getElementById("cfgTouchMinutes").value = c.touchMinutes;
+        document.getElementById("cfgTouchWords").value = c.touchWords;
     }
 
     function renderAll() {
@@ -802,8 +802,8 @@
             startWords: parseInt(document.getElementById("cfgStartWords").value, 10) || 0,
             targetWords: parseInt(document.getElementById("cfgTargetWords").value, 10) || 65000,
             dailyWords: parseInt(document.getElementById("cfgDailyWords").value, 10) || 750,
-            blockMinutes: parseInt(document.getElementById("cfgBlockMinutes").value, 10) || 90,
-            blockCutoff: document.getElementById("cfgBlockCutoff").value.trim() || "12:00 PM"
+            touchMinutes: parseInt(document.getElementById("cfgTouchMinutes").value, 10) || 15,
+            touchWords: parseInt(document.getElementById("cfgTouchWords").value, 10) || 200
         };
         saveState();
         renderAll();
