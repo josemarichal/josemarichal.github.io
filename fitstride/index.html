@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a1411">
+    <title>FitStride RLVR — 30-Day Longevity Sprint</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta property="og:title" content="FitStride RLVR — 30-Day Longevity Sprint">
+    <meta property="og:description" content="Injury-safe binary RLVR verifier and Mountain Ascent companion for mobility, strength, endurance, and sleep recovery.">
+    <meta property="og:image" content="https://josemarichal.github.io/fitstride/icon-512.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Top Status Bar -->
+        <header class="app-header">
+            <div class="brand-row">
+                <div class="brand-left">
+                    <img src="icon-192.png" alt="FitStride Avatar" class="brand-avatar">
+                    <div>
+                        <div class="brand-title">FITSTRIDE <span class="badge-rlvr">RLVR</span></div>
+                        <div class="brand-sub" id="sprintSubtitle">Day 1 of 30 &bull; Longevity Verifier</div>
+                    </div>
+                </div>
+                <div class="summit-pill" id="headerScorePill">0 / 120</div>
+            </div>
+        </header>
+
+        <!-- TAB 1: TODAY (DAILY BINARY UNIT TESTS) -->
+        <main class="tab-view active" id="tab-today">
+            <div class="date-strip">
+                <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous day">&larr;</button>
+                <div class="date-center">
+                    <div class="date-label" id="activeDateLabel">Today</div>
+                    <div class="date-score-tag" id="dayScoreTag">0 / 4 VERIFIED</div>
+                </div>
+                <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">&rarr;</button>
+            </div>
+
+            <!-- 4 Core Binary Verifiers -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Daily Longevity Unit Tests</h2>
+                    <span class="mono-hint">BINARY 1 / 0 &bull; INJURY-SAFE</span>
+                </div>
+                <div class="mode-row" id="modeSelector" aria-label="Today Training Mode">
+                    <button type="button" class="mode-btn" data-mode="Strength">Strength</button>
+                    <button type="button" class="mode-btn" data-mode="Endurance">Endurance</button>
+                    <button type="button" class="mode-btn" data-mode="Rest">Rest</button>
+                    <button type="button" class="mode-btn" data-mode="Rehab">Rehab</button>
+                </div>
+                <div class="mode-hint-line" id="modeHintText">Suggested rotation: Strength &bull; Switch to Rehab anytime without losing points.</div>
+
+                <div class="verifier-list" id="verifierList">
+                    <!-- Rendered dynamically from app.js -->
+                </div>
+            </section>
+
+            <!-- Outer-Loop Joint Readiness & Endurance Volume -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Outer-Loop Readiness &amp; Guardrails</h2>
+                    <span class="mono-hint">ANTI-OVERUSE</span>
+                </div>
+
+                <span class="readiness-label">Joint Readiness &amp; Morning Energy (1 = Flared, 5 = Strong)</span>
+                <div class="readiness-row" id="readinessRow">
+                    <button type="button" class="readiness-btn" data-val="1">1<span class="r-sub">Flared</span></button>
+                    <button type="button" class="readiness-btn" data-val="2">2<span class="r-sub">Stiff</span></button>
+                    <button type="button" class="readiness-btn" data-val="3">3<span class="r-sub">Okay</span></button>
+                    <button type="button" class="readiness-btn" data-val="4">4<span class="r-sub">Good</span></button>
+                    <button type="button" class="readiness-btn" data-val="5">5<span class="r-sub">Strong</span></button>
+                </div>
+
+                <div class="weight-input-row">
+                    <div class="input-group">
+                        <label for="enduranceMinInput">Endurance Minutes (Incline / Stairs / Row)</label>
+                        <input type="number" step="5" inputmode="numeric" id="enduranceMinInput" placeholder="e.g. 30">
+                    </div>
+                    <button type="button" class="btn-primary" id="saveEnduranceBtn">Save</button>
+                </div>
+                <div class="rolling-mini" id="rollingMiniSummary">
+                    7-Day Readiness: <strong>--</strong> &bull; Log readiness (1&ndash;5) to protect joints before twinges escalate.
+                </div>
+
+                <div class="guardrail-row">
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardWarmup">
+                        <span>5-Min Joint Warm-Up Done</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardRir">
+                        <span>1&ndash;2 Reps in Reserve (RIR)</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardZone2">
+                        <span>Zone-2 Conversational Pace</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardCooldown">
+                        <span>Hydrated + Cooldown Done</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Failure Trace Logger -->
+            <section class="card" id="failureTraceCard">
+                <div class="card-header-row">
+                    <h2>Failure Trace (Environment / Load Bug)</h2>
+                    <span class="mono-hint">FOR SUNDAY POLICY UPDATE</span>
+                </div>
+                <p class="helper-note">If any test returned <strong>0</strong> or a joint flared, tag the cause&mdash;adjust load or timing instead of pushing through pain.</p>
+                <div class="tag-grid" id="failureTagGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="patch-input-row">
+                    <input type="text" id="dayNoteInput" placeholder="Optional note (e.g., swapped squats for sled/row, left knee quiet)...">
+                    <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 2: CLIMB (MOUNTAIN ASCENT + 7-DAY JOINT READINESS) -->
+        <main class="tab-view" id="tab-climb">
+            <section class="card mountain-card">
+                <div class="card-header-row">
+                    <h2>30-Day Longevity Ascent</h2>
+                    <span class="mono-hint" id="campBadge">BASE CAMP</span>
+                </div>
+                <div class="mountain-wrap">
+                    <canvas id="mountainCanvas" width="720" height="540"></canvas>
+                </div>
+                <div class="ascent-stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-lbl">RLVR POINTS</span>
+                        <span class="stat-val" id="climbPointsVal">0 / 120</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">PASS RATE</span>
+                        <span class="stat-val" id="climbRateVal">0%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">NEXT CAMP</span>
+                        <span class="stat-val" id="nextCampVal">30 pts</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>7-Day Rolling Joint Readiness</h2>
+                    <span class="mono-hint">OUTER-LOOP VERIFIER</span>
+                </div>
+                <div class="outer-loop-metrics" id="outerLoopMetrics">
+                    <div class="stat-box">
+                        <span class="stat-lbl">7-DAY READINESS</span>
+                        <span class="stat-val" id="rollingReadinessVal">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">7-DAY CARDIO</span>
+                        <span class="stat-val" id="enduranceWeekVal">0m</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">REST / REHAB</span>
+                        <span class="stat-val" id="rehabRestVal">0d</span>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <svg id="readinessChartSvg" viewBox="0 0 340 160" preserveAspectRatio="none"></svg>
+                </div>
+                <div class="calibration-box" id="calibrationBox">
+                    Log at least 3 readiness ratings and 8 binary tests to activate automatic overreaching vs. progression diagnostics.
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: POLICY (SUNDAY POLICY UPDATE) -->
+        <main class="tab-view" id="tab-policy">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Failure Trace Diagnostics</h2>
+                    <span class="mono-hint">TOP LOAD / HABIT BUGS</span>
+                </div>
+                <p class="helper-note">Ranked friction patterns across failed (<code>0</code>) unit tests. Patch the #1 trigger before adding volume.</p>
+                <div id="traceBreakdownList" class="trace-breakdown">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="mode-summary-strip" id="modeSummaryStrip">
+                    <span>S: 0</span>
+                    <span>E: 0</span>
+                    <span>Rest: 0</span>
+                    <span>Rehab: 0</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Active Longevity Policy Patches</h2>
+                    <span class="mono-hint">SUNDAY UPDATE</span>
+                </div>
+                <p class="helper-note">Concrete guardrails deployed to protect joints and sleep (e.g., <em>&ldquo;No stair climber the day after heavy Lower&rdquo;</em>).</p>
+                <div class="patch-input-row">
+                    <input type="text" id="newPatchInput" placeholder="Add a concrete training or recovery patch...">
+                    <button type="button" class="btn-primary" id="addPatchBtn">Add</button>
+                </div>
+                <ul class="patch-list" id="policyPatchList">
+                    <!-- Rendered dynamically -->
+                </ul>
+            </section>
+        </main>
+
+        <!-- TAB 4: 30-DAY SCOREBOARD & CALIBRATION -->
+        <main class="tab-view" id="tab-log">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>30-Day Longevity Scoreboard</h2>
+                    <span class="mono-hint">4 TESTS / DAY</span>
+                </div>
+                <p class="helper-note">Tap any day to jump to it. Modes: <code>S</code> Strength, <code>E</code> Endurance, <code>R</code> Rest, <code>H</code> Rehab.</p>
+                <div class="scoreboard-grid" id="scoreboardGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Sprint Calibration &amp; Cutoffs</h2>
+                    <span class="mono-hint">CONFIG</span>
+                </div>
+                <div class="settings-grid">
+                    <div class="input-group">
+                        <label for="cfgStartDate">Sprint Start Date</label>
+                        <input type="date" id="cfgStartDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgMobilityMin">Mobility Floor (min)</label>
+                        <input type="number" step="5" id="cfgMobilityMin" placeholder="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgSessionMin">Training Session (min)</label>
+                        <input type="number" step="5" id="cfgSessionMin" placeholder="30">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgWeeklyEndurance">Weekly Endurance Goal (min)</label>
+                        <input type="number" step="15" id="cfgWeeklyEndurance" placeholder="90">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgCaffeineCutoff">Caffeine Cutoff (C1)</label>
+                        <input type="text" id="cfgCaffeineCutoff" placeholder="2:00 PM">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgAlcoholCutoff">Alcohol Cutoff (3h Pre-Bed)</label>
+                        <input type="text" id="cfgAlcoholCutoff" placeholder="7:30 PM">
+                    </div>
+                </div>
+                <button type="button" class="btn-primary full-width" id="saveSettingsBtn" style="margin-top: 1rem;">Save Calibration</button>
+                <p class="health-disclaimer">Note: Built for sustainable training (Upper/Lower lifting every other day, Zone-2 incline/stairs/rowing, 1 rest day, and pain-free Rehab pivoting). Consult your physician regarding joint injuries or sleep alcohol limits.</p>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Data Backup (Local Storage)</h2>
+                    <span class="mono-hint">EXPORT / IMPORT</span>
+                </div>
+                <div class="backup-actions">
+                    <button type="button" class="btn-secondary" id="exportDataBtn">Export JSON</button>
+                    <label class="btn-secondary file-btn">
+                        Import JSON
+                        <input type="file" id="importDataInput" accept="application/json" hidden>
+                    </label>
+                    <button type="button" class="btn-danger" id="resetDataBtn">Reset Sprint</button>
+                </div>
+            </section>
+        </main>
+
+        <div class="gemini-attribution" role="contentinfo" style="width: 100%; text-align: center; padding: 1rem 1rem 1.25rem; margin-top: 0.75rem; font-family: system-ui, -apple-system, sans-serif; font-size: 0.78rem; color: inherit; opacity: 0.65; border-top: 1px solid rgba(128, 128, 128, 0.22); box-sizing: border-box;">This page was created with the help of Google Gemini.</div>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="App Navigation">
+            <button type="button" class="nav-tab active" data-tab="today">
+                <span class="nav-icon">&#10003;</span>
+                <span>Today</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="climb">
+                <span class="nav-icon">&#9968;</span>
+                <span>Climb</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="policy">
+                <span class="nav-icon">&#9881;</span>
+                <span>Policy</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="log">
+                <span class="nav-icon">&#9638;</span>
+                <span>30-Day</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=1"></script>
+</body>
+
+</html>

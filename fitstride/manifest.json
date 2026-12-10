@@ -1,0 +1,24 @@
+{
+  "name": "FitStride RLVR",
+  "short_name": "FitStride",
+  "description": "Injury-safe binary RLVR verifier and 30-day Mountain Ascent companion for mobility, strength, endurance, and recovery.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a1411",
+  "theme_color": "#0a1411",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
