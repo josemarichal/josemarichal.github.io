@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b0f14">
+    <title>WriteStride RLVR — Book Manuscript Sprint</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Top Status Bar -->
+        <header class="app-header">
+            <div class="brand-row">
+                <div>
+                    <div class="brand-title">WRITESTRIDE <span class="badge-rlvr">RLVR</span></div>
+                    <div class="brand-sub" id="sprintSubtitle">Day 1 &bull; Book Manuscript Sprint</div>
+                </div>
+                <div class="summit-pill" id="headerScorePill">0 / 216</div>
+            </div>
+        </header>
+
+        <!-- TAB 1: TODAY (DAILY BINARY UNIT TESTS) -->
+        <main class="tab-view active" id="tab-today">
+            <div class="date-strip">
+                <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous day">&larr;</button>
+                <div class="date-center">
+                    <div class="date-label" id="activeDateLabel">Today</div>
+                    <div class="date-score-tag" id="dayScoreTag">0 / 4 VERIFIED</div>
+                </div>
+                <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">&rarr;</button>
+            </div>
+
+            <!-- 4 Core Binary Verifiers -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Daily Writing Unit Test Suite</h2>
+                    <span class="mono-hint">BINARY 1 / 0 &bull; NO PARTIAL CREDIT</span>
+                </div>
+                <p class="helper-note">Check your manuscript word count and session timer, then verify strictly. Almost finishing a block is a <strong>0</strong>.</p>
+
+                <div class="verifier-list" id="verifierList">
+                    <!-- Rendered dynamically from app.js -->
+                </div>
+            </section>
+
+            <!-- Outer-Loop Manuscript Word Count + Guardrails -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Outer-Loop Word Count &amp; Guardrails</h2>
+                    <span class="mono-hint">ANTI-HACKING</span>
+                </div>
+                <div class="weight-input-row">
+                    <div class="input-group">
+                        <label for="manuscriptWordsInput">Total Manuscript Words</label>
+                        <input type="number" step="50" inputmode="numeric" id="manuscriptWordsInput" placeholder="e.g. 20750">
+                    </div>
+                    <button type="button" class="btn-primary" id="saveWordsBtn">Save</button>
+                </div>
+                <div class="rolling-mini" id="rollingMiniSummary">
+                    7-Day Pace: <strong>--</strong> &bull; Log your end-of-session manuscript word count.
+                </div>
+
+                <div class="guardrail-row">
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardProse">
+                        <span>Real Authored Prose (No Filler)</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardResearchSep">
+                        <span>Research Kept Separate</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardNoPhone">
+                        <span>Phone / Email Off in Block</span>
+                    </label>
+                    <label class="guard-chip">
+                        <input type="checkbox" id="guardBackup">
+                        <span>Manuscript Saved / Backed Up</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Failure Trace Logger -->
+            <section class="card" id="failureTraceCard">
+                <div class="card-header-row">
+                    <h2>Failure Trace (Environment Bug)</h2>
+                    <span class="mono-hint">FOR SUNDAY POLICY UPDATE</span>
+                </div>
+                <p class="helper-note">If any writing test returned <strong>0</strong>, tag the structural friction&mdash;don&rsquo;t blame willpower, patch the writing environment.</p>
+                <div class="tag-grid" id="failureTagGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="patch-input-row">
+                    <input type="text" id="dayNoteInput" placeholder="Optional 1-line friction note or tomorrow's runway cue...">
+                    <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 2: CLIMB (MOUNTAIN ASCENT + MANUSCRIPT BURN-UP CHART) -->
+        <main class="tab-view" id="tab-climb">
+            <section class="card mountain-card">
+                <div class="card-header-row">
+                    <h2 id="climbCardTitle">Book Sprint Mountain Ascent</h2>
+                    <span class="mono-hint" id="campBadge">BASE CAMP</span>
+                </div>
+                <div class="mountain-wrap">
+                    <canvas id="mountainCanvas" width="720" height="540"></canvas>
+                </div>
+                <div class="ascent-stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-lbl">RLVR POINTS</span>
+                        <span class="stat-val" id="climbPointsVal">0 / 216</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">PASS RATE</span>
+                        <span class="stat-val" id="climbRateVal">0%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">NEXT CAMP</span>
+                        <span class="stat-val" id="nextCampVal">54 pts</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Manuscript Burn-Up vs. Deadline</h2>
+                    <span class="mono-hint">OUTER-LOOP VERIFIER</span>
+                </div>
+                <div class="outer-loop-metrics" id="outerLoopMetrics">
+                    <div class="stat-box">
+                        <span class="stat-lbl">7-DAY PACE</span>
+                        <span class="stat-val" id="rollingAvgVal">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">MANUSCRIPT</span>
+                        <span class="stat-val" id="totalWordsVal">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">NEEDED PACE</span>
+                        <span class="stat-val" id="neededPaceVal">--</span>
+                    </div>
+                </div>
+                <div class="chart-wrap" id="wordChartWrap">
+                    <svg id="wordChartSvg" viewBox="0 0 340 160" preserveAspectRatio="none"></svg>
+                </div>
+                <div class="calibration-box" id="calibrationBox">
+                    Log at least 3 days of binary tests and manuscript word counts to activate automatic RLVR pace calibration diagnostics.
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: POLICY (SUNDAY POLICY UPDATE) -->
+        <main class="tab-view" id="tab-policy">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Failure Trace Diagnostics</h2>
+                    <span class="mono-hint">TOP ENVIRONMENT BUGS</span>
+                </div>
+                <p class="helper-note">Ranked root causes across failed (<code>0</code>) writing unit tests. Fix the #1 recurring distraction or bottleneck first.</p>
+                <div id="traceBreakdownList" class="trace-breakdown">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Active Writing Policy Patches</h2>
+                    <span class="mono-hint">SUNDAY UPDATE</span>
+                </div>
+                <p class="helper-note">Concrete environmental rules deployed to prevent future <code>0</code>s (e.g., <em>&ldquo;Drop [TK] instead of checking citations mid-draft&rdquo;</em>).</p>
+                <div class="patch-input-row">
+                    <input type="text" id="newPatchInput" placeholder="Add a concrete writing environment patch...">
+                    <button type="button" class="btn-primary" id="addPatchBtn">Add</button>
+                </div>
+                <ul class="patch-list" id="policyPatchList">
+                    <!-- Rendered dynamically -->
+                </ul>
+            </section>
+        </main>
+
+        <!-- TAB 4: SPRINT (SCOREBOARD & CALIBRATION) -->
+        <main class="tab-view" id="tab-log">
+            <section class="card">
+                <div class="card-header-row">
+                    <h2 id="scoreboardTitle">Full Sprint Scoreboard</h2>
+                    <span class="mono-hint">4 TESTS / DAY</span>
+                </div>
+                <p class="helper-note">Tap any day to jump to it. Green = <code>1</code> (Pass), Red = <code>0</code> (Fail), Gray = Unlogged.</p>
+                <div class="scoreboard-grid" id="scoreboardGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Manuscript Calibration &amp; Targets</h2>
+                    <span class="mono-hint">CONFIG</span>
+                </div>
+                <div class="settings-grid">
+                    <div class="input-group" style="grid-column: 1 / -1;">
+                        <label for="cfgProjectTitle">Manuscript / Project Title</label>
+                        <input type="text" id="cfgProjectTitle" placeholder="Book Manuscript">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgStartDate">Sprint Start Date</label>
+                        <input type="date" id="cfgStartDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgDeadlineDate">Manuscript Deadline</label>
+                        <input type="date" id="cfgDeadlineDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgStartWords">Starting Word Count</label>
+                        <input type="number" step="500" id="cfgStartWords">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgTargetWords">Target Manuscript Words</label>
+                        <input type="number" step="1000" id="cfgTargetWords">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgDailyWords">Daily Net Words Floor</label>
+                        <input type="number" step="50" id="cfgDailyWords">
+                    </div>
+                    <div class="input-group">
+                        <label for="cfgBlockMinutes">Writing Block Floor (min)</label>
+                        <input type="number" step="15" id="cfgBlockMinutes">
+                    </div>
+                    <div class="input-group" style="grid-column: 1 / -1;">
+                        <label for="cfgBlockCutoff">Protected Block Complete-Before Time</label>
+                        <input type="text" id="cfgBlockCutoff" placeholder="12:00 PM">
+                    </div>
+                </div>
+                <button type="button" class="btn-primary full-width" id="saveSettingsBtn" style="margin-top: 1rem;">Save Calibration</button>
+                <p class="health-disclaimer">Tip: Keep the daily net words floor sustainable during teaching/grading days, and raise it during winter break or weekends if your 7-day rolling pace falls behind the deadline glide path.</p>
+            </section>
+
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Data Backup (Local Storage)</h2>
+                    <span class="mono-hint">EXPORT / IMPORT</span>
+                </div>
+                <div class="backup-actions">
+                    <button type="button" class="btn-secondary" id="exportDataBtn">Export JSON</button>
+                    <label class="btn-secondary file-btn">
+                        Import JSON
+                        <input type="file" id="importDataInput" accept="application/json" hidden>
+                    </label>
+                    <button type="button" class="btn-danger" id="resetDataBtn">Reset Sprint</button>
+                </div>
+            </section>
+        </main>
+
+        <div class="gemini-attribution" role="contentinfo" style="width: 100%; text-align: center; padding: 1rem 1rem 1.25rem; margin-top: 0.75rem; font-family: system-ui, -apple-system, sans-serif; font-size: 0.78rem; color: inherit; opacity: 0.65; border-top: 1px solid rgba(128, 128, 128, 0.22); box-sizing: border-box;">This page was created with the help of Google Gemini.</div>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="App Navigation">
+            <button type="button" class="nav-tab active" data-tab="today">
+                <span class="nav-icon">&#10003;</span>
+                <span>Today</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="climb">
+                <span class="nav-icon">&#9968;</span>
+                <span>Climb</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="policy">
+                <span class="nav-icon">&#9881;</span>
+                <span>Policy</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="log">
+                <span class="nav-icon">&#9638;</span>
+                <span>Sprint</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=1"></script>
+</body>
+
+</html>

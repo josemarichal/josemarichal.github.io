@@ -1,0 +1,10 @@
+{
+  "name": "WriteStride RLVR",
+  "short_name": "WriteStride",
+  "description": "Mobile RLVR binary writing verifier and Mountain Ascent companion for finishing your book manuscript by January 31.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "orientation": "portrait"
+}
