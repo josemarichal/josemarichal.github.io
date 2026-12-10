@@ -482,7 +482,7 @@
         const pt = getPathPoint(score, maxPoints);
         const ox = pt.x * canvas.width;
         const oy = pt.y * canvas.height;
-        const colors = ["#bdf000", "#38bdf8", "#f59e0b", "#ffffff", "#fb7185"];
+        const colors = ["#f59e0b", "#fbbf24", "#2dd4bf", "#f8f3eb", "#fb7185"];
         confetti = [];
         for (let i = 0; i < 90; i++) {
             confetti.push({
@@ -524,12 +524,12 @@
 
         if (mountainImg.complete && mountainImg.naturalWidth > 0) {
             ctx.drawImage(mountainImg, 0, 0, w, h);
-            ctx.fillStyle = "rgba(8, 12, 18, 0.42)";
+            ctx.fillStyle = "rgba(20, 15, 11, 0.50)";
             ctx.fillRect(0, 0, w, h);
         } else {
             const grad = ctx.createLinearGradient(0, 0, 0, h);
-            grad.addColorStop(0, "#0f172a");
-            grad.addColorStop(1, "#1e293b");
+            grad.addColorStop(0, "#1c1714");
+            grad.addColorStop(1, "#2c231c");
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
         }
@@ -559,7 +559,7 @@
                 if (s === 0) ctx.moveTo(pt.x * w, pt.y * h);
                 else ctx.lineTo(pt.x * w, pt.y * h);
             }
-            ctx.strokeStyle = "#bdf000";
+            ctx.strokeStyle = "#f59e0b";
             ctx.lineWidth = 6;
             ctx.lineCap = "round";
             ctx.stroke();
@@ -574,14 +574,14 @@
 
             ctx.beginPath();
             ctx.arc(px, py, 10, 0, Math.PI * 2);
-            ctx.fillStyle = reached ? "#bdf000" : "#1e293b";
+            ctx.fillStyle = reached ? "#f59e0b" : "#29221c";
             ctx.fill();
             ctx.lineWidth = 3;
-            ctx.strokeStyle = "#ffffff";
+            ctx.strokeStyle = "#f8f3eb";
             ctx.stroke();
 
             ctx.font = "bold 16px 'Space Mono', monospace";
-            ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = "#f8f3eb";
             ctx.textAlign = "center";
             ctx.fillText(wp.label, px, py - 18);
         });
@@ -592,15 +592,15 @@
 
         ctx.beginPath();
         ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(189, 240, 0, 0.32)";
+        ctx.fillStyle = "rgba(245, 158, 11, 0.34)";
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-        ctx.fillStyle = "#bdf000";
+        ctx.fillStyle = "#f59e0b";
         ctx.fill();
         ctx.lineWidth = 3;
-        ctx.strokeStyle = "#0b0f14";
+        ctx.strokeStyle = "#14110f";
         ctx.stroke();
 
         confetti.forEach((p) => {
@@ -668,10 +668,10 @@
         if (pace.series.length === 0) {
             document.getElementById("rollingAvgVal").textContent = "--";
             svg.innerHTML = `
-                <path d="${idealLine}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" opacity="0.7" />
-                <text x="170" y="88" fill="#64748b" font-size="11" font-family="Space Mono, monospace" text-anchor="middle">Log manuscript word counts to plot vs. ${dlShort}</text>
-                <text x="10" y="14" fill="#38bdf8" font-size="9" font-family="Space Mono, monospace">Target: ${(cfg.targetWords / 1000).toFixed(0)}k by ${dlShort}</text>
-                <text x="10" y="152" fill="#94a3b8" font-size="9" font-family="Space Mono, monospace">Start: ${(cfg.startWords / 1000).toFixed(0)}k</text>
+                <path d="${idealLine}" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
+                <text x="170" y="88" fill="#b5a898" font-size="11" font-family="Space Mono, monospace" text-anchor="middle">Log manuscript word counts to plot vs. ${dlShort}</text>
+                <text x="10" y="14" fill="#2dd4bf" font-size="9" font-family="Space Mono, monospace">Target: ${(cfg.targetWords / 1000).toFixed(0)}k by ${dlShort}</text>
+                <text x="10" y="152" fill="#b5a898" font-size="9" font-family="Space Mono, monospace">Start: ${(cfg.startWords / 1000).toFixed(0)}k</text>
             `;
             calBox.textContent = "Log at least 3 days of binary tests and manuscript word counts to activate automatic RLVR pace calibration diagnostics.";
             return;
@@ -684,16 +684,16 @@
             `${i === 0 ? "M" : "L"} ${dateToX(p.iso).toFixed(1)} ${wordsToY(p.words).toFixed(1)}`
         ).join(" ");
         const dots = pace.series.map((p) =>
-            `<circle cx="${dateToX(p.iso).toFixed(1)}" cy="${wordsToY(p.words).toFixed(1)}" r="3.5" fill="#bdf000" stroke="#0b0f14" stroke-width="1" />`
+            `<circle cx="${dateToX(p.iso).toFixed(1)}" cy="${wordsToY(p.words).toFixed(1)}" r="3.5" fill="#fbbf24" stroke="#14110f" stroke-width="1" />`
         ).join("");
 
         svg.innerHTML = `
-            <path d="${idealLine}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.75" />
-            <path d="${actualPath}" fill="none" stroke="#bdf000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${idealLine}" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.8" />
+            <path d="${actualPath}" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
             ${dots}
-            <text x="10" y="14" fill="#38bdf8" font-size="9" font-family="Space Mono, monospace">Glide Path: ${(cfg.targetWords / 1000).toFixed(0)}k (${dlShort})</text>
-            <text x="330" y="14" fill="#bdf000" font-size="9" font-family="Space Mono, monospace" text-anchor="end">Now: ${(pace.currentWords / 1000).toFixed(1)}k</text>
-            <text x="10" y="152" fill="#94a3b8" font-size="9" font-family="Space Mono, monospace">Start: ${(cfg.startWords / 1000).toFixed(0)}k</text>
+            <text x="10" y="14" fill="#2dd4bf" font-size="9" font-family="Space Mono, monospace">Glide Path: ${(cfg.targetWords / 1000).toFixed(0)}k (${dlShort})</text>
+            <text x="330" y="14" fill="#fbbf24" font-size="9" font-family="Space Mono, monospace" text-anchor="end">Now: ${(pace.currentWords / 1000).toFixed(1)}k</text>
+            <text x="10" y="152" fill="#b5a898" font-size="9" font-family="Space Mono, monospace">Start: ${(cfg.startWords / 1000).toFixed(0)}k</text>
         `;
 
         // RLVR Calibration Diagnostic
@@ -733,7 +733,7 @@
                 <div class="trace-bar-row">
                     <div class="trace-bar-top">
                         <span>${escapeHtml(tag)}</span>
-                        <span style="font-family:var(--font-mono);color:#fca5a5;">${count}x</span>
+                        <span style="font-family:var(--font-mono);color:#fda4af;">${count}x</span>
                     </div>
                     <div class="trace-bar-track">
                         <div class="trace-bar-fill" style="width:${Math.round((count / maxC) * 100)}%"></div>

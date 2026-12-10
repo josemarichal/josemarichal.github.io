@@ -1,16 +1,16 @@
 :root {
-    --bg: #0b0f14;
-    --surface: #131a22;
-    --surface-alt: #1b2430;
-    --border: #263241;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --lime: #bdf000;
-    --lime-dim: rgba(189, 240, 0, 0.14);
-    --red: #ef4444;
-    --red-dim: rgba(239, 68, 68, 0.16);
-    --amber: #f59e0b;
-    --blue: #38bdf8;
+    --bg: #14110f;
+    --surface: #1e1915;
+    --surface-alt: #29221c;
+    --border: #3f342b;
+    --text: #f8f3eb;
+    --muted: #b5a898;
+    --lime: #f59e0b;
+    --lime-dim: rgba(245, 158, 11, 0.16);
+    --red: #e11d48;
+    --red-dim: rgba(225, 29, 72, 0.18);
+    --amber: #fbbf24;
+    --blue: #2dd4bf;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'Space Mono', monospace;
 }
@@ -43,7 +43,7 @@ html, body {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(11, 15, 20, 0.94);
+    background: rgba(20, 17, 15, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
@@ -85,7 +85,7 @@ html, body {
     font-family: var(--font-mono);
     font-size: 0.68rem;
     background: var(--lime);
-    color: #0b0f14;
+    color: #14110f;
     padding: 0.12rem 0.4rem;
     border-radius: 4px;
     font-weight: 700;
@@ -144,7 +144,7 @@ html, body {
 
 .icon-btn:active {
     background: var(--lime);
-    color: #0b0f14;
+    color: #14110f;
 }
 
 .date-center {
@@ -219,12 +219,12 @@ html, body {
 
 .verifier-item.pass {
     border-color: var(--lime);
-    background: rgba(189, 240, 0, 0.07);
+    background: rgba(245, 158, 11, 0.10);
 }
 
 .verifier-item.fail {
     border-color: var(--red);
-    background: rgba(239, 68, 68, 0.08);
+    background: rgba(225, 29, 72, 0.10);
 }
 
 .verifier-info {
@@ -264,7 +264,7 @@ html, body {
 .bin-btn.active-pass {
     background: var(--lime);
     border-color: var(--lime);
-    color: #0b0f14;
+    color: #14110f;
 }
 
 .bin-btn.active-fail {
@@ -325,7 +325,7 @@ input[type="date"] {
 
 .btn-primary {
     background: var(--lime);
-    color: #0b0f14;
+    color: #14110f;
 }
 
 .btn-secondary {
@@ -336,7 +336,7 @@ input[type="date"] {
 
 .btn-danger {
     background: var(--red-dim);
-    color: #fca5a5;
+    color: #fda4af;
     border-color: var(--red);
 }
 
@@ -407,7 +407,7 @@ input[type="date"] {
 .trace-tag.selected {
     background: var(--red-dim);
     border-color: var(--red);
-    color: #fecaca;
+    color: #fecdd3;
 }
 
 /* Mountain Canvas */
@@ -416,7 +416,7 @@ input[type="date"] {
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: #05080d;
+    background: #100c09;
     margin-bottom: 0.8rem;
 }
 
@@ -473,11 +473,11 @@ input[type="date"] {
 .calibration-box {
     margin-top: 0.8rem;
     background: var(--lime-dim);
-    border: 1px solid rgba(189, 240, 0, 0.35);
+    border: 1px solid rgba(245, 158, 11, 0.4);
     border-radius: 10px;
     padding: 0.75rem 0.85rem;
     font-size: 0.82rem;
-    color: #e2f999;
+    color: #fde68a;
 }
 
 /* Policy Tab */
@@ -583,7 +583,7 @@ input[type="date"] {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #334155;
+    background: #473b31;
 }
 
 .dot.p { background: var(--lime); }
@@ -622,7 +622,7 @@ input[type="date"] {
     transform: translateX(-50%);
     width: 100%;
     max-width: 520px;
-    background: rgba(19, 26, 34, 0.96);
+    background: rgba(30, 25, 21, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
@@ -664,7 +664,7 @@ input[type="date"] {
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: var(--lime);
-    color: #0b0f14;
+    color: #14110f;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     font-weight: 700;
