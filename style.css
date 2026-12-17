@@ -282,7 +282,7 @@ header nav ul li a.active {
 
 .brutalist-nav-index {
     display: block;
-    margin-bottom: clamp(3rem, 8vh, 7rem);
+    margin-bottom: 0;
 }
 
 .nav-index-label {
@@ -363,10 +363,11 @@ body.home-page .nav-index-label::before {
     padding: 0 4px;
 }
 
-/* Lower-Left Monolith Title (Nowy Teatr Hero Style) */
+/* Upper-Left Monolith Title (Nowy Teatr Hero Style) */
 .hero-monolith {
-    margin-top: auto;
-    padding-top: 1rem;
+    margin-top: 0;
+    padding-top: 0;
+    margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
 }
 
 .monolith-name {
@@ -2123,6 +2124,7 @@ footer p.gemini-attribution,
         order: 1;
         margin-top: 0;
         padding-top: 0;
+        margin-bottom: 0;
     }
 
     .monolith-name {
