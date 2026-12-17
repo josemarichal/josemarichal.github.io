@@ -307,6 +307,10 @@ header nav ul li a.active {
     border: 1px solid #0a0a0a;
 }
 
+body.home-page .nav-index-label::before {
+    display: none;
+}
+
 .nav-index-list {
     list-style: none;
     padding: 0;
