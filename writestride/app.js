@@ -7,6 +7,8 @@
         "Email / Bureaucratic Creep",
         "Research Rabbit Hole",
         "Perfectionism / Line-Editing",
+        "Scope Too Big / Overwhelm",
+        "Feature / Research Creep",
         "Teaching / Grading Overload",
         "Missing Context Cue (Cold Start)",
         "Poor Sleep (<7h) / Fatigue",
@@ -14,6 +16,22 @@
     ];
 
     const BOOK_LENSES = [
+        {
+            tag: "Principle 01 • One Building, Not the City",
+            text: "Keep the scope as simple as possible. Shrink today down to one concrete paragraph or argument—do less to get it done."
+        },
+        {
+            tag: "Principle 02 • Practice 'Good Enough'",
+            text: "Done is better than right. When you start nitpicking, say 'screw it' and ship rough prose—you can revise in the next version."
+        },
+        {
+            tag: "Principle 03 • Kill Extra Features",
+            text: "Strip out extra citations, side tangents, and premature formatting. Make today's draft do one thing cleanly."
+        },
+        {
+            tag: "Principle 04 • Make It Public, Quick",
+            text: "Share rough sections early—a blog dispatch, colleague ping, or draft upload—because public accountability pulls work to completion."
+        },
         {
             tag: "Dewey (1922) • Intelligent Habit",
             text: "Habit is not blind routine; it is adaptive conduct embedded in formative environments. Redesign the desk, not willpower."
@@ -147,9 +165,9 @@
             },
             days: {},
             patches: [
-                { id: "p1", text: "Drop a [TK] placeholder instead of opening a browser tab to check a citation." },
-                { id: "p2", text: "Write 1-2 starter sentences for tomorrow's paragraph before closing the doc (Hemingway bridge)." },
-                { id: "p3", text: "On busy teaching days, run a 15-minute phone-away timer just to clear Touch the Manuscript (1)." }
+                { id: "p1", text: "One Building Rule: Name a tiny 2-paragraph target before opening the manuscript." },
+                { id: "p2", text: "Say 'screw it' on rough sentences and drop [TK] instead of checking citations mid-draft." },
+                { id: "p3", text: "Post or send a rough paragraph dispatch weekly—make it public before it feels polished." }
             ],
             lastCelebratedCamp: 0
         };
@@ -189,13 +207,16 @@
             state.days[iso] = {
                 tests: { block: null, words: null, noedit: null, runway: null },
                 words: null,
-                pillar: null,
-                guards: { prose: false, researchSep: false, noPhone: false, backup: false },
+                oneBuilding: "",
+                goodEnough: false,
+                shippedPublic: false,
                 traces: [],
                 note: ""
             };
-        } else if (typeof state.days[iso].pillar === "undefined") {
-            state.days[iso].pillar = null;
+        } else {
+            if (typeof state.days[iso].oneBuilding === "undefined") state.days[iso].oneBuilding = "";
+            if (typeof state.days[iso].goodEnough === "undefined") state.days[iso].goodEnough = false;
+            if (typeof state.days[iso].shippedPublic === "undefined") state.days[iso].shippedPublic = false;
         }
         return state.days[iso];
     }
@@ -333,6 +354,9 @@
             `${passCount} / 4 VERIFIED` + (failCount > 0 ? ` • ${failCount} FAILED` : "");
 
         const cfg = state.config;
+        const activeFloor = day.goodEnough
+            ? Math.max(cfg.touchWords, Math.round(cfg.dailyWords / 2))
+            : cfg.dailyWords;
         const defs = [
             {
                 key: "block",
@@ -342,12 +366,14 @@
             {
                 key: "words",
                 title: "2. Net Words Floor",
-                rule: `Shipped ≥ ${Number(cfg.dailyWords).toLocaleString()} net new or revised manuscript words today`
+                rule: day.goodEnough
+                    ? `Good Enough mode active — ≥ ${Number(activeFloor).toLocaleString()} rough words count as a full 1`
+                    : `Shipped ≥ ${Number(activeFloor).toLocaleString()} net new or revised manuscript words today`
             },
             {
                 key: "noedit",
-                title: "3. Advance 1 Outline Unit",
-                rule: "Moved 1 concrete subsection/argument forward (use [TK] to avoid editing/citation stalls)"
+                title: "3. Ship 1 \"Good Enough\" Unit",
+                rule: "Moved 1 tiny subsection forward with [TK] holes intact — done beats right, no polishing"
             },
             {
                 key: "runway",
@@ -355,6 +381,12 @@
                 rule: "Left 1–2 starter sentences for tomorrow (Hemingway bridge) + saved backup"
             }
         ];
+
+        const geBtn = document.getElementById("goodEnoughBtn");
+        geBtn.classList.toggle("active", !!day.goodEnough);
+        geBtn.textContent = day.goodEnough ? "Good Enough: On (Done > Right)" : "Good Enough: Off";
+        document.getElementById("goodEnoughBanner").hidden = !day.goodEnough;
+        document.getElementById("oneBuildingInput").value = day.oneBuilding || "";
 
         const listEl = document.getElementById("verifierList");
         listEl.innerHTML = defs.map((item) => {
@@ -387,12 +419,14 @@
             });
         });
 
-        // Word count & Guardrails
+        // Word count & Quick Ship
         document.getElementById("manuscriptWordsInput").value = day.words !== null ? day.words : "";
-        document.getElementById("guardProse").checked = !!day.guards.prose;
-        document.getElementById("guardResearchSep").checked = !!day.guards.researchSep;
-        document.getElementById("guardNoPhone").checked = !!day.guards.noPhone;
-        document.getElementById("guardBackup").checked = !!day.guards.backup;
+
+        const shipBtn = document.getElementById("shipPublicBtn");
+        shipBtn.classList.toggle("active", !!day.shippedPublic);
+        shipBtn.textContent = day.shippedPublic ? "Shipped Publicly ✓" : "Shipped Publicly Today";
+        const totalPublicShips = Object.values(state.days).filter((d) => d && d.shippedPublic).length;
+        document.getElementById("publicShipsBadge").textContent = `${totalPublicShips} PUBLIC ${totalPublicShips === 1 ? "SHIP" : "SHIPS"}`;
 
         const pace = computePaceStats();
         const miniEl = document.getElementById("rollingMiniSummary");
@@ -410,12 +444,12 @@
                 `Needed Pace: <strong>${pace.neededPace.toLocaleString()} words/day</strong>`;
         }
 
-        // Pillar selector pills
-        document.querySelectorAll("#pillarSelector .pillar-btn").forEach((btn) => {
-            btn.classList.toggle("active", day.pillar === btn.dataset.pillar);
-        });
-
-        // Failure Tags
+        // Failure Tags + Auto-collapse drawer on clean days
+        const hasNote = !!(day.note && day.note.trim());
+        const drawer = document.getElementById("failureDrawer");
+        drawer.open = failCount > 0 || (day.traces && day.traces.length > 0) || hasNote;
+        document.getElementById("failureSummaryHint").textContent =
+            failCount > 0 ? `${failCount} FAILED` : ((day.traces && day.traces.length > 0) || hasNote ? "NOTES LOGGED" : "COLLAPSED ON CLEAN DAYS");
         const tagGrid = document.getElementById("failureTagGrid");
         tagGrid.innerHTML = FAILURE_TAGS.map((tag) => {
             const sel = day.traces.includes(tag) ? "selected" : "";
@@ -758,18 +792,6 @@
             });
         });
 
-        // Pillar session counts
-        const pillarCounts = { "Part I": 0, "Part II": 0, "Part III": 0 };
-        Object.values(state.days).forEach((d) => {
-            if (d.pillar && pillarCounts[d.pillar] !== undefined) pillarCounts[d.pillar]++;
-        });
-        document.getElementById("pillarSummaryStrip").innerHTML = `
-            <span>Sessions Tagged:</span>
-            <span>Part I: <strong>${pillarCounts["Part I"]}</strong></span>
-            <span>Part II: <strong>${pillarCounts["Part II"]}</strong></span>
-            <span>Part III: <strong>${pillarCounts["Part III"]}</strong></span>
-        `;
-
         // Book Framing Matrix
         document.getElementById("bookMatrixList").innerHTML = BOOK_MATRIX.map((m) => `
             <div class="matrix-item">
@@ -857,14 +879,52 @@
         renderToday();
     });
 
-    document.querySelectorAll("#pillarSelector .pillar-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const day = getDay(activeDate);
-            day.pillar = day.pillar === btn.dataset.pillar ? null : btn.dataset.pillar;
-            saveState();
-            renderToday();
-            renderPolicy();
-        });
+    document.getElementById("goodEnoughBtn").addEventListener("click", () => {
+        const day = getDay(activeDate);
+        day.goodEnough = !day.goodEnough;
+        saveState();
+        renderToday();
+        showToast(day.goodEnough ? "Good Enough mode on — done > right" : "Standard floor restored");
+    });
+
+    document.getElementById("oneBuildingInput").addEventListener("input", (e) => {
+        const day = getDay(activeDate);
+        day.oneBuilding = e.target.value;
+        saveState();
+    });
+
+    document.getElementById("shipPublicBtn").addEventListener("click", () => {
+        const day = getDay(activeDate);
+        day.shippedPublic = !day.shippedPublic;
+        saveState();
+        renderToday();
+        showToast(day.shippedPublic ? "Marked shipped publicly" : "Public ship cleared");
+    });
+
+    document.getElementById("copyDispatchBtn").addEventListener("click", () => {
+        const day = getDay(activeDate);
+        const meta = getSprintMeta();
+        const dayIdx = Math.max(1, Math.min(meta.sprintDays, daysBetween(meta.start, activeDate) + 1));
+        const passCount = ["block", "words", "noedit", "runway"].filter((k) => day.tests[k] === 1).length;
+        const parts = [
+            `WriteStride Day ${dayIdx}`,
+            state.config.projectTitle,
+            `${passCount}/4${day.goodEnough ? " [Good Enough]" : ""}`
+        ];
+        if (day.oneBuilding && day.oneBuilding.trim()) {
+            parts.push(`One Building: ${day.oneBuilding.trim()}`);
+        }
+        if (day.words !== null && !isNaN(day.words)) {
+            parts.push(`${Number(day.words).toLocaleString()} words`);
+        }
+        const dispatch = parts.join(" • ");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(dispatch).then(() => {
+                showToast("Dispatch copied — paste anywhere public");
+            }).catch(() => showToast(dispatch));
+        } else {
+            showToast("Dispatch ready");
+        }
     });
 
     document.getElementById("saveWordsBtn").addEventListener("click", () => {
@@ -874,20 +934,6 @@
         saveState();
         renderAll();
         showToast("Manuscript word count saved");
-    });
-
-    ["guardProse", "guardResearchSep", "guardNoPhone", "guardBackup"].forEach((id) => {
-        const map = {
-            guardProse: "prose",
-            guardResearchSep: "researchSep",
-            guardNoPhone: "noPhone",
-            guardBackup: "backup"
-        };
-        document.getElementById(id).addEventListener("change", (e) => {
-            const day = getDay(activeDate);
-            day.guards[map[id]] = e.target.checked;
-            saveState();
-        });
     });
 
     document.getElementById("saveNoteBtn").addEventListener("click", () => {

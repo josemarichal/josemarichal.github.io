@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -62,6 +62,16 @@
                 </div>
                 <div class="mode-hint-line" id="modeHintText">Suggested rotation: Strength &bull; Switch to Rehab anytime without losing points.</div>
 
+                <div class="good-enough-row">
+                    <button type="button" class="good-enough-btn" id="goodEnoughBtn">Good Enough (15m Floor): Off</button>
+                </div>
+                <div class="good-enough-banner" id="goodEnoughBanner" hidden>Done &gt; Skipped: 15 min or 1&ndash;2 solid movements clears Today&rsquo;s Slot as a full 1. Kill extra accessories.</div>
+
+                <div class="scope-input-row">
+                    <label for="oneMoveInput">Today&rsquo;s 1 Main Move (skip extra fluff)</label>
+                    <input type="text" id="oneMoveInput" placeholder="e.g., 3 sets goblet squat or 20m incline walk — nothing else required">
+                </div>
+
                 <div class="verifier-list" id="verifierList">
                     <!-- Rendered dynamically from app.js -->
                 </div>
@@ -94,41 +104,29 @@
                     7-Day Readiness: <strong>--</strong> &bull; Log readiness (1&ndash;5) to protect joints before twinges escalate.
                 </div>
 
-                <div class="guardrail-row">
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardWarmup">
-                        <span>5-Min Joint Warm-Up Done</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardRir">
-                        <span>1&ndash;2 Reps in Reserve (RIR)</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardZone2">
-                        <span>Zone-2 Conversational Pace</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardCooldown">
-                        <span>Hydrated + Cooldown Done</span>
-                    </label>
+                <div class="public-ship-row">
+                    <button type="button" class="ship-public-btn" id="shareCheckInBtn">Copy Quick Check-In</button>
+                    <span class="mono-hint" id="publicCheckInsBadge">0 PUBLIC CHECK-INS</span>
                 </div>
             </section>
 
-            <!-- Failure Trace Logger -->
-            <section class="card" id="failureTraceCard">
-                <div class="card-header-row">
-                    <h2>Failure Trace (Environment / Load Bug)</h2>
-                    <span class="mono-hint">FOR SUNDAY POLICY UPDATE</span>
+            <!-- Failure Trace Logger (Collapsed on Clean Days) -->
+            <details class="card failure-drawer" id="failureDrawer">
+                <summary class="failure-summary">
+                    <span>Failure Trace (Any 0s or Twinges?)</span>
+                    <span class="mono-hint" id="failureSummaryHint">COLLAPSED ON CLEAN DAYS</span>
+                </summary>
+                <div id="failureTraceCard" class="failure-body">
+                    <p class="helper-note">If any test returned <strong>0</strong> or a joint flared, tag the cause&mdash;adjust load or timing instead of pushing through pain.</p>
+                    <div class="tag-grid" id="failureTagGrid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <div class="patch-input-row">
+                        <input type="text" id="dayNoteInput" placeholder="Optional note (e.g., swapped squats for sled/row, left knee quiet)...">
+                        <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
+                    </div>
                 </div>
-                <p class="helper-note">If any test returned <strong>0</strong> or a joint flared, tag the cause&mdash;adjust load or timing instead of pushing through pain.</p>
-                <div class="tag-grid" id="failureTagGrid">
-                    <!-- Rendered dynamically -->
-                </div>
-                <div class="patch-input-row">
-                    <input type="text" id="dayNoteInput" placeholder="Optional note (e.g., swapped squats for sled/row, left knee quiet)...">
-                    <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
-                </div>
-            </section>
+            </details>
         </main>
 
         <!-- TAB 2: CLIMB (MOUNTAIN ASCENT + 7-DAY JOINT READINESS) -->
@@ -309,7 +307,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
 </body>
 
 </html>

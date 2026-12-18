@@ -805,3 +805,98 @@ input[type="date"] {
     display: block;
     margin-bottom: 0.15rem;
 }
+
+/* Simplicity, Good Enough & Quick Ship additions */
+.good-enough-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.55rem;
+}
+
+.good-enough-btn,
+.ship-public-btn {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.48rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.good-enough-btn.active,
+.ship-public-btn.active {
+    background: var(--lime-dim);
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+.good-enough-banner {
+    background: var(--lime-dim);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.78rem;
+    margin-bottom: 0.7rem;
+}
+
+.scope-input-row {
+    margin-bottom: 0.75rem;
+}
+
+.scope-input-row label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.scope-input-row input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.58rem 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+}
+
+.public-ship-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+}
+
+.public-ship-row .mono-hint {
+    margin-left: auto;
+}
+
+details.failure-drawer summary.failure-summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+details.failure-drawer summary.failure-summary::-webkit-details-marker {
+    display: none;
+}
+
+.failure-body {
+    margin-top: 0.75rem;
+}

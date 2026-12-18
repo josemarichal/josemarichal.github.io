@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -65,16 +65,26 @@
                 </div>
                 <p class="helper-note">Verify each binary test strictly&mdash;any <strong>0</strong> is a signal to tag the friction below and troubleshoot your environment.</p>
 
+                <div class="good-enough-row">
+                    <button type="button" class="good-enough-btn" id="goodEnoughBtn">Good Enough: Off</button>
+                </div>
+                <div class="good-enough-banner" id="goodEnoughBanner" hidden>Done &gt; Right: Rough prose, [TK] holes, and half-floor words count as a full 1.</div>
+
+                <div class="scope-input-row">
+                    <label for="oneBuildingInput">Today&rsquo;s One Building (keep scope tiny)</label>
+                    <input type="text" id="oneBuildingInput" placeholder="e.g., Draft 2 rough paragraphs on Dewey — not the whole chapter...">
+                </div>
+
                 <div class="verifier-list" id="verifierList">
                     <!-- Rendered dynamically from app.js -->
                 </div>
             </section>
 
-            <!-- Outer-Loop Manuscript Word Count + Guardrails -->
+            <!-- Outer-Loop Manuscript Word Count + Public Ship -->
             <section class="card">
                 <div class="card-header-row">
-                    <h2>Outer-Loop Word Count &amp; Guardrails</h2>
-                    <span class="mono-hint">ANTI-HACKING</span>
+                    <h2>Outer-Loop Word Count &amp; Quick Ship</h2>
+                    <span class="mono-hint">MAKE IT PUBLIC, QUICK</span>
                 </div>
                 <div class="weight-input-row">
                     <div class="input-group">
@@ -87,47 +97,30 @@
                     7-Day Pace: <strong>--</strong> &bull; Log your end-of-session manuscript word count.
                 </div>
 
-                <div class="pillar-row" id="pillarSelector" aria-label="Optional Active Manuscript Part">
-                    <button type="button" class="pillar-btn" data-pillar="Part I">Part I: Public Reason</button>
-                    <button type="button" class="pillar-btn" data-pillar="Part II">Part II: Habit &amp; Nudge</button>
-                    <button type="button" class="pillar-btn" data-pillar="Part III">Part III: Machine Lib.</button>
-                </div>
-
-                <div class="guardrail-row">
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardProse">
-                        <span>Real Authored Prose (No Filler)</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardResearchSep">
-                        <span>Research Kept Separate</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardNoPhone">
-                        <span>Draft-First [TK] Rule Used</span>
-                    </label>
-                    <label class="guard-chip">
-                        <input type="checkbox" id="guardBackup">
-                        <span>Manuscript Saved / Backed Up</span>
-                    </label>
+                <div class="public-ship-row">
+                    <button type="button" class="ship-public-btn" id="shipPublicBtn">Shipped Publicly Today</button>
+                    <button type="button" class="btn-secondary" id="copyDispatchBtn">Copy Dispatch</button>
+                    <span class="mono-hint" id="publicShipsBadge">0 PUBLIC SHIPS</span>
                 </div>
             </section>
 
-            <!-- Failure Trace Logger -->
-            <section class="card" id="failureTraceCard">
-                <div class="card-header-row">
-                    <h2>Failure Trace (Environment Bug)</h2>
-                    <span class="mono-hint">FOR SUNDAY POLICY UPDATE</span>
+            <!-- Failure Trace Logger (Collapsed on Clean Days) -->
+            <details class="card failure-drawer" id="failureDrawer">
+                <summary class="failure-summary">
+                    <span>Failure Trace (Any 0s?)</span>
+                    <span class="mono-hint" id="failureSummaryHint">COLLAPSED ON CLEAN DAYS</span>
+                </summary>
+                <div id="failureTraceCard" class="failure-body">
+                    <p class="helper-note">If any writing test returned <strong>0</strong>, tag the structural friction&mdash;don&rsquo;t blame willpower, patch the writing environment.</p>
+                    <div class="tag-grid" id="failureTagGrid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <div class="patch-input-row">
+                        <input type="text" id="dayNoteInput" placeholder="Optional 1-line friction note or tomorrow's runway cue...">
+                        <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
+                    </div>
                 </div>
-                <p class="helper-note">If any writing test returned <strong>0</strong>, tag the structural friction&mdash;don&rsquo;t blame willpower, patch the writing environment.</p>
-                <div class="tag-grid" id="failureTagGrid">
-                    <!-- Rendered dynamically -->
-                </div>
-                <div class="patch-input-row">
-                    <input type="text" id="dayNoteInput" placeholder="Optional 1-line friction note or tomorrow's runway cue...">
-                    <button type="button" class="btn-secondary" id="saveNoteBtn">Save</button>
-                </div>
-            </section>
+            </details>
         </main>
 
         <!-- TAB 2: CLIMB (MOUNTAIN ASCENT + MANUSCRIPT BURN-UP CHART) -->
@@ -194,12 +187,6 @@
                 <p class="helper-note">Ranked root causes across failed (<code>0</code>) writing unit tests. Stop blaming <code>i-frame</code> willpower&mdash;diagnose and fix the #1 structural bug.</p>
                 <div id="traceBreakdownList" class="trace-breakdown">
                     <!-- Rendered dynamically -->
-                </div>
-                <div class="pillar-summary-strip" id="pillarSummaryStrip">
-                    <span>Sessions Tagged:</span>
-                    <span>Part I: 0</span>
-                    <span>Part II: 0</span>
-                    <span>Part III: 0</span>
                 </div>
             </section>
 
@@ -324,7 +311,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
 </body>
 
 </html>

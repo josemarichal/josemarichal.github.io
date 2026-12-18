@@ -7,6 +7,8 @@
         "Load Jump Too Fast",
         "Back-to-Back Hard Days",
         "Tight Hips / Desk Sitting",
+        "Perfectionism / All-or-Nothing",
+        "Overcomplicated Workout",
         "Restless Night / Poor Sleep",
         "Late Caffeine / Alcohol",
         "Schedule / Teaching Crunch",
@@ -132,12 +134,17 @@
                 tests: { mobility: null, slot: null, nopain: null, sleepfuel: null },
                 readiness: null,
                 enduranceMin: null,
-                guards: { warmup: false, rir: false, zone2: false, cooldown: false },
+                oneMove: "",
+                goodEnough: false,
+                sharedPublic: false,
                 traces: [],
                 note: ""
             };
-        } else if (!state.days[iso].mode) {
-            state.days[iso].mode = suggestedModeFor(iso);
+        } else {
+            if (!state.days[iso].mode) state.days[iso].mode = suggestedModeFor(iso);
+            if (typeof state.days[iso].oneMove === "undefined") state.days[iso].oneMove = "";
+            if (typeof state.days[iso].goodEnough === "undefined") state.days[iso].goodEnough = false;
+            if (typeof state.days[iso].sharedPublic === "undefined") state.days[iso].sharedPublic = false;
         }
         return state.days[iso];
     }
@@ -204,7 +211,14 @@
         return sum;
     }
 
-    function slotRuleForMode(mode, sessionMin) {
+    function slotRuleForMode(mode, sessionMin, goodEnough) {
+        const floorMin = Math.min(15, sessionMin || 15);
+        if (goodEnough && mode === "Strength") {
+            return `Good Enough floor: ≥ ${floorMin} min or just 1–2 main lifts with clean form (= 1; kill accessories)`;
+        }
+        if (goodEnough && mode === "Endurance") {
+            return `Good Enough floor: ≥ ${floorMin} min easy incline walk, stairs, or row (= 1; done > skipped)`;
+        }
         if (mode === "Strength") {
             return `Completed Upper or Lower strength session (≥ ${sessionMin} min, controlled form)`;
         }
@@ -254,6 +268,12 @@
                 ? "Rehab Mode active: protecting an injured joint with pain-free movement scores a full 1."
                 : `Active slot: ${day.mode}${splitHint} • Rotation default: ${suggested}`;
 
+        const geBtn = document.getElementById("goodEnoughBtn");
+        geBtn.classList.toggle("active", !!day.goodEnough);
+        geBtn.textContent = day.goodEnough ? "Good Enough (15m Floor): On" : "Good Enough (15m Floor): Off";
+        document.getElementById("goodEnoughBanner").hidden = !day.goodEnough;
+        document.getElementById("oneMoveInput").value = day.oneMove || "";
+
         const cfg = state.config;
         const defs = [
             {
@@ -264,7 +284,7 @@
             {
                 key: "slot",
                 title: `2. Today's Slot (${day.mode})`,
-                rule: slotRuleForMode(day.mode, cfg.sessionMin)
+                rule: slotRuleForMode(day.mode, cfg.sessionMin, day.goodEnough)
             },
             {
                 key: "nopain",
@@ -309,15 +329,17 @@
             });
         });
 
-        // Readiness & Endurance
+        // Readiness, Endurance & Quick Check-In
         document.querySelectorAll("#readinessRow .readiness-btn").forEach((btn) => {
             btn.classList.toggle("active", day.readiness === Number(btn.dataset.val));
         });
         document.getElementById("enduranceMinInput").value = day.enduranceMin !== null ? day.enduranceMin : "";
-        document.getElementById("guardWarmup").checked = !!day.guards.warmup;
-        document.getElementById("guardRir").checked = !!day.guards.rir;
-        document.getElementById("guardZone2").checked = !!day.guards.zone2;
-        document.getElementById("guardCooldown").checked = !!day.guards.cooldown;
+
+        const shareBtn = document.getElementById("shareCheckInBtn");
+        shareBtn.classList.toggle("active", !!day.sharedPublic);
+        shareBtn.textContent = day.sharedPublic ? "Check-In Shared ✓" : "Copy Quick Check-In";
+        const totalPublicShares = Object.values(state.days).filter((d) => d && d.sharedPublic).length;
+        document.getElementById("publicCheckInsBadge").textContent = `${totalPublicShares} PUBLIC CHECK-${totalPublicShares === 1 ? "IN" : "INS"}`;
 
         const rSeries = getReadinessSeries();
         const weeklyCardio = getWeeklyEnduranceMin(activeDate);
@@ -333,7 +355,13 @@
                 `Tap readiness 1&ndash;5 to activate overtraining protection.`;
         }
 
-        // Failure Tags
+        // Failure Tags + Auto-collapse drawer on clean days
+        const lowReadiness = day.readiness !== null && day.readiness <= 2;
+        const hasNote = !!(day.note && day.note.trim());
+        const drawer = document.getElementById("failureDrawer");
+        drawer.open = failCount > 0 || lowReadiness || (day.traces && day.traces.length > 0) || hasNote;
+        document.getElementById("failureSummaryHint").textContent =
+            failCount > 0 ? `${failCount} FAILED` : (lowReadiness ? "LOW READINESS" : ((day.traces && day.traces.length > 0) || hasNote ? "NOTES LOGGED" : "COLLAPSED ON CLEAN DAYS"));
         const tagGrid = document.getElementById("failureTagGrid");
         tagGrid.innerHTML = FAILURE_TAGS.map((tag) => {
             const sel = day.traces.includes(tag) ? "selected" : "";
@@ -747,6 +775,46 @@
         });
     });
 
+    document.getElementById("goodEnoughBtn").addEventListener("click", () => {
+        const day = getDay(activeDate);
+        day.goodEnough = !day.goodEnough;
+        saveState();
+        renderToday();
+        showToast(day.goodEnough ? "Good Enough mode on — 15m floor" : "Standard floor restored");
+    });
+
+    document.getElementById("oneMoveInput").addEventListener("input", (e) => {
+        const day = getDay(activeDate);
+        day.oneMove = e.target.value;
+        saveState();
+    });
+
+    document.getElementById("shareCheckInBtn").addEventListener("click", () => {
+        const day = getDay(activeDate);
+        day.sharedPublic = true;
+        saveState();
+        renderToday();
+        const dayIdx = Math.max(1, Math.min(30, daysBetween(state.config.startDate, activeDate) + 1));
+        const passCount = ["mobility", "slot", "nopain", "sleepfuel"].filter((k) => day.tests[k] === 1).length;
+        const stats = computeSprintStats();
+        const parts = [
+            `FitStride Day ${dayIdx}`,
+            `${passCount}/4 (${day.mode}${day.goodEnough ? " · Good Enough" : ""})`
+        ];
+        if (day.oneMove && day.oneMove.trim()) {
+            parts.push(`1 Move: ${day.oneMove.trim()}`);
+        }
+        parts.push(`${stats.passed}/120`);
+        const msg = parts.join(" • ");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(() => {
+                showToast("Check-in copied — drop it in your text/group thread");
+            }).catch(() => showToast(msg));
+        } else {
+            showToast("Check-in logged");
+        }
+    });
+
     document.getElementById("saveEnduranceBtn").addEventListener("click", () => {
         const val = parseInt(document.getElementById("enduranceMinInput").value, 10);
         const day = getDay(activeDate);
@@ -754,20 +822,6 @@
         saveState();
         renderAll();
         showToast("Endurance minutes saved");
-    });
-
-    ["guardWarmup", "guardRir", "guardZone2", "guardCooldown"].forEach((id) => {
-        const map = {
-            guardWarmup: "warmup",
-            guardRir: "rir",
-            guardZone2: "zone2",
-            guardCooldown: "cooldown"
-        };
-        document.getElementById(id).addEventListener("change", (e) => {
-            const day = getDay(activeDate);
-            day.guards[map[id]] = e.target.checked;
-            saveState();
-        });
     });
 
     document.getElementById("saveNoteBtn").addEventListener("click", () => {
