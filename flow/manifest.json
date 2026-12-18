@@ -1,0 +1,16 @@
+{
+  "name": "Flow — Creative Flow State Studio",
+  "short_name": "Flow",
+  "description": "A serene studio built around 9 practices to help you enter creative flow states.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#3d5a4c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

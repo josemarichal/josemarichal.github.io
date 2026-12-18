@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#3d5a4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Flow — Creative Flow State Studio</title>
+    <meta name="description" content="A minimalist studio built around 9 practical steps to enter deep creative flow.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="studio-shell">
+        <!-- Studio Header -->
+        <header class="studio-header">
+            <div class="brand-wrap">
+                <a href="./index.html" class="brand-mark" aria-label="Flow Studio Home">
+                    <span class="brand-ring" aria-hidden="true"></span>
+                    <span class="brand-name">Flow</span>
+                </a>
+                <span class="brand-sub">Creative Flow State Studio</span>
+            </div>
+
+            <nav class="studio-nav" id="navTabs" aria-label="Flow Sections">
+                <button type="button" class="nav-tab active" data-tab="prepare">Prepare</button>
+                <button type="button" class="nav-tab" data-tab="practice">Practice</button>
+                <button type="button" class="nav-tab" data-tab="guide">The 9 Ways</button>
+            </nav>
+
+            <div class="header-meta">
+                <span class="window-pill" id="dailyWindowPill" title="Dedicated daily flow time">Daily window: Set time</span>
+                <span class="readiness-pill" id="readinessBadge">0 / 6 ready</span>
+            </div>
+        </header>
+
+        <!-- VIEW 1: PREPARE (STEPS 01-06) -->
+        <main class="tab-panel active" id="tab-prepare">
+            <section class="intro-band">
+                <p class="eyebrow">PRE-FLOW SEQUENCE</p>
+                <h1>Clear the noise before you begin.</h1>
+                <p class="intro-lead">
+                    Move through the six setup steps lightly—or calibrate your focus and step straight into the chamber whenever you are ready.
+                </p>
+            </section>
+
+            <!-- 01. Pick an enjoyable, challenging activity -->
+            <section class="ritual-card" data-step="1">
+                <div class="card-head">
+                    <span class="step-num">01</span>
+                    <div>
+                        <h2>Pick an enjoyable, challenging activity</h2>
+                        <p class="card-hint">Choose work you genuinely want to do—challenging enough to stretch you, never tedious.</p>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="activityInput">What are you creating or exploring right now?</label>
+                    <input type="text" id="activityInput" placeholder="e.g., Draft Chapter 4 opening, compose chord progression, sketch system...">
+                </div>
+
+                <div class="pill-row" id="categoryPills" role="group" aria-label="Creative domain">
+                    <button type="button" class="pill-btn active" data-category="Writing">Writing</button>
+                    <button type="button" class="pill-btn" data-category="Music / Art">Music / Art</button>
+                    <button type="button" class="pill-btn" data-category="Design / Code">Design / Code</button>
+                    <button type="button" class="pill-btn" data-category="Thinking / Research">Thinking / Research</button>
+                    <button type="button" class="pill-btn" data-category="Movement / Craft">Movement / Craft</button>
+                </div>
+
+                <div class="calibration-grid">
+                    <div class="sliders-col">
+                        <div class="slider-row">
+                            <div class="slider-label-row">
+                                <label for="enjoymentSlider">Enjoyment / Intrinsic Pull</label>
+                                <span class="slider-val" id="enjoymentValue">4 / 5</span>
+                            </div>
+                            <input type="range" id="enjoymentSlider" min="1" max="5" step="1" value="4">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-label-row">
+                                <label for="challengeSlider">Challenge / Growth Stretch</label>
+                                <span class="slider-val" id="challengeValue">4 / 5</span>
+                            </div>
+                            <input type="range" id="challengeSlider" min="1" max="5" step="1" value="4">
+                        </div>
+                    </div>
+
+                    <div class="channel-box">
+                        <svg class="quadrant-svg" viewBox="0 0 120 120" aria-label="Challenge and enjoyment flow channel map">
+                            <rect x="8" y="8" width="104" height="104" fill="#faf9f6" stroke="#dedad1" stroke-width="1"/>
+                            <line x1="60" y1="8" x2="60" y2="112" stroke="#e7e4dc" stroke-dasharray="2 2"/>
+                            <line x1="8" y1="60" x2="112" y2="60" stroke="#e7e4dc" stroke-dasharray="2 2"/>
+                            <path d="M56 64 L112 8 L112 58 L64 112 Z" fill="#3d5a4c" opacity="0.12"/>
+                            <text x="13" y="20" font-size="7" fill="#8b887f">TEDIUM</text>
+                            <text x="68" y="20" font-size="7" fill="#3d5a4c" font-weight="700">FLOW</text>
+                            <text x="13" y="106" font-size="7" fill="#8b887f">APATHY</text>
+                            <text x="65" y="106" font-size="7" fill="#8b887f">STRAIN</text>
+                            <circle id="flowQuadrantDot" cx="84" cy="36" r="5" fill="#3d5a4c"/>
+                        </svg>
+                        <div class="channel-status">
+                            <span class="channel-badge" id="flowChannelBadge">In the Flow Channel</span>
+                            <p class="channel-advice" id="flowChannelAdvice">Engaging and growth-stretching. Ready for immersion.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02. Eliminate distractions -->
+            <section class="ritual-card" data-step="2">
+                <div class="card-head">
+                    <span class="step-num">02</span>
+                    <div>
+                        <h2>Eliminate distractions</h2>
+                        <p class="card-hint">Switching tasks breaks momentum before flow can form. Close every other exit.</p>
+                    </div>
+                </div>
+
+                <div class="check-list">
+                    <label class="check-item">
+                        <input type="checkbox" id="chkPhone">
+                        <span class="check-box" aria-hidden="true"></span>
+                        <span class="check-text">Phone silenced &amp; out of reach</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox" id="chkTabs">
+                        <span class="check-box" aria-hidden="true"></span>
+                        <span class="check-text">Email, social feeds &amp; stray browser tabs closed</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox" id="chkNotifs">
+                        <span class="check-box" aria-hidden="true"></span>
+                        <span class="check-text">Desktop notifications / Do Not Disturb active</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- 03. Think before you do -->
+            <section class="ritual-card" data-step="3">
+                <div class="card-head">
+                    <span class="step-num">03</span>
+                    <div>
+                        <h2>Think before you do</h2>
+                        <p class="card-hint">Do your research and gather materials now so you never break groove to look things up.</p>
+                    </div>
+                </div>
+
+                <div class="prep-toolbar">
+                    <button type="button" class="btn-subtle" id="prepTimerBtn">Start 5-Min Prep Buffer</button>
+                    <span class="prep-timer-readout" id="prepTimerDisplay">5:00</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="prepNotes">Pre-Flow Staging Pad <span class="label-note">(kept accessible inside the chamber)</span></label>
+                    <textarea id="prepNotes" rows="3" placeholder="Paste the 2 quotes, outline beats, references, or palette notes you'll need during this session..."></textarea>
+                </div>
+
+                <div class="check-list">
+                    <label class="check-item">
+                        <input type="checkbox" id="chkResearchReady">
+                        <span class="check-box" aria-hidden="true"></span>
+                        <span class="check-text">Research &amp; materials staged — zero mid-session searching</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- 04. Isolate yourself -->
+            <section class="ritual-card" data-step="4">
+                <div class="card-head">
+                    <span class="step-num">04</span>
+                    <div>
+                        <h2>Isolate yourself</h2>
+                        <p class="card-hint">Protect a quiet perimeter. Shut the door, put on headphones, or seal the room.</p>
+                    </div>
+                </div>
+
+                <div class="check-list">
+                    <label class="check-item">
+                        <input type="checkbox" id="chkSoloSpace">
+                        <span class="check-box" aria-hidden="true"></span>
+                        <span class="check-text">Solo perimeter set (door shut or headphones on)</span>
+                    </label>
+                </div>
+
+                <div class="sound-block">
+                    <div class="sound-head">
+                        <span class="micro-label">ACOUSTIC ISOLATION LAYER</span>
+                        <button type="button" class="btn-text" id="soundPreviewBtn">Preview Sound</button>
+                    </div>
+                    <div class="pill-row" id="soundPills" role="group" aria-label="Ambient soundscape">
+                        <button type="button" class="pill-btn active" data-sound="silence">Silence</button>
+                        <button type="button" class="pill-btn" data-sound="brown">Warm Brown Noise</button>
+                        <button type="button" class="pill-btn" data-sound="rain">Soft Rain</button>
+                        <button type="button" class="pill-btn" data-sound="drone">Gentle 40 Hz Drone</button>
+                    </div>
+                    <div class="volume-row">
+                        <label for="ambientVolume">Level</label>
+                        <input type="range" id="ambientVolume" min="0.05" max="0.8" step="0.05" value="0.35">
+                        <span class="slider-val" id="ambientVolumeLabel">35%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 05. Let go -->
+            <section class="ritual-card" data-step="5">
+                <div class="card-head">
+                    <span class="step-num">05</span>
+                    <div>
+                        <h2>Let go of expectations</h2>
+                        <p class="card-hint">Preconceptions narrow focus and keep you from following a road less traveled.</p>
+                    </div>
+                </div>
+
+                <div class="chips-row" id="expectationChips">
+                    <button type="button" class="chip-btn" data-expectation="This has to be brilliant on the first try">Has to be brilliant</button>
+                    <button type="button" class="chip-btn" data-expectation="I must finish the entire piece today">Must finish everything</button>
+                    <button type="button" class="chip-btn" data-expectation="Worried this session will be wasted">Worried it'll be wasted</button>
+                </div>
+
+                <div class="release-row">
+                    <input type="text" id="expectationInput" placeholder="Name one expectation or outcome pressure to release...">
+                    <button type="button" class="btn-secondary" id="releaseBtn">Let It Go</button>
+                </div>
+                <p class="release-status" id="releaseStatus" aria-live="polite"></p>
+            </section>
+
+            <!-- 06. Give yourself a time limit -->
+            <section class="ritual-card launch-card" data-step="6">
+                <div class="card-head">
+                    <span class="step-num">06</span>
+                    <div>
+                        <h2>Give yourself a time limit</h2>
+                        <p class="card-hint">Set a boundary like Bradbury—30 minutes of uninterrupted commitment—then forget the clock.</p>
+                    </div>
+                </div>
+
+                <div class="limit-controls">
+                    <div class="control-block">
+                        <span class="micro-label">DURATION</span>
+                        <div class="pill-row" id="durationPills" role="group" aria-label="Session duration">
+                            <button type="button" class="pill-btn" data-minutes="15">15 min</button>
+                            <button type="button" class="pill-btn active" data-minutes="30">30 min · Bradbury</button>
+                            <button type="button" class="pill-btn" data-minutes="45">45 min</button>
+                            <button type="button" class="pill-btn" data-minutes="60">60 min</button>
+                        </div>
+                    </div>
+
+                    <div class="custom-min-wrap">
+                        <label for="customMinutes">Custom (min)</label>
+                        <input type="number" id="customMinutes" min="5" max="180" step="5" value="30">
+                    </div>
+                </div>
+
+                <div class="mode-row">
+                    <div class="control-block">
+                        <span class="micro-label">WORKSPACE MODE</span>
+                        <div class="pill-row" id="modePills" role="group" aria-label="Chamber mode">
+                            <button type="button" class="pill-btn active" data-mode="companion">Studio Companion <span class="sub-tag">(external work)</span></button>
+                            <button type="button" class="pill-btn" data-mode="canvas">Flow Canvas <span class="sub-tag">(in-app writing)</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="toggle-row">
+                    <input type="checkbox" id="timeBlindToggle" checked>
+                    <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                    <span>
+                        <strong>Time-Blind Chamber</strong>
+                        <small>Hide countdown digits so you lose track of time; an acoustic bell ends the session.</small>
+                    </span>
+                </label>
+
+                <div class="launch-actions">
+                    <button type="button" class="btn-primary btn-enter" id="enterFlowBtn">Enter Flow</button>
+                    <button type="button" class="btn-text" id="resetPrepareBtn">Reset setup</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- VIEW 2: PRACTICE (PRINCIPLE 9) -->
+        <main class="tab-panel" id="tab-practice">
+            <section class="intro-band">
+                <p class="eyebrow">DAILY PRACTICE &amp; RECOGNITION</p>
+                <h1>Flow is a skill built through regular hours.</h1>
+                <p class="intro-lead">
+                    Set a dedicated daily window, observe what supports or interrupts your flow, and track your cumulative hours calmly.
+                </p>
+            </section>
+
+            <!-- Dedicated Daily Window -->
+            <section class="ritual-card">
+                <div class="window-card-row">
+                    <div>
+                        <span class="micro-label">DEDICATED DAILY FLOW TIME</span>
+                        <p class="card-hint" id="dailyPracticeStatus">Set a recurring daily anchor time to train automatic entry into flow.</p>
+                    </div>
+                    <div class="window-picker-group">
+                        <input type="time" id="dailyFlowTime" value="08:30" aria-label="Dedicated daily flow time">
+                        <button type="button" class="btn-secondary" id="saveDailyTimeBtn">Save Window</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mastery Overview -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="micro-label">TOTAL FLOW TIME</span>
+                    <div class="stat-val" id="statTotalTime">0m</div>
+                </div>
+                <div class="stat-card">
+                    <span class="micro-label">SESSIONS LOGGED</span>
+                    <div class="stat-val" id="statSessionsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <span class="micro-label">FLOW RATE</span>
+                    <div class="stat-val" id="statFlowRate">—</div>
+                </div>
+                <div class="stat-card">
+                    <span class="micro-label">PRACTICE STAGE</span>
+                    <div class="stat-val" id="statMasteryStage">Apprentice</div>
+                </div>
+            </section>
+
+            <section class="ritual-card">
+                <div class="mastery-bar-head">
+                    <span class="micro-label">PATH TO MASTERY</span>
+                    <span class="label-note" id="masteryHoursLabel">0.0 / 50.0 hrs toward Flow Master</span>
+                </div>
+                <div class="mastery-track">
+                    <div class="mastery-fill" id="masteryProgressFill" style="width: 0%;"></div>
+                </div>
+
+                <div class="calendar-block">
+                    <span class="micro-label">LAST 28 DAYS</span>
+                    <div class="calendar-grid" id="practiceCalendarGrid" aria-label="28-day practice grid"></div>
+                </div>
+            </section>
+
+            <!-- Diagnostic Blocker Patterns -->
+            <section class="ritual-card">
+                <div class="card-head compact">
+                    <div>
+                        <span class="micro-label">FLOW BLOCKER PATTERNS</span>
+                        <p class="card-hint">What most often pulls you out, paired with the principle to adjust next session.</p>
+                    </div>
+                </div>
+                <div id="blockerBreakdownList" class="blocker-list"></div>
+            </section>
+
+            <!-- Session Log -->
+            <section class="ritual-card">
+                <div class="history-head">
+                    <span class="micro-label">SESSION JOURNAL</span>
+                    <div class="portability-btns">
+                        <button type="button" class="btn-text" id="exportJsonBtn">Export JSON</button>
+                        <button type="button" class="btn-text" id="importJsonBtn">Import JSON</button>
+                        <input type="file" id="importJsonInput" accept="application/json" hidden>
+                    </div>
+                </div>
+                <div id="sessionHistoryList" class="history-list"></div>
+            </section>
+        </main>
+
+        <!-- VIEW 3: THE 9 WAYS (GUIDE) -->
+        <main class="tab-panel" id="tab-guide">
+            <section class="intro-band">
+                <p class="eyebrow">THE NINE PRINCIPLES</p>
+                <h1>9 simple ways to bring yourself into flow.</h1>
+                <p class="intro-lead">
+                    Each principle corresponds directly to a quiet control in this studio—nothing extra, nothing ornamental.
+                </p>
+            </section>
+
+            <div class="guide-list">
+                <article class="guide-card">
+                    <span class="step-num">01</span>
+                    <div>
+                        <h3>Pick an enjoyable, challenging activity</h3>
+                        <p>The easiest way to enter flow is by doing something you love. The activity also needs to challenge you—one you are passionate about, enjoy doing, and that causes you to grow. If the activity is boring or tedious you won’t enjoy it, and so there is no way you can engage in flow.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Calibrate Enjoyment and Challenge on the Prepare Flow Channel before starting.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">02</span>
+                    <div>
+                        <h3>Eliminate distractions</h3>
+                        <p>Turn off your phone, log out of social feeds, switch off email. If you’re constantly flipping back and forth between different tasks you’ll never be able to achieve flow. A foreign distraction will quickly bring you out of the flow mindset.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Use Step 02 to close stray tabs and silence notifications before opening the chamber.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">03</span>
+                    <div>
+                        <h3>Think before you do</h3>
+                        <p>Do any research or preparation before you engage in the activity you wish to flow in. If you stop and do research while writing, or have to grab a bite to eat in the middle of a run, you’ll throw yourself out of the groove. Preparation is the only way to avoid that.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Run the optional 5-minute Prep Buffer and paste references into the Staging Pad so they stay accessible inside the chamber.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">04</span>
+                    <div>
+                        <h3>Isolate yourself</h3>
+                        <p>The best way to achieve flow is alone. If you’re in a room full of people, your mind will constantly be drawn away from what you’re doing. Shut the door, put on headphones, or find another way to isolate yourself.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Seal your space and layer optional built-in brown noise, soft rain, or a quiet 40 Hz drone.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">05</span>
+                    <div>
+                        <h3>Let go</h3>
+                        <p>Give up any expectations that you have for yourself. If you enter a flow situation with preconceptions about the results that you’ll get from the practice, you’ll inevitably disappoint yourself. You also run the risk of narrowing your focus to a point where you can’t change course naturally if your flow takes you down a road less traveled.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Name one outcome pressure in Step 05 and dissolve it with “Let It Go.”</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">06</span>
+                    <div>
+                        <h3>Give yourself a time limit</h3>
+                        <p>Like Bradbury, set a timer on your activity. Give yourself 30 minutes of uninterrupted flow time and just go at it with everything you’ve got. Forget about how much time you’ve been doing the activity, and how much time you have left—just flow. You may just find that you lose track of time completely.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Defaults to 30 minutes in Time-Blind Mode so you never watch the clock.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">07</span>
+                    <div>
+                        <h3>Keep moving</h3>
+                        <p>Continuous motion is key to flow; don’t give your mind a chance to start second-guessing what you’re doing. Keep moving with the activity you’re flowing in. Go at a pace that’s challenging for you, but not overwhelming. You want to be calm and collected, but also have forward momentum.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Flow Canvas tracks continuous momentum and gently nudges you if you stall for 12 seconds.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">08</span>
+                    <div>
+                        <h3>Don’t think</h3>
+                        <p>Switch off the part of your brain that observes what you’re doing. This is your self-consciousness, your ego, your sabotage. Why flow is so important is that it circumvents the necessity to constantly critique yourself. This can be hard if you’re used to constantly second-guessing everything you do, but it is so important to successfully entering flow.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Toggle “Forward Only” (disables Backspace/Delete) and “Veil Earlier Text” in the Flow Canvas to silence the inner critic.</p>
+                    </div>
+                </article>
+
+                <article class="guide-card">
+                    <span class="step-num">09</span>
+                    <div>
+                        <h3>Practice</h3>
+                        <p>Like any useful skill, flow takes time to master. Don’t stress if you can’t do it right away. Set a time every day that will be dedicated flow time. Eventually you’ll start to recognize when you’re flowing and when you’re not. After many hours of practice, you’ll eventually become a flow master.</p>
+                        <p class="guide-link"><strong>In this app:</strong> Anchor your daily window and log post-session recognition notes on the Practice tab.</p>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <!-- FULL-SCREEN IMMERSIVE FLOW CHAMBER -->
+    <div class="flow-chamber" id="flowChamber" data-theme="dark" hidden aria-modal="true" role="dialog" aria-label="Flow Chamber">
+        <div class="momentum-bar" id="chamberMomentumBar"></div>
+
+        <div class="chamber-topbar">
+            <div class="chamber-title-wrap">
+                <span class="chamber-dot" aria-hidden="true"></span>
+                <span class="chamber-activity" id="chamberActivityTitle">Untitled Flow Session</span>
+            </div>
+
+            <div class="chamber-actions">
+                <button type="button" class="chamber-btn" id="chamberPrepPeekBtn">Prep Notes</button>
+                <button type="button" class="chamber-btn" id="chamberSoundBtn">Sound: Off</button>
+                <button type="button" class="chamber-btn" id="chamberThemeBtn">Light</button>
+                <button type="button" class="chamber-btn" id="chamberFullscreenBtn">Fullscreen</button>
+                <button type="button" class="chamber-btn" id="chamberPauseBtn">Pause</button>
+                <button type="button" class="chamber-btn chamber-btn-end" id="chamberEndBtn">End &amp; Log</button>
+            </div>
+        </div>
+
+        <!-- Collapsible Read-Only Prep Notes Drawer -->
+        <aside class="prep-drawer" id="chamberPrepDrawer" hidden>
+            <div class="prep-drawer-head">
+                <span class="micro-label">STAGED PREP NOTES (READ ONLY)</span>
+                <button type="button" class="chamber-btn" id="chamberPrepClose">Close</button>
+            </div>
+            <pre class="prep-drawer-body" id="chamberPrepContent"></pre>
+        </aside>
+
+        <!-- Studio Companion View -->
+        <div class="chamber-companion" id="companionPanel">
+            <button type="button" class="breathing-ring-wrap" id="breathingRingWrap" title="Click to peek at remaining time">
+                <svg class="progress-svg" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-track" cx="110" cy="110" r="98"/>
+                    <circle class="ring-progress" id="breathingRingProgress" cx="110" cy="110" r="98" stroke-dasharray="615.75" stroke-dashoffset="0"/>
+                </svg>
+                <span class="breathing-aura" aria-hidden="true"></span>
+                <span class="chamber-timer-text" id="chamberTimerText">Just flow</span>
+            </button>
+            <p class="chamber-cue" id="chamberCueText">Keep moving — forward momentum over perfection.</p>
+        </div>
+
+        <!-- Flow Canvas View -->
+        <div class="chamber-canvas" id="canvasPanel" hidden>
+            <div class="canvas-controls" id="canvasTopBar">
+                <label class="canvas-toggle">
+                    <input type="checkbox" id="momentumWhisperToggle" checked>
+                    <span>Momentum Whisper</span>
+                </label>
+                <label class="canvas-toggle">
+                    <input type="checkbox" id="noBackspaceToggle">
+                    <span>Forward Only (No Backspace)</span>
+                </label>
+                <label class="canvas-toggle">
+                    <input type="checkbox" id="veilToggle">
+                    <span>Veil Earlier Text</span>
+                </label>
+                <span class="canvas-word-count" id="canvasWordCount">Flowing</span>
+            </div>
+
+            <div class="canvas-alerts">
+                <span class="canvas-whisper" id="canvasWhisper" hidden>Keep moving — don’t stop to second-guess.</span>
+                <span class="canvas-whisper subtle" id="canvasBackspaceHint" hidden>Forward only — edit after the bell.</span>
+            </div>
+
+            <div class="canvas-editor-wrap">
+                <div class="canvas-veil" id="canvasVeilOverlay" hidden></div>
+                <textarea id="flowCanvasText" spellcheck="false" placeholder="Start mid-thought. Don’t edit, don’t pause—just keep moving forward..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- POST-FLOW DEBRIEF MODAL -->
+    <div class="modal-backdrop" id="debriefView" hidden role="dialog" aria-modal="true" aria-label="Post-Flow Debrief">
+        <div class="modal-card">
+            <p class="eyebrow">SESSION COMPLETE · RECOGNITION CHECK</p>
+            <h2 id="debriefActivityName">Creative Session</h2>
+            <p class="debrief-meta">
+                <span id="debriefDurationText">30 min</span>
+                <span id="debriefWordSummary"></span>
+            </p>
+
+            <div class="draft-actions" id="debriefDraftActions" hidden>
+                <button type="button" class="btn-secondary" id="copyDraftBtn">Copy Canvas Text</button>
+                <button type="button" class="btn-subtle" id="downloadDraftBtn">Download .md</button>
+            </div>
+
+            <div class="debrief-q">
+                <span class="micro-label">1. DID YOU ENTER FLOW?</span>
+                <div class="pill-row" id="flowDepthPills">
+                    <button type="button" class="pill-btn active" data-depth="deep">Deep Flow</button>
+                    <button type="button" class="pill-btn" data-depth="partial">Partial Flow</button>
+                    <button type="button" class="pill-btn" data-depth="restless">Restless / Resisted</button>
+                </div>
+            </div>
+
+            <div class="debrief-q">
+                <span class="micro-label">2. DID YOU LOSE TRACK OF TIME?</span>
+                <div class="pill-row" id="timeLossPills">
+                    <button type="button" class="pill-btn active" data-timeloss="completely">Completely</button>
+                    <button type="button" class="pill-btn" data-timeloss="little">A little</button>
+                    <button type="button" class="pill-btn" data-timeloss="no">No</button>
+                </div>
+            </div>
+
+            <div class="debrief-q">
+                <span class="micro-label">3. WHAT (IF ANYTHING) PULLED YOU OUT?</span>
+                <div class="chips-row" id="blockerTags">
+                    <button type="button" class="chip-btn" data-blocker="Too boring / easy" data-principle="1">Too boring / easy</button>
+                    <button type="button" class="chip-btn" data-blocker="Too overwhelming" data-principle="1">Too overwhelming</button>
+                    <button type="button" class="chip-btn" data-blocker="External distraction" data-principle="2">External distraction</button>
+                    <button type="button" class="chip-btn" data-blocker="Stopped to research" data-principle="3">Stopped to research</button>
+                    <button type="button" class="chip-btn" data-blocker="Interrupted by others" data-principle="4">Interrupted by others</button>
+                    <button type="button" class="chip-btn" data-blocker="Perfectionism / expectations" data-principle="5">Perfectionism / expectations</button>
+                    <button type="button" class="chip-btn" data-blocker="Clock-watching" data-principle="6">Clock-watching</button>
+                    <button type="button" class="chip-btn" data-blocker="Stopped moving / stalled" data-principle="7">Stopped moving / stalled</button>
+                    <button type="button" class="chip-btn" data-blocker="Inner critic / self-editing" data-principle="8">Inner critic / self-editing</button>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="debriefNote">4. One-line observation for tomorrow <span class="label-note">(optional)</span></label>
+                <input type="text" id="debriefNote" placeholder="e.g., Shutting off phone + 30m time-blind worked effortlessly...">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" id="saveSessionBtn">Save to Practice Log</button>
+                <button type="button" class="btn-text" id="discardDebriefBtn">Discard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAVED DRAFT MODAL -->
+    <div class="modal-backdrop" id="draftModal" hidden role="dialog" aria-modal="true" aria-label="Saved Flow Draft">
+        <div class="modal-card">
+            <div class="draft-modal-head">
+                <h2 id="draftModalTitle">Captured Draft</h2>
+                <button type="button" class="btn-text" id="draftModalCloseBtn">Close</button>
+            </div>
+            <pre class="draft-modal-body" id="draftModalText"></pre>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="draftModalCopyBtn">Copy Text</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
